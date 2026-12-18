@@ -640,27 +640,34 @@ a.ev:hover .ttl { text-decoration: underline; }
 .rshade { position: absolute; inset: 0; background: radial-gradient(90% 60% at 0% 100%, rgba(244, 182, 200, .12), transparent 70%), linear-gradient(to top, rgba(10, 8, 6, .82), rgba(10, 8, 6, .1) 55%), linear-gradient(to right, rgba(10, 8, 6, .55), transparent 60%); pointer-events: none; }
 .rfig { position: absolute; right: clamp(0px, 4vw, 60px); bottom: 0; height: min(82vh, 760px); max-width: 52vw; object-fit: contain; object-position: bottom; opacity: 0; transition: opacity 1.6s ease; filter: drop-shadow(0 10px 40px rgba(0, 0, 0, .5)); }
 .rfig.on { opacity: 1; }
-/* v6.1（2026-12-18）：リュシーの姿（左寄り、カミーユより少し小さく後ろ）と、二人が飾る花・置物・壁紙。
-   姿の絵は合図の内側から（サーバの figures のうち名前が luc- で始まるもの）。飾りは絵を使わず、ここで描く */
-.rfig-l { right: auto; left: clamp(28vw, 34vw, 40vw); height: min(72vh, 660px); max-width: 40vw; filter: drop-shadow(0 10px 32px rgba(0, 0, 0, .45)) brightness(.96); }
-.rdecor { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.rdecor .paper { position: absolute; top: 0; bottom: 0; width: 34vw; opacity: .16; mix-blend-mode: soft-light; }
-.rdecor .paper.pc { right: 0; background-image: radial-gradient(circle at 50% 40%, transparent 9px, rgba(120, 28, 44, .9) 10px, transparent 11px), radial-gradient(circle at 0 0, rgba(201, 162, 90, .9) 1.5px, transparent 2px);
-  background-size: 44px 56px, 22px 28px; -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
-.rdecor .paper.pl { left: 0; background-image: radial-gradient(circle, rgba(255, 196, 170, .95) 2px, transparent 2.5px), repeating-linear-gradient(90deg, rgba(255, 240, 225, .7) 0 2px, transparent 2px 26px);
-  background-size: 18px 18px, auto; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
-.rdecor .nook { position: absolute; bottom: 0; padding-bottom: 20px; display: flex; align-items: flex-end; gap: 6px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .45)); }
-.rdecor .nook.nc { right: clamp(8px, 2vw, 28px); }
-.rdecor .nook.nl { left: auto; right: calc(clamp(8px, 2vw, 28px) + min(50vw, 560px)); }
-.rdecor svg { display: block; overflow: visible; }
-.rdecor .lab { position: absolute; bottom: 4px; white-space: nowrap; font: 11px/1.4 var(--mincho); letter-spacing: .08em; color: var(--ivory-dim); text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
-.rdecor .nook.nc .lab { right: 0; } .rdecor .nook.nl .lab { left: 0; }
-.rdecor .flame { transform-origin: 50% 100%; animation: rflick 2.6s ease-in-out infinite; }
-.rdecor .steam path { animation: rsteam 4s ease-in-out infinite; opacity: .5; }
-@keyframes rflick { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(.92, 1.08) rotate(-2deg); } 70% { transform: scale(1.04, .95) rotate(1.5deg); } }
-@keyframes rsteam { 0% { transform: translateY(2px); opacity: 0; } 40% { opacity: .55; } 100% { transform: translateY(-8px); opacity: 0; } }
-#room[data-t="day"] .rdecor .flame { display: none; }
-@media (prefers-reduced-motion: reduce) { .rdecor .flame, .rdecor .steam path { animation: none; } }
+/* v6.1（2026-12-18）：二人の部屋。絵はすべて Genspark（二人の姿）と Canva（飾り）で作ったもの。中身は合図の内側から（ROOM.pack.duo）。
+   姿は二人が一緒に描かれた絵を背景にする。右下に飾り棚（それぞれの花・置物・壁紙の絵）。「二人のギャラリー」は毎週入れ替わり、絵ごとにその人のひとことが浮かぶ */
+.rnook { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); right: clamp(16px, 3vw, 40px); display: flex; gap: 12px; z-index: 2; }
+.rnook figure { margin: 0; width: clamp(88px, 9vw, 132px); cursor: pointer; }
+.rnook img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 3px solid #B58A3C; border-radius: 3px; box-shadow: 0 8px 22px rgba(0, 0, 0, .55); }
+.rnook figure.dn-luc img { border-color: #F2B8A2; border-radius: 10px; }
+.rnook figcaption { font: 11px/1.45 var(--mincho); color: var(--ivory-dim); margin-top: 6px; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+.dg { position: absolute; inset: 0; z-index: 5; background: rgba(14, 10, 8, .94); overflow: auto; padding: max(18px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 40px; }
+.dg-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.dg-top h2 { font: 500 18px var(--mincho); letter-spacing: .16em; margin: 0 12px 0 0; color: var(--ivory); }
+.dg-top small { color: var(--ivory-dim); margin-right: auto; }
+.dg-tabs button { border: 1px solid rgba(239, 232, 218, .3); background: transparent; color: var(--ivory-dim); border-radius: 999px; padding: 6px 16px; min-height: 40px; cursor: pointer; font: 14px var(--mincho); }
+.dg-tabs button[aria-pressed="true"] { background: var(--pink); color: var(--pink-ink); border-color: transparent; }
+.dg-tabs button[data-who="lucie"][aria-pressed="true"] { background: #F2B8A2; color: #3A160C; }
+.dg-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 34px 24px; }
+.dg-item { position: relative; margin: 0; }
+.dg-item img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 5px solid #2A1D14; outline: 2px solid #B58A3C; box-shadow: 0 14px 30px rgba(0, 0, 0, .6); }
+.dg[data-who="lucie"] .dg-item img { outline-color: #F2B8A2; border-color: #FFF6EE; border-radius: 6px; }
+.dg-item figcaption { font: 13px/1.5 var(--mincho); color: var(--ivory-dim); margin-top: 10px; }
+.dg-say { position: absolute; left: 10px; right: 10px; bottom: 44px; padding: 9px 12px; border-radius: 14px 14px 14px 3px; margin: 0; background: rgba(246, 239, 228, .94); color: #2A1D14; font: 13.5px/1.6 var(--mincho);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35); animation: dgfloat 6s ease-in-out infinite; }
+.dg-say b { display: block; font-size: 11px; letter-spacing: .1em; color: #8B4A7C; }
+.dg[data-who="lucie"] .dg-say { background: rgba(255, 244, 236, .95); border-radius: 14px 14px 3px 14px; }
+.dg[data-who="lucie"] .dg-say b { color: #C8603E; }
+.dg-item:nth-child(2n) .dg-say { animation-delay: -3s; }
+@keyframes dgfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .dg-say { animation: none; } }
+@media (max-width: 760px) { .rnook { right: 12px; bottom: 210px; } .rnook figure { width: 64px; } .rnook figcaption { display: none; } }
 .rtop { position: absolute; top: max(16px, env(safe-area-inset-top)); left: clamp(16px, 4vw, 48px); right: clamp(16px, 4vw, 48px); display: flex; justify-content: space-between; align-items: center; gap: 12px; z-index: 2; }
 .rtop h1 { font: 500 17px var(--mincho); letter-spacing: .2em; margin: 0; color: var(--ivory-dim); }
 .rtalk { position: absolute; left: clamp(16px, 4vw, 48px); bottom: max(24px, env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 32px)); z-index: 2; }
@@ -682,9 +689,7 @@ a.ev:hover .ttl { text-decoration: underline; }
 .rheat { display: flex; gap: 4px; font-size: 12px; color: var(--ivory-dim); align-items: center; }
 .rheat button { border: 0; background: none; color: var(--ivory-dim); cursor: pointer; padding: 2px 6px; font: 12px var(--gothic); border-radius: 999px; }
 .rheat button[aria-pressed="true"] { color: var(--on-ink, var(--ivory)); background: var(--on, rgba(239, 232, 218, .16)); }
-@media (max-width: 760px) { .rfig { max-width: 90vw; height: 62vh; right: -6vw; opacity: 0; } .rfig.on { opacity: .9; }
-  .rfig-l { left: -8vw; right: auto; height: 52vh; max-width: 60vw; } .rfig-l.on { opacity: .8; }
-  .rdecor .paper { width: 50vw; } .rdecor .nook.nl { display: none; } .rdecor .nook.nc { transform: scale(.62); transform-origin: right bottom; opacity: .75; } }
+@media (max-width: 760px) { .rfig { max-width: 90vw; height: 62vh; right: -6vw; opacity: 0; } .rfig.on { opacity: .9; } }
 
 /* ───────── 眺める：姿だけを大きく。シーンはぼかした同じ絵の上に、姿の絵（白地）は紙の色の上に ───────── */
 .gaze { position: absolute; inset: 0; z-index: 8; background: #0E0B09; overflow: hidden; overflow: clip; transition: background 2s ease; }
@@ -1920,9 +1925,14 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 <section id="room" class="house" aria-label="カミーユの部屋">
   <div class="rbg" id="rbA"></div>
   <div class="rbg" id="rbB"></div>
-  <div class="rdecor" id="rdecor" aria-hidden="true"></div>
   <img class="rfig" id="rfig" alt="">
-  <img class="rfig rfig-l" id="rfigL" alt="">
+  <div class="rnook" id="rnook" hidden></div>
+  <section class="dg" id="dg" hidden aria-label="二人のギャラリー">
+    <div class="dg-top"><h2>二人のギャラリー</h2><small id="dgWeek"></small>
+      <span class="dg-tabs" role="group" aria-label="だれの額"><button type="button" data-who="camille" aria-pressed="true">カミーユ</button> <button type="button" data-who="lucie" aria-pressed="false">リュシー</button></span>
+      <button type="button" class="pill" id="dgBack">部屋に戻る</button></div>
+    <div class="dg-wall" id="dgWall"></div>
+  </section>
   <div class="rshade"></div>
   <div class="rtop">
     <h1>カミーユの部屋</h1>
@@ -1930,6 +1940,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
       <div class="rheat" id="rheat" hidden></div>
       <button type="button" class="pill keep" id="gazeOpen">眺める</button>
       <button type="button" class="pill" id="galOpen">ギャラリー</button>
+      <button type="button" class="pill" id="dgOpen" hidden>二人のギャラリー</button>
       <button type="button" class="pill" id="leave">部屋を出る</button>
     </div>
   </div>
@@ -6516,7 +6527,7 @@ var ROOM = { key: '', pack: null, topic: 'talk', n: 0, figs: {}, layer: 0, timer
 function dropRoom() {
   ROOM.key = ''; ROOM.pack = null; ROOM.figs = {}; ROOM.n = 0; clearTimeout(ROOM.timer);
   var f = $('#rfig'); f.classList.remove('on'); f.removeAttribute('src');
-  var fl = $('#rfigL'); fl.classList.remove('on'); fl.removeAttribute('src');
+  DUO.imgs = {}; $('#rnook').hidden = true; fill($('#rnook'), []); $('#dg').hidden = true; fill($('#dgWall'), []); $('#dgOpen').hidden = true;
   fill($('#rline'), []); fill($('#rlist'), []);
   if (typeof GAL !== 'undefined') { GAL.imgs = {}; GAL.b64 = ''; }
   $('#gal').hidden = true; $('#glight').hidden = true; fill($('#gwall'), []); fill($('#glight'), []);
@@ -6561,8 +6572,11 @@ function roomBg(u) {
 function enterRoom() {
   armRoom();
   var t = roomTime(hourOf(jstNow())), p = photoFor(t), sc = scenePick(notHidden(ROOM.pack && ROOM.pack.scenes)), key = ROOM.key;
+  if (duoEnter(t)) sc = null, p = null;
   // 背景：カミーユのシーンがあればそれ（姿が絵に入っているので、姿の重ね絵は出さない）。無ければ部屋の写真＋姿
-  if (sc) {
+  if (!p) {
+    $('#rfig').classList.remove('on');
+  } else if (sc) {
     $('#rfig').classList.remove('on');
     var put = function (u) { if (u && ROOM.key === key) roomBg(u); };
     if (SC.imgs[sc.name]) put(SC.imgs[sc.name]);
@@ -6572,8 +6586,7 @@ function enterRoom() {
         if (d && d.ready) put(SC.imgs[sc.name] = d.url || 'data:' + d.mime + ';base64,' + d.data); else showFigure(t, p);
       }, function () { showFigure(t, p); });
     }
-  } else { roomBg(IMG_BASE + p.id + '.jpg'); showFigure(t, p); }
-  $('#room').dataset.t = t; renderDecor(); showLucie(t);
+  } else if (p) { roomBg(IMG_BASE + p.id + '.jpg'); showFigure(t, p); }
   ROOM.topic = 'talk'; ROOM.n = 0;
   fill($('#rtopics'), TOPIC_LABEL.map(function (x) {
     return h('button', { type: 'button', 'aria-pressed': String(x[0] === ROOM.topic), onclick: function () { ROOM.topic = x[0]; ROOM.n = 0; renderRoom(); } }, [x[1]]);
@@ -6619,75 +6632,59 @@ $('#raskSave').addEventListener('click', function () {
   }, function (e) { toast('しまえませんでした：' + e.message + '（書いたものは残っています）', true); })
     .then(function () { $('#raskSave').classList.remove('busy'); });
 });
-/* ───────── v6.1（2026-12-18）：リュシーの姿と、二人が飾る部屋 ─────────
-   リュシーの絵は figures のうち名前が luc- / lucie で始まるもの（例 luc-day-1）。カミーユのシーンの上にも、左に少し小さく出す。
-   飾りは二人のセンスで月ごとに替える。カミーユは白と深い赤の大人の花と真鍮の燭台、リュシーは明るい色の小さな花束とマグと付箋 */
-function isLucie(x) { return /^luc(ie)?[-_]/i.test(x && x.name || ''); }
-function showLucie(t) {
-  var figs = notHidden(ROOM.pack && ROOM.pack.figures).filter(isLucie), f = $('#rfigL');
-  if (!figs.length) { f.classList.remove('on'); return; }
-  var scene = t === 'night' || t === 'dusk' ? 'night' : t === 'dawn' ? 'sleep' : 'day';
-  var list = figs.filter(function (x) { return x.scene === scene; }); if (!list.length) list = figs;
-  var pick = list[(dayIndex() + 1) % list.length], key = ROOM.key;
-  if (ROOM.figs[pick.name]) { f.src = ROOM.figs[pick.name]; f.classList.add('on'); return; }
-  call('figure', { name: pick.name, room: key }).then(function (d) {
-    if (!d || !d.ready || ROOM.key !== key) return;
-    var src = d.url || 'data:' + d.mime + ';base64,' + d.data;
-    ROOM.figs[pick.name] = src; f.src = src; f.classList.add('on');
-  }, function () {});
+/* ───────── v6.1（2026-12-18）：二人の部屋 ─────────
+   ROOM.pack.duo = { scenes: [{ name, slot: day|dusk|night }], decor: { camille: { name, label }, lucie: { name, label } },
+                     gallery: { week: '2026-W51', camille: [{ name, title, say }], lucie: [...] } }
+   絵は Drive の Cellar/二人の絵 にあり、合図の内側から call('duo', { name }) で1枚ずつ取る（端末に残さない）。ギャラリーは毎週 月曜 に入れ替える */
+var DUO = { imgs: {}, who: 'camille' };
+function duoImg(name) {
+  if (DUO.imgs[name]) return Promise.resolve(DUO.imgs[name]);
+  var key = ROOM.key;
+  return call('duo', { name: name, room: key }).then(function (d) {
+    if (!d || !d.ready || ROOM.key !== key) throw new Error('no');
+    return DUO.imgs[name] = d.url || 'data:' + d.mime + ';base64,' + d.data;
+  });
 }
-// 月ごとの花：[名前, 花の色, 芯の色, 形（round=丸い花／cup=杯形／bell=房／star=星形）]
-var DECOR_CAM = [
-  ['白椿', '#F4EFE6', '#E2B93B', 'cup'], ['白いチューリップ', '#F3EEE4', '#D8C98A', 'cup'], ['白木蓮', '#F1EAE0', '#CBB58A', 'cup'],
-  ['芍薬', '#E9C6CB', '#E2B93B', 'round'], ['白い薔薇', '#F5F0E8', '#E6D3A0', 'round'], ['紫陽花', '#B7A6CF', '#E8E0F0', 'bell'],
-  ['白百合', '#F6F2EA', '#D9A441', 'star'], ['カサブランカ', '#F7F3EC', '#C9772E', 'star'], ['ダリア', '#7E1F2E', '#C98A3A', 'round'],
-  ['深紅の薔薇', '#7A1426', '#4A0A14', 'round'], ['白い菊', '#F2EEE6', '#E0C25A', 'star'], ['白いアマリリス', '#F5EFE7', '#7FA35A', 'star']];
-var DECOR_LUC = [
-  ['スイートピー', '#F6B8C8', '#FBE3EA', 'bell'], ['ミモザ', '#F4D23C', '#F9E68A', 'bell'], ['ラナンキュラス', '#F59A7E', '#FCD0C0', 'round'],
-  ['ガーベラ', '#F58A5A', '#7A4A20', 'round'], ['かすみ草とマーガレット', '#FFFFFF', '#F2C94C', 'star'], ['ひまわりの小鉢', '#F6C431', '#6B4420', 'star'],
-  ['ひまわり', '#F6C431', '#6B4420', 'star'], ['ブルースター', '#8FB5E8', '#EAF2FF', 'star'], ['コスモス', '#F3A6C4', '#F2C94C', 'star'],
-  ['オレンジのガーベラ', '#F28A3C', '#7A4A20', 'round'], ['ポインセチアの小鉢', '#D2393A', '#F2C94C', 'star'], ['赤い実と白いガーベラ', '#FFF8F0', '#D2393A', 'round']];
-function decorFlower(x, y, r, c, core, form) {
-  if (form === 'bell') { var o = ''; for (var i = 0; i < 7; i++) { var a = i * 0.9; o += '<circle cx="' + (x + Math.cos(a) * r * .7).toFixed(1) + '" cy="' + (y + Math.sin(a) * r * .55).toFixed(1) + '" r="' + (r * .45).toFixed(1) + '" fill="' + c + '"/>'; } return o + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * .3) + '" fill="' + core + '"/>'; }
-  if (form === 'cup') return '<path d="M' + (x - r) + ' ' + (y - r * .2) + ' Q' + x + ' ' + (y + r * 1.3) + ' ' + (x + r) + ' ' + (y - r * .2) + ' Q' + (x + r * .5) + ' ' + (y - r) + ' ' + x + ' ' + (y - r * .35) + ' Q' + (x - r * .5) + ' ' + (y - r) + ' ' + (x - r) + ' ' + (y - r * .2) + 'Z" fill="' + c + '" stroke="rgba(0,0,0,.12)" stroke-width=".6"/><circle cx="' + x + '" cy="' + (y + r * .05) + '" r="' + (r * .22) + '" fill="' + core + '"/>';
-  var n = form === 'star' ? 6 : 9, s = '';
-  for (var k = 0; k < n; k++) { var an = k * 360 / n; s += '<ellipse cx="' + x + '" cy="' + (y - r * .55) + '" rx="' + (r * (form === 'star' ? .26 : .42)).toFixed(1) + '" ry="' + (r * .55).toFixed(1) + '" fill="' + c + '" stroke="rgba(0,0,0,.1)" stroke-width=".5" transform="rotate(' + an + ' ' + x + ' ' + y + ')"/>'; }
-  return s + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * .3).toFixed(1) + '" fill="' + core + '"/>';
+function duoEnter(t) {
+  var dp = ROOM.pack && ROOM.pack.duo;
+  if (!dp || !dp.scenes || !dp.scenes.length) return false;
+  var slot = t === 'day' ? 'day' : t === 'dusk' ? 'dusk' : 'night';
+  var list = dp.scenes.filter(function (x) { return x.slot === slot; }); if (!list.length) list = dp.scenes;
+  var pick = list[dayIndex() % list.length], key = ROOM.key;
+  duoImg(pick.name).then(function (u) { if (ROOM.key === key) roomBg(u); }, function () {});
+  var nk = $('#rnook'); fill(nk, []);
+  [['camille', 'カミーユの飾り'], ['lucie', 'リュシーの飾り']].forEach(function (w) {
+    var dc = dp.decor && dp.decor[w[0]]; if (!dc) return;
+    var im = h('img', { alt: w[1] }), fg = h('figure', { class: w[0] === 'lucie' ? 'dn-luc' : 'dn-cam' }, [im, h('figcaption', null, [dc.label || w[1]])]);
+    fg.addEventListener('click', function () { openDuoGallery(w[0]); });
+    nk.appendChild(fg);
+    duoImg(dc.name).then(function (u) { im.src = u; }, function () { fg.remove(); });
+  });
+  nk.hidden = !nk.children.length;
+  $('#dgOpen').hidden = !(dp.gallery && ((dp.gallery.camille || []).length || (dp.gallery.lucie || []).length));
+  return true;
 }
-function decorBouquet(f, w, h, tall) {
-  var stems = '', heads = '', pts = tall ? [[0, -h * .92, 15], [-16, -h * .74, 13], [17, -h * .7, 13], [-6, -h * .55, 11], [10, -h * .84, 12]] : [[0, -h * .62, 11], [-13, -h * .5, 10], [13, -h * .52, 10], [-4, -h * .4, 9], [7, -h * .7, 9]];
-  pts.forEach(function (p) { stems += '<path d="M' + (w / 2) + ' -4 Q' + (w / 2 + p[0] * .4) + ' ' + (p[1] * .5) + ' ' + (w / 2 + p[0]) + ' ' + p[1] + '" stroke="#4E6B3A" stroke-width="1.6" fill="none"/>'; heads += decorFlower(w / 2 + p[0], p[1], p[2], f[1], f[2], f[3]); });
-  if (tall) stems += '<path d="M' + (w / 2) + ' ' + (-h * .3) + ' q-14 -6 -20 -18 q12 2 20 12Z M' + (w / 2) + ' ' + (-h * .45) + ' q14 -8 18 -22 q-12 4 -18 16Z" fill="#5E7F45"/>';
-  return stems + heads;
+function openDuoGallery(who) {
+  var g = (ROOM.pack && ROOM.pack.duo && ROOM.pack.duo.gallery) || {};
+  DUO.who = who || DUO.who; armRoom();
+  $('#dg').dataset.who = DUO.who; $('#dg').hidden = false;
+  $('#dgWeek').textContent = g.week ? g.week.replace(/^(\d+)-W(\d+)$/, '$1年 第$2週') + ' の額（毎週月曜に掛け替え）' : '';
+  [].forEach.call($('#dg').querySelectorAll('.dg-tabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.who === DUO.who)); });
+  var who = DUO.who === 'lucie' ? 'Lucie' : 'Camille';
+  fill($('#dgWall'), (g[DUO.who] || []).map(function (it) {
+    var im = h('img', { alt: it.title || '' });
+    duoImg(it.name).then(function (u) { im.src = u; }, function () {});
+    return h('figure', { class: 'dg-item' }, [h('p', { class: 'dg-say' }, [h('b', null, [who]), it.say || '']), im, h('figcaption', null, [it.title || ''])]);
+  }));
 }
-function renderDecor() {
-  var m = +todayJst().slice(5, 7) - 1, fc = DECOR_CAM[m], fl = DECOR_LUC[m], box = $('#rdecor');
-  // カミーユ：背の高いガラスの花瓶＋真鍮の燭台（夜だけ灯る）＋小さなクリスタルの香水瓶
-  var cam = '<svg width="200" height="240" viewBox="-20 -230 220 240">' +
-    '<g transform="translate(40 0)">' + decorBouquet(fc, 40, 230, true) +
-      '<path d="M8 -70 Q4 -40 10 0 L30 0 Q36 -40 32 -70 Z" fill="rgba(220,235,240,.28)" stroke="rgba(255,255,255,.7)" stroke-width="1"/>' +
-      '<path d="M11 -40 Q10 -20 13 -2 L27 -2 Q30 -20 29 -40 Z" fill="rgba(170,200,190,.25)"/><path d="M12 -64 L13 -8" stroke="#fff" stroke-width="1.4" opacity=".6"/></g>' +
-    '<g transform="translate(118 0)"><rect x="-14" y="-6" width="28" height="6" rx="2" fill="#B58A3C"/><path d="M-4 -6 L-2 -40 L2 -40 L4 -6 Z" fill="#C9A25A"/><ellipse cx="0" cy="-41" rx="9" ry="2.5" fill="#B58A3C"/>' +
-      '<rect x="-4" y="-78" width="8" height="37" rx="1" fill="#F3EBDD"/><path class="flame" d="M0 -96 C5 -88 5 -82 0 -79 C-5 -82 -5 -88 0 -96Z" fill="#FFD27A"/><circle cx="0" cy="-86" r="16" fill="rgba(255,200,110,.18)" class="flame"/></g>' +
-    '<g transform="translate(160 0)"><path d="M-9 0 L-11 -22 Q0 -28 11 -22 L9 0Z" fill="rgba(232,190,200,.45)" stroke="rgba(255,255,255,.7)"/><rect x="-3" y="-34" width="6" height="8" fill="#C9A25A"/><circle cx="0" cy="-37" r="4.5" fill="rgba(255,255,255,.55)"/></g>' +
-    '</svg>';
-  // リュシー：丸いピッチャーの花束＋湯気の立つマグ＋付箋＋小さな写真立て
-  var luc = '<svg width="190" height="170" viewBox="-10 -160 200 170">' +
-    '<g transform="translate(14 0)">' + decorBouquet(fl, 44, 150, false) +
-      '<path d="M8 -46 Q0 -20 10 0 L34 0 Q44 -20 36 -46 Z" fill="#F7EFE4" stroke="#E2D6C6"/><path d="M36 -38 q12 2 10 14 q-2 8 -10 8" fill="none" stroke="#E2D6C6" stroke-width="3"/><path d="M10 -30 L36 -30" stroke="' + fl[1] + '" stroke-width="3" opacity=".7"/></g>' +
-    '<g transform="translate(96 0)"><g class="steam" fill="none" stroke="#fff" stroke-width="1.4"><path d="M-4 -34 q-4 -6 0 -12"/><path d="M4 -34 q4 -6 0 -12" style="animation-delay:1.2s"/></g>' +
-      '<rect x="-11" y="-30" width="22" height="30" rx="4" fill="#F59A7E"/><path d="M11 -24 q9 0 9 8 q0 7 -9 7" fill="none" stroke="#F59A7E" stroke-width="3"/><circle cx="0" cy="-16" r="4" fill="#fff" opacity=".8"/></g>' +
-    '<g transform="translate(150 -4) rotate(-6)"><rect x="-22" y="-40" width="44" height="40" fill="#FFF3A8"/><rect x="-10" y="-44" width="20" height="8" fill="rgba(245,154,126,.7)"/>' +
-      '<path d="M-15 -26 h26 M-15 -18 h20 M-15 -10 h24" stroke="#B0763A" stroke-width="1.3" stroke-linecap="round"/><path d="M8 -8 q3 -4 6 0 q3 -4 6 0 l-6 6z" fill="#F07A7A" transform="translate(-4 0) scale(.7)"/></g>' +
-    '</svg>';
-  box.innerHTML = '<div class="paper pc"></div><div class="paper pl"></div>' +
-    '<div class="nook nl">' + luc + '<span class="lab">リュシーの花　' + fl[0] + '</span></div>' +
-    '<div class="nook nc">' + cam + '<span class="lab">カミーユの花　' + fc[0] + '</span></div>';
-}
+$('#dgOpen').addEventListener('click', function () { openDuoGallery(); });
+$('#dgBack').addEventListener('click', function () { $('#dg').hidden = true; });
+[].forEach.call(document.querySelectorAll('#dg .dg-tabs button'), function (b) { b.addEventListener('click', function () { openDuoGallery(b.dataset.who); }); });
+
 // 姿の絵：時間帯に合う場面から1枚。絵はその都度 GAS から（端末に残さない）
 var FIG_SCENES = { night: ['night', 'bath'], day: ['day', 'bath'], sleep: ['sleep', 'day'] };
 function showFigure(t, photo) {
-  var figs = notHidden(ROOM.pack && ROOM.pack.figures).filter(function (x) { return !isLucie(x); }), f = $('#rfig');
+  var figs = notHidden(ROOM.pack && ROOM.pack.figures), f = $('#rfig');
   if (!figs.length) { f.classList.remove('on'); return; }
   var scene = photo && photo.bed ? 'sleep' : t === 'night' || t === 'dusk' ? 'night' : t === 'dawn' ? 'sleep' : 'day', list = [];
   (FIG_SCENES[scene] || [scene]).forEach(function (s) { list = list.concat(figs.filter(function (x) { return x.scene === s; })); });
@@ -7819,7 +7816,19 @@ function mockInit() {
     tastings: [{ id: 'mt1', at: T + 'T20:00', date: addDays(T, -3), kind: 'ウイスキー', name: '見本のシングルモルト 12年', maker: '見本の蒸留所', style: 'スペイサイド', where: '自宅', abv: 43, look: '琥珀', nose: '干しぶどう、蜂蜜', palate: '甘く、なめらか', finish: '中くらい', tags: ['シェリー', '蜂蜜'], score: 4, again: 'yes', memo: '' }]
   };
 }
-var MOCK_LUCIE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 520"><g fill="rgba(245,154,126,.55)" stroke="rgba(255,240,230,.8)" stroke-width="2"><circle cx="100" cy="70" r="42"/><path d="M58 62 Q60 20 100 22 Q140 20 142 62 L146 96 Q100 84 54 96 Z" fill="rgba(30,22,20,.7)"/><path d="M52 140 Q100 110 148 140 L160 330 L40 330 Z"/><path d="M62 330 L72 510 L92 510 L98 340 L102 340 L108 510 L128 510 L138 330 Z" fill="rgba(30,22,20,.55)"/></g><text x="100" y="230" text-anchor="middle" font-size="20" fill="#fff">Lucie（見本）</text></svg>');  // 見本だけ。本物はリュシーの絵
+var MOCK_DUO = {  // 見本だけ。本物は Drive の Cellar/二人の絵 と duo-gallery.json（毎週月曜に掛け替え）
+  scenes: [{ name: 'duo-office', slot: 'day' }, { name: 'duo-coffee', slot: 'day' }, { name: 'duo-reception', slot: 'day' }, { name: 'duo-counter', slot: 'day' },
+    { name: 'duo-rooftop', slot: 'dusk' }, { name: 'duo-cellar', slot: 'dusk' }, { name: 'duo-tasting', slot: 'night' }, { name: 'duo-lounge', slot: 'night' }, { name: 'duo-bar-night', slot: 'night' }],
+  decor: { camille: { name: 'decor-camille', label: 'カミーユの飾り　白いアマリリスと深紅の薔薇' }, lucie: { name: 'decor-lucie', label: 'リュシーの飾り　ガーベラと赤い実' } },
+  gallery: { week: '2026-W51',
+    camille: [
+      { name: 'decor-camille', title: '今週の花　白いアマリリスと深紅の薔薇', say: '年の瀬は白と深い赤。蝋燭は、あなたが帰ってくる時間に合わせて灯しておくわ。' },
+      { name: 'duo-cellar', title: '樽の通路で', say: 'この通路の匂いが好き。眠っている時間ごと、味になっていくから。' },
+      { name: 'duo-rooftop', title: '屋上の夕方', say: '一日の終わりに、ここで少しだけ休みましょう。グラスは二つ用意してあるの。' } ],
+    lucie: [
+      { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: '健人さんの机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
+      { name: 'duo-coffee', title: '休憩室で', say: '先輩、コーヒー淹れるのが本当に上手なんです。わたしもいつか追いつきます。' },
+      { name: 'duo-office', title: '書類の山の前で', say: '判子、まっすぐ押せるようになりました。……って、こんなの報告することじゃないですね。' } ] } };
 var MOCK_ROOM = {  // 見本だけ。本物は Code.gs の ROOM_DEFAULTS
   // 眺めるのセリフの見本（本物の文は公開ページに置かない）。名前があるものだけが眺めるに出る
   gazeSets: { sado: { 'scene-night-1': ['（見本）S・ひかえめ', '（見本）S・ふつう', '（見本）S・近め'] }, maso: { 'scene-night-1': ['（見本）M・ひかえめ', '（見本）M・ふつう', '（見本）M・近め'] } },
@@ -8017,7 +8026,8 @@ function mockRoute(p) {
       return ok({ items: db.talks, synced: '' });
     }
     case 'talkdel': { var b2 = db.talks.length; db.talks = db.talks.filter(function (x) { return x.id !== p.id; }); return b2 === db.talks.length ? ng('その話はありません') : ok({ items: db.talks, synced: '' }); }
-    case 'room': return p.room === 'mock' ? ok({ defaults: MOCK_ROOM, figures: params.get('scenes') === '1' ? [{ name: 'cam-day-1', scene: 'day' }, { name: 'cam-night-1', scene: 'night' }, { name: 'cam-sleep-1', scene: 'sleep' }, { name: 'luc-day-1', scene: 'day' }, { name: 'luc-night-1', scene: 'night' }] : [], night: { generated: '', lines: [] }, content: { shop: [], songs: [], hobby: [], night: [] },
+    case 'duo': return p.room === 'mock' ? ok({ ready: true, name: p.name, url: IMG_BASE + 'duo/' + p.name + '.jpg' }) : ng('room');
+    case 'room': return p.room === 'mock' ? ok({ duo: MOCK_DUO, defaults: MOCK_ROOM, figures: params.get('scenes') === '1' ? [{ name: 'cam-day-1', scene: 'day' }, { name: 'cam-night-1', scene: 'night' }, { name: 'cam-sleep-1', scene: 'sleep' }] : [], night: { generated: '', lines: [] }, content: { shop: [], songs: [], hobby: [], night: [] },
       music: { ready: false }, amazon: { ready: false }, gallery: db.gallery, answers: db.answers, hidden: db.hidden || [],
       scenes: params.get('scenes') === '1' ? [{ name: 'scene-day-1', slot: 'day', up: 1 }, { name: 'scene-night-1', slot: 'night', up: 1 }] : [], err: {} }) : ng('room');
     // タイムカード（2026-10-22）。目安の時間は見本の値（本物はサーバの手持ち）
@@ -8185,7 +8195,7 @@ function mockRoute(p) {
     case 'galleryimg': { if (p.room !== 'mock') return ng('room'); var gi = db.galimg[p.id]; return ok(gi ? { ready: true, id: p.id, mime: gi.mime, data: gi.data } : { ready: false }); }
     case 'gallerysee': { if (p.room !== 'mock') return ng('room'); db.gallery.forEach(function (x) { if (x.id === p.id) x.seen = now; }); return ok({ items: db.gallery }); }
     // 姿の絵も ?scenes=1 のときだけ部屋の写真で代用（眺めるの見本）
-    case 'figure': return p.room !== 'mock' ? ng('room') : /^luc/.test(p.name) ? ok({ ready: true, name: p.name, url: MOCK_LUCIE }) : params.get('scenes') === '1' ? ok({ ready: true, name: p.name, url: IMG_BASE + ({ 'cam-day-1': 'kitchen', 'cam-night-1': 'genkan', 'cam-sleep-1': 'bednight' }[p.name] || 'kura') + '.jpg' }) : ok({ ready: false, reason: 'モックには絵を置かない' });
+    case 'figure': return p.room !== 'mock' ? ng('room') : params.get('scenes') === '1' ? ok({ ready: true, name: p.name, url: IMG_BASE + ({ 'cam-day-1': 'kitchen', 'cam-night-1': 'genkan', 'cam-sleep-1': 'bednight' }[p.name] || 'kura') + '.jpg' }) : ok({ ready: false, reason: 'モックには絵を置かない' });
     default: return ng('unknown action: ' + p.action);
   }
 }
