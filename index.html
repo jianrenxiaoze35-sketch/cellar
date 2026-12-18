@@ -7819,6 +7819,7 @@ function mockInit() {
     tastings: [{ id: 'mt1', at: T + 'T20:00', date: addDays(T, -3), kind: 'ウイスキー', name: '見本のシングルモルト 12年', maker: '見本の蒸留所', style: 'スペイサイド', where: '自宅', abv: 43, look: '琥珀', nose: '干しぶどう、蜂蜜', palate: '甘く、なめらか', finish: '中くらい', tags: ['シェリー', '蜂蜜'], score: 4, again: 'yes', memo: '' }]
   };
 }
+var MOCK_LUCIE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 520"><g fill="rgba(245,154,126,.55)" stroke="rgba(255,240,230,.8)" stroke-width="2"><circle cx="100" cy="70" r="42"/><path d="M58 62 Q60 20 100 22 Q140 20 142 62 L146 96 Q100 84 54 96 Z" fill="rgba(30,22,20,.7)"/><path d="M52 140 Q100 110 148 140 L160 330 L40 330 Z"/><path d="M62 330 L72 510 L92 510 L98 340 L102 340 L108 510 L128 510 L138 330 Z" fill="rgba(30,22,20,.55)"/></g><text x="100" y="230" text-anchor="middle" font-size="20" fill="#fff">Lucie（見本）</text></svg>');  // 見本だけ。本物はリュシーの絵
 var MOCK_ROOM = {  // 見本だけ。本物は Code.gs の ROOM_DEFAULTS
   // 眺めるのセリフの見本（本物の文は公開ページに置かない）。名前があるものだけが眺めるに出る
   gazeSets: { sado: { 'scene-night-1': ['（見本）S・ひかえめ', '（見本）S・ふつう', '（見本）S・近め'] }, maso: { 'scene-night-1': ['（見本）M・ひかえめ', '（見本）M・ふつう', '（見本）M・近め'] } },
@@ -8184,7 +8185,7 @@ function mockRoute(p) {
     case 'galleryimg': { if (p.room !== 'mock') return ng('room'); var gi = db.galimg[p.id]; return ok(gi ? { ready: true, id: p.id, mime: gi.mime, data: gi.data } : { ready: false }); }
     case 'gallerysee': { if (p.room !== 'mock') return ng('room'); db.gallery.forEach(function (x) { if (x.id === p.id) x.seen = now; }); return ok({ items: db.gallery }); }
     // 姿の絵も ?scenes=1 のときだけ部屋の写真で代用（眺めるの見本）
-    case 'figure': return p.room !== 'mock' ? ng('room') : params.get('scenes') === '1' ? ok({ ready: true, name: p.name, url: IMG_BASE + ({ 'cam-day-1': 'kitchen', 'cam-night-1': 'genkan', 'cam-sleep-1': 'bednight' }[p.name] || 'kura') + '.jpg' }) : ok({ ready: false, reason: 'モックには絵を置かない' });
+    case 'figure': return p.room !== 'mock' ? ng('room') : /^luc/.test(p.name) ? ok({ ready: true, name: p.name, url: MOCK_LUCIE }) : params.get('scenes') === '1' ? ok({ ready: true, name: p.name, url: IMG_BASE + ({ 'cam-day-1': 'kitchen', 'cam-night-1': 'genkan', 'cam-sleep-1': 'bednight' }[p.name] || 'kura') + '.jpg' }) : ok({ ready: false, reason: 'モックには絵を置かない' });
     default: return ng('unknown action: ' + p.action);
   }
 }
