@@ -490,6 +490,36 @@ a.ev:hover .ttl { text-decoration: underline; }
 .lt-sec.shut > :not(h3):not(.lt-margin) { display: none !important; }
 .lt-sec.shut > h3 { margin-bottom: 0; }
 .lt-sum button { --sw: var(--cat, var(--pen)); }
+/* v6.2（2026-12-19）：見回りを短く。欄は項目ごとのカード。たたむと見出しの横に「数＋ひとこと」だけ */
+.letter > .lt-sec { background: color-mix(in srgb, var(--letter) 82%, var(--paper)); border: 1px solid var(--lt-rule); border-left: 4px solid var(--cat);
+  border-radius: 10px; padding: 12px clamp(12px, 2vw, 20px) 14px; margin-top: 14px; }
+.letter > .lt-sec > h3 { background: none; border-left: 0; padding: 0; margin: 0; }
+.letter > .lt-sec:not(.shut) > h3 { margin-bottom: 8px; }
+.lt-tog { flex-wrap: wrap; row-gap: 2px; }
+.lt-one { display: none; align-items: baseline; gap: 8px; margin-left: auto; font: 13px/1.4 var(--gothic); color: var(--muted); min-width: 0; }
+.lt-one b { font: 600 18px/1.2 var(--gothic); color: var(--ink); font-variant-numeric: tabular-nums; }
+.lt-one.bad b { color: var(--crit); }
+.lt-one span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; }
+.lt-sec.shut .lt-one { display: inline-flex; }
+.lt-sec.shut .lt-tog > small { display: none; }
+@media (max-width: 699px) { .tl .ev { font-size: 12.5px; } .tl .ev .when { display: none; } }
+.lt-sec.shut > .lt-margin { display: none !important; }
+.letter > .lt-sec.shut { padding-bottom: 12px; cursor: pointer; }
+.lt-cam.lt-open > :not(:first-child):not(.lt-more) { display: none; }
+.lt-cam.lt-open.more > :not(:first-child):not(.lt-more) { display: block; }
+.lt-cam.lt-open .lt-hello { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 0; }
+.lt-cam.lt-open.more .lt-hello { display: block; }
+.lt-more { border: 0; background: none; color: var(--cam); font: 12.5px var(--gothic); padding: 4px 0 0; cursor: pointer; }
+@media (max-width: 999px) {
+  .lt-sum { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 6px -4px 2px; padding: 2px 4px 6px; }
+  .lt-sum button { flex: 0 0 auto; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 104px; text-align: left; cursor: pointer;
+    border: 1px solid var(--lt-rule); border-left: 3px solid var(--sw, var(--pen)); border-radius: 6px; background: var(--letter); padding: 6px 10px; color: var(--ink); font: inherit; }
+  .lt-sum .k { font: 600 12.5px/1.4 var(--pen-font); color: var(--pen); }
+  .lt-sum .v { font: 600 19px/1.2 var(--gothic); font-variant-numeric: tabular-nums; }
+  .lt-sum .v.bad { color: var(--crit); }
+  .lt-sum .s { display: none; }
+  .lt-one span { display: none; }
+}
 .lt-sum button.shut { opacity: .62; }
 /* カミーユの言葉：角の丸い枠と、枠の上の名前 */
 .lt-cam { position: relative; margin: 16px 0 8px; padding: 18px clamp(12px, 2vw, 20px) 10px; border: 1.5px solid color-mix(in srgb, var(--cam) 50%, transparent); border-radius: 12px;
@@ -772,9 +802,9 @@ a.ev:hover .ttl { text-decoration: underline; }
 #canvas { overflow: hidden; overflow: clip; background: #0B1220; color: #F5F7F8; }
 /* v5：仕事ページの中の1枚。全画面（.full）は前のキャンバスと同じ大きさ */
 #canvas.board { position: relative; height: clamp(320px, 46vw, 520px); margin: 0; border-radius: 6px; isolation: isolate;
-  border: 14px solid var(--win-frame); box-shadow: 0 0 0 1px var(--win-edge), 0 24px 34px -26px var(--win-shadow); }
+  border: 14px solid var(--win-frame); border-image: linear-gradient(160deg, color-mix(in srgb, var(--win-frame) 80%, #fff), var(--win-frame) 35% 65%, var(--win-edge)) 14; box-shadow: 0 0 0 1px var(--win-edge), 0 24px 34px -26px var(--win-shadow); }
 /* v5.1（2026-11-07）：窓にする。木の枠・ガラスの奥行きと映り込み・桟（PC）・窓台。全画面のときは枠を外す */
-:root { --win-frame: #ECE6DA; --win-edge: #C8BEAD; --win-sill: #DED5C4; --win-shadow: rgba(48, 36, 18, .32); }
+:root { --win-frame: #7B5A3E; --win-edge: #4A3424; --win-sill: #8C6A4B; --win-shadow: rgba(48, 30, 14, .42); }   /* v6.2：胡桃の木枠 */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win-frame: #35312C; --win-edge: #1D1B18; --win-sill: #2C2925; --win-shadow: rgba(0, 0, 0, .55); } }
 :root[data-theme="dark"] { --win-frame: #35312C; --win-edge: #1D1B18; --win-sill: #2C2925; --win-shadow: rgba(0, 0, 0, .55); }
 .cv-win { position: relative; margin: 4px 0 50px; padding-bottom: 13px; }
@@ -980,6 +1010,20 @@ a.ev:hover .ttl { text-decoration: underline; }
 #canvas.board:not(.full) .cv-ctl { bottom: 62px; right: 14px; }
 #canvas.full { position: fixed; inset: 0; z-index: 60; height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
 #cvScene { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* v6.2（2026-12-19・本人の指示「窓をリアルに美しく」）：窓の外は Canva で作った写真の景色。時間帯で静かに掛け替える。
+   写真が読めないときは、これまでの色の場と描いた丘がそのまま見える */
+.cv-photo { position: absolute; inset: 0; pointer-events: none; }
+.cv-photo i { position: absolute; inset: 0; background: center 62% / cover no-repeat; opacity: 0; transition: opacity 4s ease, filter 60s ease; }
+.cv-photo i.on { opacity: 1; }
+.cv-photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6, 10, 22, .58), rgba(6, 10, 22, .12) 48%, rgba(6, 10, 22, .1) 62%, rgba(6, 10, 22, .5)),
+              linear-gradient(rgba(6, 10, 22, .1), transparent 30% 70%, rgba(6, 10, 22, .45)); }
+#canvas.photo .cv-season .land { display: none; }
+#canvas.photo .cv-season .frost { opacity: .55; }
+.cv-photo i.f-dawn { filter: brightness(.78) saturate(.85) hue-rotate(-6deg); }
+.cv-photo i.f-golden { filter: brightness(.9) sepia(.28) saturate(1.15); }
+.cv-photo i.f-dusk { filter: brightness(.55) sepia(.3) saturate(1.1) hue-rotate(-14deg); }
+.cv-photo i.f-night { filter: brightness(.32) saturate(.7) hue-rotate(12deg); }
 .cv { position: absolute; inset: 0; padding: max(30px, env(safe-area-inset-top)) clamp(20px, 4.5vw, 72px) max(26px, env(safe-area-inset-bottom));
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px 56px;
   transition: transform 8s ease, padding-top .4s ease; text-shadow: 0 1px 2px rgba(0, 0, 0, .28), 0 2px 26px rgba(0, 0, 0, .38); }
@@ -1578,6 +1622,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     <div class="cv-win">
     <section id="canvas" class="board" aria-label="キャンバス">
       <canvas id="cvScene" aria-hidden="true"></canvas>
+      <div class="cv-photo" id="cvPhoto" aria-hidden="true"><i></i><i></i></div>
       <div class="cv-season" id="cvSeason" aria-hidden="true"><svg class="land" id="cvLand" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg><div id="cvBeasts"></div><div class="fall" id="cvFall"></div><div class="frost"></div><div class="drift"></div><div id="cvFlyers"></div></div>
       <div class="cv-sos" id="cvSos" role="status" aria-live="assertive" hidden><span id="cvSosWho"></span><span class="el" id="cvSosEl"></span></div>
       <div class="cv" id="cv">
@@ -2014,7 +2059,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-19 v6.1b';
+var BUILD = '2026-12-19 v6.2';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -2650,8 +2695,10 @@ function todayItems() {
   (d.overall || []).forEach(function (r) { add(r, 'overall'); });
   return { timed: timed, allday: allday };
 }
-var PX = 56;
+var PX = 56;   // v6.2：スマホは1時間を詰める（PXm）
+function pxH() { return innerWidth < 700 ? 30 : 56; }
 function renderTimeline() {
+  PX = pxH();
   var tl = $('#tl'), ad = $('#allday');
   if (!S.today) { fill(ad, []); tl.style.height = ''; fill(tl, [ERR.today ? state('予定を読めませんでした：' + ERR.today.message, true) : state('読み込み中…')]); return; }
   var it = todayItems(), hh = hourOf(jstNow()), evs = it.timed;
@@ -3723,6 +3770,12 @@ function rdSummary() {
     { h: 'rdH3', k: '数字', v: st ? st.querySelector('b').textContent : '…', s: (txt('#rdMonth') ? txt('#rdMonth') + '　' : '') + (st ? st.querySelector('span').textContent : '') },
     { h: 'rdH4', k: '今日の動き', v: txt('#rdMovesN') || '…' }
   ];
+  tiles.forEach(function (t) {
+    var hd = $('#' + t.h); if (!hd) return;
+    var one = hd.querySelector('.lt-one'); if (!one) { one = h('span', { class: 'lt-one' }); (hd.querySelector('.lt-tog') || hd).appendChild(one); }
+    one.className = 'lt-one' + (t.bad ? ' bad' : '');
+    fill(one, [h('b', null, [t.v]), t.s ? h('span', null, [t.s]) : null]);
+  });
   fill(box, tiles.map(function (t) {
     var sec = $('#' + t.h); sec = sec && sec.closest('section');
     var cs = sec ? getComputedStyle(sec).getPropertyValue('--cat').trim() : '';
@@ -3733,8 +3786,9 @@ function rdSummary() {
 }
 
 /* ── 見出しで欄を開け閉め（v5.2）。たたんだ欄はこの端末に覚えておく ── */
-var RD_SHUT_KEY = 'cellar.rdShut';
-function rdShutGet() { try { return JSON.parse(localStorage.getItem(RD_SHUT_KEY) || '[]') || []; } catch (e) { return []; } }
+var RD_SHUT_KEY = 'cellar.rdShut2';   // v6.2（2026-12-19）：初めは「今日の予定」「承認すること」だけ開き、ほかは1行の要約にたたむ
+var RD_SHUT_DEF = ['rdH6', 'rdH1', 'rdH2', 'rdH3', 'rdH4', 'rdH5'];
+function rdShutGet() { try { var v = localStorage.getItem(RD_SHUT_KEY); return v == null ? RD_SHUT_DEF.slice() : JSON.parse(v) || []; } catch (e) { return RD_SHUT_DEF.slice(); } }
 function rdShutSave() {
   var ids = Array.prototype.map.call(document.querySelectorAll('.letter > .lt-sec.shut > h3'), function (x) { return x.id; });
   try { localStorage.setItem(RD_SHUT_KEY, JSON.stringify(ids)); } catch (e) {}
@@ -3767,6 +3821,15 @@ function rdFoldInit() {
     rdShutSave(); rdFoldBtn(); rdSummary(); if (all && RD.v) renderRounds();
   });
   rdFoldBtn();
+  Array.prototype.forEach.call(document.querySelectorAll('.letter > .lt-sec'), function (sec) {
+    sec.addEventListener('click', function (e) { if (sec.classList.contains('shut') && !e.target.closest('.lt-tog')) rdFold(sec, false); });
+  });
+  var op = document.querySelector('.lt-cam.lt-open');
+  if (op && !op.querySelector('.lt-more')) {
+    var mb = h('button', { type: 'button', class: 'lt-more' }, ['続きを読む']);
+    mb.addEventListener('click', function () { var m = op.classList.toggle('more'); mb.textContent = m ? 'たたむ' : '続きを読む'; op.appendChild(mb); });
+    op.appendChild(mb);
+  }
 }
 rdFoldInit();
 
@@ -7566,7 +7629,28 @@ function ssFall(se, tod) {
     el.appendChild(b); box.appendChild(el);
   }
 }
+// v6.2：窓の外の写真（Canva）。時間帯ごとに写真があればそれを、なければ昼の写真に時間の色をかける
+var CV_PHOTO = { day: 'window-day', dawn: 'window-day', golden: 'window-day', dusk: 'window-night', night: 'window-night' }, CV_PH = { key: '', ok: {} };
+function cvPhotoTick() {
+  var box = $('#cvPhoto'); if (!box) return;
+  var d = jstNow(), ph = phaseOf(hourOf(d), sunOf(d)), want = CV_PHOTO[ph] || 'window-day';
+  var name = CV_PH.ok[want] === false ? 'window-day' : want, key = name + '|' + ph;
+  if (key === CV_PH.key) return;
+  if (CV_PH.ok[name] === undefined) {   // 初めての絵は読めてから出す（ない絵は昼の絵で代わりに）
+    CV_PH.ok[name] = 'wait'; var im = new Image();
+    im.onload = function () { CV_PH.ok[name] = true; cvPhotoTick(); };
+    im.onerror = function () { CV_PH.ok[name] = false; cvPhotoTick(); };
+    im.src = IMG_BASE + name + '.jpg'; return;
+  }
+  if (CV_PH.ok[name] !== true) return;
+  CV_PH.key = key;
+  var ls = box.children, cur = ls[0].classList.contains('on') ? 0 : 1, nx = ls[cur ^ 1];
+  nx.style.backgroundImage = 'url(' + IMG_BASE + name + '.jpg)';
+  nx.className = 'on' + (name === 'window-day' && ph !== 'day' ? ' f-' + ph : name !== 'window-day' ? '' : '');
+  ls[cur].classList.remove('on'); $('#canvas').classList.add('photo');
+}
 function seasonTick() {
+  cvPhotoTick();
   var se = seasonNow(), h = hourOf(jstNow()), tod = todOf(h), box = $('#cvSeason'); if (!box) return;
   if (se !== SEASON.cur) { $('#cvLand').innerHTML = ssLand(se); box.className = 'cv-season s-' + se + ' tod-' + tod; SEASON.cur = ''; }
   if (se !== SEASON.cur || tod !== SEASON.tod) {
