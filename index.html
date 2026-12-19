@@ -835,7 +835,7 @@ a.ev:hover .ttl { text-decoration: underline; }
 .cv-season.tod-eve .photo { filter: brightness(.7) sepia(.35) saturate(1.1); }
 .cv-season.tod-night .photo { filter: brightness(.32) saturate(.5) hue-rotate(12deg); }
 .cv-season.tod-night .photo.on { opacity: .85; }
-.cv-win { position: relative; margin: 4px 0 50px; padding-bottom: 13px; }
+.cv-win { position: relative; margin: 4px 0 30px; padding-bottom: 13px; }
 .cv-win::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: 0; height: 15px; border-radius: 3px;
   background: linear-gradient(var(--win-sill), color-mix(in srgb, var(--win-sill) 78%, #000)); box-shadow: 0 0 0 1px var(--win-edge), 0 12px 18px -12px var(--win-shadow); }
 #canvas.board:not(.full)::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
@@ -848,7 +848,7 @@ a.ev:hover .ttl { text-decoration: underline; }
   #canvas.board:not(.full) .cv::after { grid-column: 1 / -1; grid-row: 4; align-self: start; height: 9px; margin: -10px -60px 0;
     background: linear-gradient(var(--win-edge), var(--win-frame) 28% 72%, var(--win-edge)); }
 }
-@media (max-width: 760px) { #canvas.board { border-width: 9px; } .cv-win::after { left: -6px; right: -6px; } .cv-win { margin-bottom: 42px; } }
+@media (max-width: 760px) { #canvas.board { border-width: 9px; } .cv-win::after { left: -6px; right: -6px; } .cv-win { margin-bottom: 26px; } }
 
 /* v5.9（2026-11-14・本人の指示）：窓の外の季節と小鳥。遠くの山・丘・木立を季節の色で描き（春＝桜・夏＝緑・秋＝紅葉・冬＝雪）、
    花びら・木の葉・雪・夏の夜の蛍がゆっくり舞う。朝夕と夜は景色を暗く。昼はときどき鳥が窓の外を横切り（夏はツバメ）、
@@ -928,6 +928,25 @@ a.ev:hover .ttl { text-decoration: underline; }
 @keyframes bsLeg { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
 @keyframes bsBob { from { transform: translateY(0); } to { transform: translateY(-.8px); } }
 @keyframes bsWag { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+/* v6.3（2026-12-19・本人の指示「窓の周りのギミックもキャンバで」）：窓台のカップ・グラス・餌皿・巣は Canva の写真。
+   写真が読めたら .ph-on が付き、描いた絵の代わりに写真を出す（カップの湯気だけは描いたものを重ねる） */
+.toy img.ph, .feeder img.ph, .nest img.ph { display: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.ph-on .toy img.ph, .ph-on .feeder img.ph, .ph-on .nest img.ph { display: block; height: auto; filter: drop-shadow(0 3px 3px rgba(30, 18, 8, .35)); }
+.ph-on .toy[data-k="cup"] img.ph { width: 66px; }
+.ph-on .toy[data-k="cup"] svg { position: absolute; left: 0; bottom: 6px; width: 66px !important; height: 80px !important; pointer-events: none; }
+.ph-on .toy[data-k="cup"] svg > :not(.steam):not(defs) { display: none; }
+.ph-on .toy[data-k="glass"] img.ph { width: 44px; }
+.ph-on .toy[data-k="glass"] svg { display: none; }
+.ph-on .toy.clink img.ph, .ph-on .feeder.fill img.ph { animation: tyClink .5s ease-out; transform-origin: 50% 100%; }
+.ph-on .feeder { height: auto; width: 50px; }
+.ph-on .feeder svg { display: none; }
+.ph-on .feeder img.ph { width: 100%; transition: filter 1.2s ease; }
+.ph-on .feeder.empty img.ph { filter: saturate(.25) brightness(.8) drop-shadow(0 3px 3px rgba(30, 18, 8, .35)); }
+.ph-on .nest { height: auto; width: 58px; bottom: -3px; }
+.ph-on .nest img.ph { width: 100%; }
+@media (max-width: 760px) { .ph-on .toy[data-k="cup"] img.ph, .ph-on .toy[data-k="cup"] svg { width: 48px !important; } .ph-on .toy[data-k="cup"] svg { height: 58px !important; bottom: 4px; }
+  .ph-on .toy[data-k="glass"] img.ph { width: 32px; } .ph-on .feeder { width: 40px; } .ph-on .nest { width: 46px; } }
 /* 窓台の巣・餌皿・小鳥が置いていったもの */
 .nest, .feeder, .gift { position: absolute; bottom: -1px; transform: translateX(-50%); }
 .nest { width: 58px; height: 32px; pointer-events: none; }
@@ -946,6 +965,8 @@ a.ev:hover .ttl { text-decoration: underline; }
 @keyframes nsGrow { from { opacity: 0; transform: translateY(-6px) scale(.8); } to { opacity: 1; transform: none; } }
 @keyframes gfDrop { from { transform: translate(-50%, -12px); } to { transform: translate(-50%, 0); } }
 /* 窓の下のコース（2車線）。奥の車線＝青のワゴン、手前＝赤のクーペ。左の信号が赤・赤・青でスタート、右の白黒の線がゴール */
+/* v6.3（2026-12-19・本人の指示「車のは無しでいい」）：窓の下のレースは出さない */
+.track { display: none !important; }
 .track { position: absolute; left: 1%; right: 1%; top: calc(100% + 8px); height: 22px; z-index: 6; pointer-events: none; border-radius: 4px;
   background: linear-gradient(#4C4F54, #34373B); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 6px 10px -6px rgba(0, 0, 0, .45); }
 .track::before { content: ""; position: absolute; left: 8px; right: 8px; top: 50%; height: 1.5px; margin-top: -1px;
@@ -1653,7 +1674,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
       </div>
     </section>
     <div class="sill" id="sill" aria-hidden="true">
-      <div class="toy" data-k="cup"><svg viewBox="0 0 64 80">
+      <div class="toy" data-k="cup"><img class="ph" data-ph="sill-cup" alt=""><svg viewBox="0 0 64 80">
         <defs>
           <filter id="tyBlur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter>
           <filter id="tySteamBlur" x="-100%" y="-30%" width="300%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
@@ -1681,7 +1702,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
         <path d="M45.5 49 C45 56 43.8 61.5 42 65.5" fill="none" stroke="#9C9283" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
         <path d="M15 42.6 C20 40.9 26 40.6 30 40.6" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity=".9"/>
       </svg></div>
-      <div class="toy" data-k="glass"><svg viewBox="0 0 44 58">
+      <div class="toy" data-k="glass"><img class="ph" data-ph="sill-glass" alt=""><svg viewBox="0 0 44 58">
         <defs>
           <clipPath id="tyGlassIn"><path d="M6.7 9 L37.3 9 L35.9 47.4 L8.1 47.4 Z"/></clipPath>
           <linearGradient id="tyWhisky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B25E"/><stop offset=".35" stop-color="#C9781F"/><stop offset="1" stop-color="#7E4210"/></linearGradient>
@@ -1710,7 +1731,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
         <path d="M34.4 14 L33.2 44" stroke="#FFFFFF" stroke-width=".8" stroke-linecap="round" opacity=".35"/>
       </svg></div>
       <div class="nest" id="sillNest"></div>
-      <div class="feeder" id="sillFeeder" title="押すと餌を足す"><svg viewBox="0 0 46 19">
+      <div class="feeder" id="sillFeeder" title="押すと餌を足す"><img class="ph" data-ph="sill-seeds" alt=""><svg viewBox="0 0 46 19">
         <defs><linearGradient id="fdDish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F1E8"/><stop offset="1" stop-color="#BDB3A2"/></linearGradient></defs>
         <ellipse cx="23" cy="17.8" rx="16" ry="1.5" fill="rgba(40,28,12,.18)"/>
         <path d="M4 9.6 Q6 17.2 23 17.2 Q40 17.2 42 9.6 Z" fill="url(#fdDish)"/>
@@ -2075,7 +2096,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-19 v6.2';
+var BUILD = '2026-12-19 v6.3';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -6640,6 +6661,14 @@ $('#room').addEventListener('pointerdown', armRoom);
 $('#leave').addEventListener('click', function () { setHouse('private'); });
 function roomTime(hh) { return hh < 4 ? 'night' : hh < 9 ? 'dawn' : hh < 16 ? 'day' : hh < 19 ? 'dusk' : 'night'; }
 var IMG_BASE = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? 'img/' : 'https://jianrenxiaoze35-sketch.github.io/cellar/img/';
+// v6.3：窓台の写真（Canva）。4枚とも読めたら写真に切り替える。読めないときは描いた絵のまま
+var SILL_PH = false;
+(function () {
+  var ims = [].slice.call(document.querySelectorAll('#sill img.ph')), left = ims.length + 1, bad = false;
+  function done(ok) { if (!ok) bad = true; if (--left || bad) return; SILL_PH = true; var w = document.querySelector('.cv-win'); if (w) w.classList.add('ph-on'); if (typeof nestDraw === 'function') nestDraw(false); }
+  ims.forEach(function (im) { im.onload = function () { done(true); }; im.onerror = function () { done(false); }; im.src = IMG_BASE + im.getAttribute('data-ph') + '.png'; });
+  var nn = new Image(); nn.onload = function () { done(true); }; nn.onerror = function () { done(false); }; nn.src = IMG_BASE + 'sill-nest.png';
+})();
 // v6.2 仕事ページの背景：湖のそばの家（Genspark）。6〜16時は居間（趣味のものと二人の飾り）、ほかは夕暮れの湖と家の外観。1時間ごとに見直す
 function wallTick() { var hr = new Date(Date.now() + 9 * 3600e3).getUTCHours(); if (typeof MOCK !== 'undefined' && MOCK) { var q = +new URLSearchParams(location.search).get('hh'); if (q >= 0 && new URLSearchParams(location.search).has('hh')) hr = q; }
   document.documentElement.style.setProperty('--wall-img', 'url("' + IMG_BASE + (hr >= 6 && hr < 16 ? 'house-living' : 'house-lake') + '.jpg")'); }
@@ -7453,7 +7482,7 @@ SILL_KEYS.forEach(function (k) {
 /* ───────── v5.10（2026-11-15）：窓の下のコースで車がレース ─────────
    昼（6:30〜17:30）は4〜9分ごと（開いて40〜100秒後に最初の1回）。ゆっくりスタートへ戻り、信号が赤・赤・青で同時に出る。
    勝ったほうに WIN。夕方からはゴールの先に並んで止まり、動くときはライトを点ける。車を押すといつでもレース */
-var RACE = { busy: false, nextT: 0, mode: '', pos: {} }, TR_START = .12, TR_GOAL = .88;
+var RACE = { off: true, busy: false, nextT: 0, mode: '', pos: {} }, TR_START = .12, TR_GOAL = .88;
 function trEl(k) { return document.querySelector('#track .toy[data-k="' + k + '"]'); }
 function trW() { var b = $('#track'); return Math.max(1, b ? b.getBoundingClientRect().width : 1); }
 function trHalf(k) { var el = trEl(k), sv = el && el.querySelector('svg'); return sv ? sv.getBoundingClientRect().width / 2 / trW() : .05; }
@@ -7473,7 +7502,7 @@ function trSet(k, to, ms, ease, slow) {
 }
 function trSig(c) { var g = $('#trSig'); if (g) g.className = 'sig' + (c ? ' ' + c : ''); }
 function race() {
-  if (RACE.busy) return;
+  if (RACE.off || RACE.busy) return;
   RACE.busy = true;
   var later = function (ms, f) { setTimeout(f, ugReduced() ? 10 : ms); };
   SILL_CARS.forEach(function (k, i) { var el = trEl(k); if (el) el.classList.remove('won'); trSet(k, TR_START - trHalf(k) - .006, 3600 + i * 500, 'cubic-bezier(.45,.05,.3,1)', true); });
@@ -7494,6 +7523,7 @@ function race() {
   });
 }
 function raceTime(sc, live, t) {
+  if (RACE.off) return;
   if (!live || RACE.busy) { RACE.mode = sc.car; return; }
   if (sc.car === 'home') {
     SILL_CARS.forEach(function (k, i) { var p = trPark(k); if (Math.abs((RACE.pos[k] || 0) - p) > .01) setTimeout(function () { if (!RACE.busy) trSet(k, p, 6000, '', true); }, i * 4000); });
@@ -7555,7 +7585,7 @@ function nestSvg(n, se, fresh) {
 function nestDraw(fresh) {
   var el = $('#sillNest'); if (!el) return;
   el.style.left = (NEST_X * 100) + '%';
-  el.innerHTML = NEST.n ? '<svg viewBox="0 0 60 32">' + nestSvg(NEST.n, seasonNow(), fresh) + '</svg>' : '';
+  el.innerHTML = !NEST.n ? '' : SILL_PH ? '<img class="ph" alt="" src="' + IMG_BASE + 'sill-nest.png"' + (fresh ? ' style="animation:nsGrow 1.4s ease-out;transform-origin:50% 100%"' : '') + '>' : '<svg viewBox="0 0 60 32">' + nestSvg(NEST.n, seasonNow(), fresh) + '</svg>';
 }
 function nestQuota() { var d = jstDay(); if (NEST.day !== d) { NEST.day = d; NEST.today = 0; } return NEST.n < 6 && NEST.today < 2; }
 function nestGrow() { if (!nestQuota()) return false; NEST.n++; NEST.today++; nestSave(); nestDraw(true); return true; }
@@ -7563,6 +7593,7 @@ function nestGrow() { if (!nestQuota()) return false; NEST.n++; NEST.today++; ne
 function feederDraw() {
   var el = $('#sillFeeder'); if (!el) return;
   el.style.left = (FEED_X * 100) + '%';
+  el.classList.toggle('empty', NEST.seed <= .03);
   var g = el.querySelector('.seeds'); if (!g) return;
   g.style.transform = 'scaleY(' + Math.max(.0001, NEST.seed).toFixed(3) + ')'; g.style.opacity = NEST.seed > .03 ? '1' : '0';
 }
