@@ -77,6 +77,11 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 
 /* ───────── 仕事 ───────── */
 #work { padding: 36px 16px 60px; min-height: 100vh; background: var(--glow), var(--paper); background-attachment: fixed; }
+/* v6.2（2026-12-19・本人の指示「湖の横の豪華で静かな家」）：仕事ページの奥に、湖のほとりの居間（Canva）。
+   Kent の趣味（詩集・レコード・ギター・クラフトビール）と、二人の飾り（カミーユ＝赤いバラと燭台、リュシー＝チューリップと陶器の小鳥）。
+   字が読めるよう、真ん中に紗をかける */
+#work.lake { background: linear-gradient(90deg, color-mix(in srgb, var(--paper) 30%, transparent), color-mix(in srgb, var(--paper) 76%, transparent) 12% 88%, color-mix(in srgb, var(--paper) 30%, transparent)),
+  var(--lake) center / cover no-repeat, var(--paper); background-attachment: fixed; }
 .w-head .w-go { margin-left: 8px; }
 /* 昼と夜（v4.4）：自動（増毛の日の出・日の入）／昼／夜。選んだものはこの端末に覚える */
 .mode-sw { display: inline-flex; margin-left: auto; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); padding: 2px; }
@@ -6604,6 +6609,8 @@ $('#room').addEventListener('pointerdown', armRoom);
 $('#leave').addEventListener('click', function () { setHouse('private'); });
 function roomTime(hh) { return hh < 4 ? 'night' : hh < 9 ? 'dawn' : hh < 16 ? 'day' : hh < 19 ? 'dusk' : 'night'; }
 var IMG_BASE = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? 'img/' : 'https://jianrenxiaoze35-sketch.github.io/cellar/img/';
+(function () { var w = document.getElementById('work'); if (!w) return; var im = new Image();
+  im.onload = function () { w.style.setProperty('--lake', 'url(' + im.src + ')'); w.classList.add('lake'); }; im.src = IMG_BASE + 'lakehouse.jpg'; })();
 function photoFor(t) {
   var wx = S.weather && S.weather.icon, hh = hourOf(jstNow()), late = hh >= 23 || hh < 4;
   var fit = PHOTOS.filter(function (p) { return p.t.indexOf(t) >= 0 && (!p.wx || p.wx === wx) && (!p.late || late); });
