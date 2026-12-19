@@ -77,6 +77,11 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 
 /* ───────── 仕事 ───────── */
 #work { padding: 36px 16px 60px; min-height: 100vh; background: var(--glow), var(--paper); background-attachment: fixed; }
+/* v6.2（2026-12-19）：仕事ページの背景を湖のそばの家の写真に（Genspark・img/house-living.jpg／house-lake.jpg）。真ん中ほど紗を厚くして、上に乗る文字を読みやすく */
+:root { --wall-veil: radial-gradient(78% 70% at 50% 42%, rgba(252, 248, 240, .82), rgba(252, 248, 240, .5) 70%, rgba(252, 248, 240, .22)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --wall-veil: radial-gradient(70% 62% at 50% 40%, rgba(16, 13, 10, .84), rgba(16, 13, 10, .58) 70%, rgba(16, 13, 10, .3)); } }
+:root[data-theme="dark"] { --wall-veil: radial-gradient(70% 62% at 50% 40%, rgba(16, 13, 10, .84), rgba(16, 13, 10, .58) 70%, rgba(16, 13, 10, .3)); }
+#work { background: var(--wall-veil), var(--wall-img, none) center 45% / cover no-repeat, var(--paper); background-attachment: fixed, fixed, scroll; transition: background-image 2s ease; }
 .w-head .w-go { margin-left: 8px; }
 /* 昼と夜（v4.4）：自動（増毛の日の出・日の入）／昼／夜。選んだものはこの端末に覚える */
 .mode-sw { display: inline-flex; margin-left: auto; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); padding: 2px; }
@@ -503,6 +508,28 @@ a.ev:hover .ttl { text-decoration: underline; }
 .lt-cam .lt-ft { margin-top: 2px; }
 .lt-open { margin-top: 6px; }
 .lt-from .lt-and { font-size: .72em; color: var(--luc); margin-left: 2px; }
+/* v6.2（2026-12-19）：見回りを「ひとつずつ」に。タイル＝目次。押した欄だけを全幅で出す。カミーユの書き出しは2行まで（続きを読む） */
+.lt-more { display: none; margin: 4px 0 0; font-size: 12.5px; }
+.letter.one .lt-more { display: inline-block; }
+.letter.one > .lt-sec { display: none; grid-column: 1 / -1 !important; margin-top: 18px; padding-top: 0; border-top: 0; }
+.letter.one > .lt-sec.cur { display: block; animation: rdIn .35s ease; }
+.letter.one > .lt-sec .lt-tog { pointer-events: none; } .letter.one > .lt-sec .lt-tog .chev { display: none; }
+.letter.one > .lt-sec.half .lt-margin { position: static; max-width: none; white-space: normal; text-align: left; margin: 0 0 6px; transform: none; }
+.letter.one #rdFold { display: none; }
+.letter.one .lt-open:not(.more) #rdBack, .letter.one .lt-open:not(.more) .lt-note, .letter.one .lt-open:not(.more) #rdLead .lt-ft { display: none; }
+.letter.one .lt-open:not(.more) #rdHello { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes rdIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.letter.one .lt-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 14px 0 2px; }
+.letter.one .lt-sum button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; cursor: pointer; position: relative;
+  border: 1px solid var(--lt-rule); border-top: 4px solid var(--sw, var(--pen)); border-radius: 10px; padding: 10px 12px 11px; color: var(--ink); font-family: var(--gothic);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--sw) 10%, var(--letter)), var(--letter) 70%); transition: transform .15s ease, box-shadow .15s ease; }
+.letter.one .lt-sum button:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--sw) 70%, transparent); }
+.letter.one .lt-sum button[aria-pressed="true"] { background: color-mix(in srgb, var(--sw) 16%, var(--letter)); box-shadow: inset 0 0 0 2px var(--sw); }
+.letter.one .lt-sum .k { font: 600 13.5px/1.4 var(--pen-font); color: var(--pen); }
+.letter.one .lt-sum .v { font: 600 26px/1.15 var(--gothic); font-variant-numeric: tabular-nums; color: var(--sw); }
+.letter.one .lt-sum .v.bad { color: var(--crit); }
+.letter.one .lt-sum .s { font-size: 12px; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) { .letter.one .lt-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } .letter.one .lt-sum .v { font-size: 22px; } }
 .lt-open .lt-hello { text-indent: 0; }
 .lt-psbox { align-self: stretch; padding-bottom: 4px; }
 .lt-psbox .lt-ps { margin: 0; }
@@ -665,6 +692,17 @@ a.ev:hover .ttl { text-decoration: underline; }
 .dg[data-who="lucie"] .dg-say { background: rgba(255, 244, 236, .95); border-radius: 14px 14px 3px 14px; }
 .dg[data-who="lucie"] .dg-say b { color: #C8603E; }
 .dg-item:nth-child(2n) .dg-say { animation-delay: -3s; }
+.dg-a { cursor: zoom-in; }
+.dg-a img { background: #1d1611; }
+.dg[data-who="album"] .dg-wall { grid-template-columns: repeat(auto-fill, minmax(min(46%, 170px), 1fr)); gap: 22px 16px; }
+.dg[data-who="album"] .dg-item img { border-width: 3px; }
+.dg-tabs button[data-who="album"][aria-pressed="true"] { background: #E8D9B8; color: #2A1D14; }
+.dg-big { position: fixed; inset: 0; z-index: 9; background: rgba(8, 6, 4, .94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; }
+.dg-big[hidden] { display: none; }
+.dg-big img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; box-shadow: 0 18px 50px rgba(0, 0, 0, .7); transition: opacity .3s; }
+.dg-big img.wait { opacity: .35; }
+.dg-big p { margin: 0; color: var(--ivory-dim); font: 13px var(--mincho); }
+.dg-big-nav { display: flex; gap: 8px; }
 @keyframes dgfloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .dg-say { animation: none; } }
 @media (max-width: 760px) { .rnook { right: 12px; bottom: 210px; } .rnook figure { width: 64px; } .rnook figcaption { display: none; } }
@@ -775,8 +813,28 @@ a.ev:hover .ttl { text-decoration: underline; }
   border: 14px solid var(--win-frame); box-shadow: 0 0 0 1px var(--win-edge), 0 24px 34px -26px var(--win-shadow); }
 /* v5.1（2026-11-07）：窓にする。木の枠・ガラスの奥行きと映り込み・桟（PC）・窓台。全画面のときは枠を外す */
 :root { --win-frame: #ECE6DA; --win-edge: #C8BEAD; --win-sill: #DED5C4; --win-shadow: rgba(48, 36, 18, .32); }
+/* v6.2（2026-12-19）：窓枠をウォールナットの木に（木目・面取りの光と影）。桟・窓台も同じ木。全画面では今までどおり枠なし */
+:root { --win-frame: #6E4A2E; --win-edge: #3A2616; --win-sill: #7A5233; --win-shadow: rgba(40, 24, 10, .5);
+  --wood: repeating-linear-gradient(91deg, rgba(255, 228, 196, .05) 0 2px, transparent 2px 9px, rgba(0, 0, 0, .06) 9px 10px, transparent 10px 17px), linear-gradient(180deg, #8A5D3A, #6B4529 48%, #5A391F); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win-frame: #35312C; --win-edge: #1D1B18; --win-sill: #2C2925; --win-shadow: rgba(0, 0, 0, .55); } }
 :root[data-theme="dark"] { --win-frame: #35312C; --win-edge: #1D1B18; --win-sill: #2C2925; --win-shadow: rgba(0, 0, 0, .55); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --win-frame: #4E3420; --win-edge: #1E140B; --win-sill: #54392A; } }
+:root[data-theme="dark"] { --win-frame: #4E3420; --win-edge: #1E140B; --win-sill: #54392A; }
+.cv-win::before { content: ""; position: absolute; left: -14px; right: -14px; top: -14px; bottom: 8px; border-radius: 8px; pointer-events: none; z-index: 0;
+  background: var(--wood); box-shadow: inset 0 2px 0 rgba(255, 226, 190, .38), inset 0 -2px 0 rgba(0, 0, 0, .4), inset 2px 0 0 rgba(255, 226, 190, .18), inset -2px 0 0 rgba(0, 0, 0, .3),
+  0 0 0 1px var(--win-edge), 0 30px 46px -30px var(--win-shadow); }
+.cv-win > #canvas.board:not(.full) { z-index: 1; border-width: 5px; border-color: var(--win-edge); border-radius: 3px; }
+.cv-win::after { background: var(--wood) !important; box-shadow: inset 0 2px 0 rgba(255, 226, 190, .4), inset 0 -3px 0 rgba(0, 0, 0, .35), 0 0 0 1px var(--win-edge), 0 14px 20px -12px var(--win-shadow) !important; height: 20px !important; left: -22px !important; right: -22px !important; z-index: 2; }
+@media (max-width: 760px) { .cv-win::before { left: -7px; right: -7px; top: -7px; } .cv-win::after { left: -9px !important; right: -9px !important; } }
+.cv-season .photo { position: absolute; inset: 0; opacity: 0; background: center 62% / cover no-repeat; transition: opacity 1.2s ease, filter 60s ease; }
+.cv-season .photo.on { opacity: 1; }
+.cv-season .photo.on ~ .land { display: none; }
+.cv-season .photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8, 14, 26, .5), rgba(8, 14, 26, .08) 38%, rgba(8, 14, 26, .08) 58%, rgba(8, 14, 26, .5)), linear-gradient(rgba(8, 14, 26, .3), transparent 30%, transparent 62%, rgba(8, 14, 26, .45)); }
+.cv-season.tod-dawn .photo { filter: brightness(.78) saturate(.85) hue-rotate(-10deg); }
+.cv-season.tod-eve .photo { filter: brightness(.7) sepia(.35) saturate(1.1); }
+.cv-season.tod-night .photo { filter: brightness(.32) saturate(.5) hue-rotate(12deg); }
+.cv-season.tod-night .photo.on { opacity: .85; }
 .cv-win { position: relative; margin: 4px 0 50px; padding-bottom: 13px; }
 .cv-win::after { content: ""; position: absolute; left: -12px; right: -12px; bottom: 0; height: 15px; border-radius: 3px;
   background: linear-gradient(var(--win-sill), color-mix(in srgb, var(--win-sill) 78%, #000)); box-shadow: 0 0 0 1px var(--win-edge), 0 12px 18px -12px var(--win-shadow); }
@@ -1578,7 +1636,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     <div class="cv-win">
     <section id="canvas" class="board" aria-label="キャンバス">
       <canvas id="cvScene" aria-hidden="true"></canvas>
-      <div class="cv-season" id="cvSeason" aria-hidden="true"><svg class="land" id="cvLand" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg><div id="cvBeasts"></div><div class="fall" id="cvFall"></div><div class="frost"></div><div class="drift"></div><div id="cvFlyers"></div></div>
+      <div class="cv-season" id="cvSeason" aria-hidden="true"><div class="photo" id="cvPhoto"></div><svg class="land" id="cvLand" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"></svg><div id="cvBeasts"></div><div class="fall" id="cvFall"></div><div class="frost"></div><div class="drift"></div><div id="cvFlyers"></div></div>
       <div class="cv-sos" id="cvSos" role="status" aria-live="assertive" hidden><span id="cvSosWho"></span><span class="el" id="cvSosEl"></span></div>
       <div class="cv" id="cv">
         <div class="cv-time"><div class="cv-hm" id="cvHm"></div><div class="cv-date" id="cvDate"></div></div>
@@ -1763,15 +1821,16 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     <div class="w-tab" id="tab-rounds" role="tabpanel">
       <div class="lt-filter" id="rdIdx" role="group" aria-label="アプリで絞る"></div>
       <div class="lt-app" id="rdApp" hidden></div>
-      <article class="letter" aria-label="Camille から Kent への見回りの便箋">
+      <article class="letter one" aria-label="Camille から Kent への見回りの便箋">
         <header class="lt-head">
           <span class="lt-to">Dear Kent,</span>
-          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><button type="button" class="link" id="rdFold">すべてたたむ</button><button type="button" class="act" id="rdRewrite">便箋を書き直す</button></span>
+          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><button type="button" class="link" id="rdOneBtn">すべて並べる</button><button type="button" class="link" id="rdFold">すべてたたむ</button><button type="button" class="act" id="rdRewrite">便箋を書き直す</button></span>
         </header>
         <div class="lt-cam lt-open">
           <p class="lt-say lt-hello" id="rdHello"></p>
           <p class="lt-say" id="rdBack"></p>
           <div id="rdLead"></div>
+          <button type="button" class="link lt-more" id="rdMore">続きを読む</button>
         </div>
         <nav class="lt-sum" id="rdSum" aria-label="要点"></nav>
         <!-- v5（2026-11-07）：スケジュールを見回りに統合。自分の予定・今日のタスク・定例・持ち越し・近いうち（中身は前のスケジュールと同じ） -->
@@ -1929,9 +1988,11 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
   <div class="rnook" id="rnook" hidden></div>
   <section class="dg" id="dg" hidden aria-label="二人のギャラリー">
     <div class="dg-top"><h2>二人のギャラリー</h2><small id="dgWeek"></small>
-      <span class="dg-tabs" role="group" aria-label="だれの額"><button type="button" data-who="camille" aria-pressed="true">カミーユ</button> <button type="button" data-who="lucie" aria-pressed="false">リュシー</button></span>
+      <span class="dg-tabs" role="group" aria-label="だれの額"><button type="button" data-who="camille" aria-pressed="true">カミーユ</button> <button type="button" data-who="lucie" aria-pressed="false">リュシー</button> <button type="button" data-who="album" aria-pressed="false" id="dgAlbumBtn" hidden>アルバム</button></span>
       <button type="button" class="pill" id="dgBack">部屋に戻る</button></div>
     <div class="dg-wall" id="dgWall"></div>
+    <div class="dg-big" id="dgBig" hidden><img id="dgBigImg" alt=""><p id="dgBigCap"></p>
+      <span class="dg-big-nav"><button type="button" class="pill" id="dgPrev">‹ 前</button> <button type="button" class="pill" id="dgNext">次 ›</button> <button type="button" class="pill" id="dgBigClose">閉じる</button></span></div>
   </section>
   <div class="rshade"></div>
   <div class="rtop">
@@ -2014,7 +2075,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-19 v6.1b';
+var BUILD = '2026-12-19 v6.2';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -3721,13 +3782,16 @@ function rdSummary() {
     { h: 'rdH1', k: '手を打つこと', v: txt('#rdLostN') || '…' },
     { h: 'rdH2', k: '人手', v: flag == null ? '…' : flag ? flag + '日' : 'なし', s: '気になる日（向こう2週間）', bad: flag > 0 },
     { h: 'rdH3', k: '数字', v: st ? st.querySelector('b').textContent : '…', s: (txt('#rdMonth') ? txt('#rdMonth') + '　' : '') + (st ? st.querySelector('span').textContent : '') },
-    { h: 'rdH4', k: '今日の動き', v: txt('#rdMovesN') || '…' }
+    { h: 'rdH4', k: '今日の動き', v: txt('#rdMovesN') || '…' },
+    { h: 'rdH6', k: '今日の段取り', v: document.querySelectorAll('#rdPlan li').length ? document.querySelectorAll('#rdPlan li').length + '件' : '—', s: txt('#rdPlanAt') },
+    { h: 'rdH5', k: '今週のこと', v: '週', s: '週の見立て' }
   ];
   fill(box, tiles.map(function (t) {
     var sec = $('#' + t.h); sec = sec && sec.closest('section');
     var cs = sec ? getComputedStyle(sec).getPropertyValue('--cat').trim() : '';
-    return h('button', { type: 'button', class: sec && sec.classList.contains('shut') ? 'shut' : null, style: cs ? '--cat:' + cs : null,
-      onclick: function () { if (!sec) return; if (sec.classList.contains('shut')) rdFold(sec, false); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+    var one = rdOneOn();
+    return h('button', { type: 'button', class: !one && sec && sec.classList.contains('shut') ? 'shut' : null, style: cs ? '--cat:' + cs : null, 'aria-pressed': one ? String(RD_CUR === t.h) : null,
+      onclick: function () { if (!sec) return; if (one) { rdPick(t.h); return; } if (sec.classList.contains('shut')) rdFold(sec, false); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
       [h('span', { class: 'k' }, [t.k]), h('span', { class: 'v' + (t.bad ? ' bad' : '') }, [t.v]), t.s ? h('span', { class: 's' }, [t.s]) : null]);
   }));
 }
@@ -3769,6 +3833,41 @@ function rdFoldInit() {
   rdFoldBtn();
 }
 rdFoldInit();
+
+/* ── v6.2（2026-12-19）：見回りは「ひとつずつ」が既定。要点のタイルを押すと、その欄だけを便箋に出す。
+   「すべて並べる」で前の形（全部の欄を縦に）に戻せる。どちらか・いま開いている欄はこの端末に覚えておく ── */
+var RD_ONE_KEY = 'cellar.rdOne', RD_CUR_KEY = 'cellar.rdCur', RD_CUR = 'rdH7';
+try { RD_CUR = localStorage.getItem(RD_CUR_KEY) || 'rdH7'; } catch (e) {}
+function rdOneOn() { var lt = document.querySelector('.letter'); return !!lt && lt.classList.contains('one'); }
+function rdPick(id, quiet) {
+  if (!document.getElementById(id)) id = 'rdH7';
+  RD_CUR = id; try { localStorage.setItem(RD_CUR_KEY, id); } catch (e) {}
+  Array.prototype.forEach.call(document.querySelectorAll('.letter > .lt-sec'), function (sec) {
+    var on = sec.getAttribute('aria-labelledby') === id;
+    sec.classList.toggle('cur', on);
+    if (on && sec.classList.contains('shut')) rdFold(sec, false, true);
+  });
+  if (quiet) return;
+  rdSummary();
+  var sec = document.querySelector('.letter > .lt-sec.cur');
+  if (sec) { if (sec.querySelector('.lt-chart') && RD.v) renderRounds(); rdFade(sec); }
+}
+function rdOneSet(on) {
+  var lt = document.querySelector('.letter'); lt.classList.toggle('one', on);
+  try { localStorage.setItem(RD_ONE_KEY, on ? '1' : '0'); } catch (e) {}
+  $('#rdOneBtn').textContent = on ? 'すべて並べる' : 'ひとつずつ見る';
+  if (on) rdPick(RD_CUR, true);
+  rdSummary(); if (RD.v) renderRounds();
+}
+(function () {
+  var on = true; try { on = localStorage.getItem(RD_ONE_KEY) !== '0'; } catch (e) {}
+  $('#rdOneBtn').addEventListener('click', function () { rdOneSet(!rdOneOn()); });
+  $('#rdMore').addEventListener('click', function () {
+    var o = document.querySelector('.lt-open'), more = !o.classList.contains('more');
+    o.classList.toggle('more', more); this.textContent = more ? 'たたむ' : '続きを読む';
+  });
+  rdOneSet(on);
+})();
 
 /* ── 手を打つこと：区分×アプリの積み上げ横棒。行を押すとその区分の一覧 ── */
 // 同じタスクが同じ区分の2つの規則（例：期日が空＋14日だれも触っていない）に当たっても、1行にまとめる（v5）
@@ -6541,6 +6640,10 @@ $('#room').addEventListener('pointerdown', armRoom);
 $('#leave').addEventListener('click', function () { setHouse('private'); });
 function roomTime(hh) { return hh < 4 ? 'night' : hh < 9 ? 'dawn' : hh < 16 ? 'day' : hh < 19 ? 'dusk' : 'night'; }
 var IMG_BASE = /(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname) ? 'img/' : 'https://jianrenxiaoze35-sketch.github.io/cellar/img/';
+// v6.2 仕事ページの背景：湖のそばの家（Genspark）。6〜16時は居間（趣味のものと二人の飾り）、ほかは夕暮れの湖と家の外観。1時間ごとに見直す
+function wallTick() { var hr = new Date(Date.now() + 9 * 3600e3).getUTCHours(); if (typeof MOCK !== 'undefined' && MOCK) { var q = +new URLSearchParams(location.search).get('hh'); if (q >= 0 && new URLSearchParams(location.search).has('hh')) hr = q; }
+  document.documentElement.style.setProperty('--wall-img', 'url("' + IMG_BASE + (hr >= 6 && hr < 16 ? 'house-living' : 'house-lake') + '.jpg")'); }
+wallTick(); setInterval(wallTick, 600e3);
 function photoFor(t) {
   var wx = S.weather && S.weather.icon, hh = hourOf(jstNow()), late = hh >= 23 || hh < 4;
   var fit = PHOTOS.filter(function (p) { return p.t.indexOf(t) >= 0 && (!p.wx || p.wx === wx) && (!p.late || late); });
@@ -6661,20 +6764,71 @@ function duoEnter(t) {
     duoImg(dc.name).then(function (u) { im.src = u; }, function () { fg.remove(); });
   });
   nk.hidden = !nk.children.length;
-  $('#dgOpen').hidden = !(dp.gallery && ((dp.gallery.camille || []).length || (dp.gallery.lucie || []).length));
+  $('#dgOpen').hidden = !((dp.gallery && ((dp.gallery.camille || []).length || (dp.gallery.lucie || []).length)) || (dp.album || []).length);
   return true;
 }
+/* v6.2（2026-12-19）：アルバム＝Genspark の AI ドライブに貯めた二人の姿を全部。duo.json の album: [{ name, title }]。
+   一覧は小さい版（name + '-t'）を見えたところから1枚ずつ、押すと大きい版。どちらも Drive の Cellar/二人の絵 から合図の内側で取る */
+function duoAlbum() { var dp = ROOM.pack && ROOM.pack.duo; return (dp && dp.album) || []; }
+var dgSeen = null;
+function openDuoAlbum() {
+  var list = duoAlbum();
+  $('#dgWeek').textContent = list.length + ' 枚（Genspark の AI ドライブから）';
+  if (dgSeen) dgSeen.disconnect();
+  dgSeen = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; dgSeen.unobserve(e.target); var im = e.target;
+      duoImg(im.dataset.n + '-t').then(function (u) { im.src = u; }, function () { duoImg(im.dataset.n).then(function (u) { im.src = u; }, function () {}); }); });
+  }, { root: $('#dg'), rootMargin: '400px 0px' }) : null;
+  fill($('#dgWall'), list.map(function (it, i) {
+    var im = h('img', { alt: it.title || 'No.' + (i + 1), loading: 'lazy' }); im.dataset.n = it.name;
+    if (dgSeen) dgSeen.observe(im); else duoImg(it.name + '-t').then(function (u) { im.src = u; }, function () {});
+    var fg = h('figure', { class: 'dg-item dg-a' }, [im, h('figcaption', null, [it.title || 'No.' + (i + 1)])]);
+    fg.addEventListener('click', function () { dgBig(i); });
+    return fg;
+  }));
+}
+var dgAt = 0, DUO_WEEKLY = 9;
+function dgBig(i) {
+  var list = duoAlbum(); if (!list.length) return;
+  dgAt = (i + list.length) % list.length; var it = list[dgAt], im = $('#dgBigImg'), at = dgAt;
+  $('#dgBigCap').textContent = (it.title || 'No.' + (dgAt + 1)) + '　' + (dgAt + 1) + ' / ' + list.length;
+  $('#dgBig').hidden = false; im.classList.add('wait');
+  duoImg(it.name).then(function (u) { if (dgAt === at) { im.src = u; im.classList.remove('wait'); } }, function () { im.classList.remove('wait'); });
+}
+$('#dgBigClose').addEventListener('click', function () { $('#dgBig').hidden = true; });
+$('#dgPrev').addEventListener('click', function () { dgBig(dgAt - 1); });
+$('#dgNext').addEventListener('click', function () { dgBig(dgAt + 1); });
+$('#dgBig').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
+document.addEventListener('keydown', function (e) { if ($('#dgBig').hidden) return;
+  if (e.key === 'Escape') $('#dgBig').hidden = true; else if (e.key === 'ArrowLeft') dgBig(dgAt - 1); else if (e.key === 'ArrowRight') dgBig(dgAt + 1); });
 function openDuoGallery(who) {
   var g = (ROOM.pack && ROOM.pack.duo && ROOM.pack.duo.gallery) || {};
   DUO.who = who || DUO.who; armRoom();
+  $('#dgAlbumBtn').hidden = !duoAlbum().length; $('#dgAlbumBtn').textContent = 'アルバム（' + duoAlbum().length + '）';
+  $('#dgBig').hidden = true;
+  if (DUO.who === 'album' && duoAlbum().length) {
+    $('#dg').dataset.who = 'album'; $('#dg').hidden = false;
+    [].forEach.call($('#dg').querySelectorAll('.dg-tabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.who === 'album')); });
+    return openDuoAlbum();
+  }
+  if (DUO.who === 'album') DUO.who = 'camille';
   $('#dg').dataset.who = DUO.who; $('#dg').hidden = false;
   $('#dgWeek').textContent = g.week ? g.week.replace(/^(\d+)-W(\d+)$/, '$1年 第$2週') + ' の額（毎週月曜に掛け替え）' : '';
   [].forEach.call($('#dg').querySelectorAll('.dg-tabs button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.who === DUO.who)); });
   var who = DUO.who === 'lucie' ? 'Lucie' : 'Camille';
-  fill($('#dgWall'), (g[DUO.who] || []).map(function (it) {
+  // v6.2：額の3枚のあとに、アルバムから週替わりで9枚ずつ（カミーユとリュシーで重ならない）。ひとことは duo.json の says から
+  var al = duoAlbum(), dp2 = (ROOM.pack && ROOM.pack.duo) || {}, says = (dp2.says && dp2.says[DUO.who]) || [], wk = Math.floor((dayIndex() + 3) / 7), extra = [];
+  for (var k = 0; al.length && k < Math.min(DUO_WEEKLY, al.length); k++) {
+    var ai = (wk * DUO_WEEKLY * 2 + (DUO.who === 'lucie' ? DUO_WEEKLY : 0) + k) % al.length;
+    extra.push({ name: al[ai].name, thumb: true, at: ai, title: al[ai].title || 'No.' + (ai + 1), say: says.length ? says[(wk * DUO_WEEKLY + k) % says.length] : '' });
+  }
+  fill($('#dgWall'), (g[DUO.who] || []).concat(extra).map(function (it) {
     var im = h('img', { alt: it.title || '' });
-    duoImg(it.name).then(function (u) { im.src = u; }, function () {});
-    return h('figure', { class: 'dg-item' }, [h('p', { class: 'dg-say' }, [h('b', null, [who]), it.say || '']), im, h('figcaption', null, [it.title || ''])]);
+    if (it.thumb) duoImg(it.name + '-t').then(function (u) { im.src = u; }, function () { duoImg(it.name).then(function (u) { im.src = u; }, function () {}); });
+    else duoImg(it.name).then(function (u) { im.src = u; }, function () {});
+    var fg = h('figure', { class: 'dg-item' + (it.thumb ? ' dg-a' : '') }, [it.say ? h('p', { class: 'dg-say' }, [h('b', null, [who]), it.say]) : null, im, h('figcaption', null, [it.title || ''])].filter(Boolean));
+    if (it.thumb) fg.addEventListener('click', function () { dgBig(it.at); });
+    return fg;
   }));
 }
 $('#dgOpen').addEventListener('click', function () { openDuoGallery(); });
@@ -7458,6 +7612,16 @@ sillAuto();
 /* ───────── 窓の外の季節と小鳥（v5.9・2026-11-14） ───────── */
 var SEASON = { cur: '', tod: '', flyAt: 0, visitAt: 0, bird: null };
 var fakeSeason = MOCK && /^(spring|summer|autumn|winter)$/.test(params.get('season') || '') ? params.get('season') : null;
+/* v6.2（2026-12-19）：窓の外は写真に（Genspark で作った八ヶ岳の四季・img/win-<季節>.jpg）。
+   読めたら描いた山並み（#cvLand）は隠す。時刻の明るさは .tod-* の filter で、文字の下は .photo::after の紗で読みやすく */
+function winPhoto(se) {
+  var ph = $('#cvPhoto'); if (!ph || ph.dataset.se === se) return;
+  ph.dataset.se = se;
+  var im = new Image();
+  im.onload = function () { if (ph.dataset.se !== se) return; ph.style.backgroundImage = 'url("' + im.src + '")'; ph.classList.add('on'); };
+  im.onerror = function () { ph.classList.remove('on'); };
+  im.src = IMG_BASE + 'win-' + se + '.jpg';
+}
 function seasonNow() { if (fakeSeason) return fakeSeason; var m = jstNow().getUTCMonth() + 1; return m >= 3 && m <= 5 ? 'spring' : m <= 8 && m >= 6 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter'; }
 function todOf(h) { return h >= 4.5 && h < 6.5 ? 'dawn' : h >= 6.5 && h < 16.5 ? 'day' : h >= 16.5 && h < 18.5 ? 'eve' : 'night'; }
 function ssRng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -7568,12 +7732,13 @@ function ssFall(se, tod) {
 }
 function seasonTick() {
   var se = seasonNow(), h = hourOf(jstNow()), tod = todOf(h), box = $('#cvSeason'); if (!box) return;
+  winPhoto(se);
   if (se !== SEASON.cur) { $('#cvLand').innerHTML = ssLand(se); box.className = 'cv-season s-' + se + ' tod-' + tod; SEASON.cur = ''; }
   if (se !== SEASON.cur || tod !== SEASON.tod) {
     var first = !SEASON.tod, land = $('#cvLand');
-    if (first) land.style.transition = 'none';   // 開いた直後はいまの明るさから始める（移ろうのは時刻が変わったときだけ）
+    if (first) land.style.transition = $('#cvPhoto').style.transition = 'none';   // 開いた直後はいまの明るさから始める（移ろうのは時刻が変わったときだけ）
     box.className = 'cv-season s-' + se + ' tod-' + tod; ssFall(se, tod);
-    if (first) { void land.offsetWidth; land.style.transition = ''; }
+    if (first) { void land.offsetWidth; land.style.transition = ''; setTimeout(function () { $('#cvPhoto').style.transition = ''; }, 50); }
   }
   SEASON.cur = se; SEASON.tod = tod;
   var live = !document.hidden && SILL.seen && !ugReduced(), t = Date.now();
@@ -7828,7 +7993,9 @@ var MOCK_DUO = {  // 見本だけ。本物は Drive の Cellar/二人の絵 と 
     lucie: [
       { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: 'Kent さんの机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
       { name: 'duo-coffee', title: '休憩室で', say: '先輩、コーヒー淹れるのが本当に上手なんです。わたしもいつか追いつきます。' },
-      { name: 'duo-office', title: '書類の山の前で', say: '判子、まっすぐ押せるようになりました。……って、こんなの報告することじゃないですね。' } ] } };
+      { name: 'duo-office', title: '書類の山の前で', say: '判子、まっすぐ押せるようになりました。……って、こんなの報告することじゃないですね。' } ] },
+  says: { camille: ['（見本）カミーユのひとこと1', '（見本）カミーユのひとこと2'], lucie: ['（見本）リュシーのひとこと1', '（見本）リュシーのひとこと2'] },
+  album: ['duo-office', 'duo-coffee', 'duo-reception', 'duo-counter', 'duo-rooftop', 'duo-cellar', 'duo-tasting', 'duo-lounge'].map(function (n) { return { name: n, title: '' }; }) };
 var MOCK_ROOM = {  // 見本だけ。本物は Code.gs の ROOM_DEFAULTS
   // 眺めるのセリフの見本（本物の文は公開ページに置かない）。名前があるものだけが眺めるに出る
   gazeSets: { sado: { 'scene-night-1': ['（見本）S・ひかえめ', '（見本）S・ふつう', '（見本）S・近め'] }, maso: { 'scene-night-1': ['（見本）M・ひかえめ', '（見本）M・ふつう', '（見本）M・近め'] } },
