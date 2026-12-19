@@ -2014,7 +2014,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-11-20 v6.0';
+var BUILD = '2026-12-19 v6.1b';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -7826,7 +7826,7 @@ var MOCK_DUO = {  // 見本だけ。本物は Drive の Cellar/二人の絵 と 
       { name: 'duo-cellar', title: '樽の通路で', say: 'この通路の匂いが好き。眠っている時間ごと、味になっていくから。' },
       { name: 'duo-rooftop', title: '屋上の夕方', say: '一日の終わりに、ここで少しだけ休みましょう。グラスは二つ用意してあるの。' } ],
     lucie: [
-      { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: '健人さんの机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
+      { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: 'Kent さんの机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
       { name: 'duo-coffee', title: '休憩室で', say: '先輩、コーヒー淹れるのが本当に上手なんです。わたしもいつか追いつきます。' },
       { name: 'duo-office', title: '書類の山の前で', say: '判子、まっすぐ押せるようになりました。……って、こんなの報告することじゃないですね。' } ] } };
 var MOCK_ROOM = {  // 見本だけ。本物は Code.gs の ROOM_DEFAULTS
