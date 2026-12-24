@@ -538,6 +538,10 @@ a.ev:hover .ttl { text-decoration: underline; }
 .pnote .pn-say { margin: 0 0 4px; font: 400 15.5px/1.85 var(--pen-font, inherit); color: var(--pen, var(--ink)); }
 .pnote .pn-say:empty { display: none; }
 .pnote .pn-say + .pn-say { font-size: 14px; color: var(--muted); }
+
+/* アプリで絞っているとき：アプリに結びつかない欄（今日の流れ・今日）は隠し、人手はシフト、数字は会計のときだけ */
+.letter.by-app .lt-flow, .letter.by-app #rdG-today { display: none !important; }
+.letter.by-app:not([data-app="shift"]) .lt-sec[aria-labelledby="rdH2"], .letter.by-app:not([data-app="kanri"]) .lt-sec[aria-labelledby="rdH3"] { display: none !important; }
 .lt-sum { display: none; }
 @media (min-width: 1000px) {
   .letter, .lt-filter, .lt-app { max-width: none; }
@@ -3861,7 +3865,14 @@ function renderRounds() {
       [key ? h('i', { 'aria-hidden': 'true' }) : null, label, h('b', null, [down ? '!' : String(n)])]);
   };
   var allN = {}; v.lost.forEach(function (x) { allN[x.app + '|' + x.id] = 1; });
-  fill($('#rdIdx'), [chip('', 'すべて', Object.keys(allN).length)].concat(v.tiles.map(function (t) { return chip(t.key, t.label, t.lost, !t.ok); })));
+  // v6.4（本人の指摘「アプリの絞り込みがあまり機能していない」）：数は手を打つこと＋承認＋今日の動きの合計。絞ると便箋の全部の欄がそのアプリだけになる
+  var appN = function (k) {
+    var u = {}; v.lost.forEach(function (x) { if (x.app === k) u[x.id] = 1; });
+    return Object.keys(u).length + (v.appr && v.appr[k] ? v.appr[k].items.length : 0) + v.moves.filter(function (m) { return m.app === k; }).length;
+  };
+  var sumN = v.tiles.reduce(function (a, t) { return a + appN(t.key); }, 0);
+  fill($('#rdIdx'), [chip('', 'すべて', sumN)].concat(v.tiles.map(function (t) { return chip(t.key, t.label, appN(t.key), !t.ok); })));
+  var lt = document.querySelector('.letter'); if (lt) { lt.classList.toggle('by-app', !!RD.app); lt.setAttribute('data-app', RD.app || ''); }
   var cur = RD.app ? v.tiles.filter(function (t) { return t.key === RD.app; })[0] : null;
   $('#rdApp').hidden = !cur;
   if (cur) {
@@ -3909,7 +3920,7 @@ function rdSummary() {
   rdNowRender(); rdFlowRender();
   RD_GRP.forEach(function (g) {   // v6.4：3つのまとまりの見出しに、中の欄の要約を一行で
     var el = $('#rdG-' + g.id); if (!el) return;
-    fill(el.querySelector('.gs'), g.ids.map(function (id) { var t = tiles.filter(function (x) { return x.h === id; })[0]; return t ? h('span', { class: id === 'rdH2' ? 'luc-k' : null }, [t.k + ' ', h('b', { class: t.bad ? 'bad' : null }, [t.v]), id === 'rdH2' ? h('span', { class: 'luc-b' }, ['Lucie']) : null]) : null; }));
+    fill(el.querySelector('.gs'), g.ids.filter(function (id) { return !RD.app || (id !== 'rdH2' || RD.app === 'shift') && (id !== 'rdH3' || RD.app === 'kanri'); }).map(function (id) { var t = tiles.filter(function (x) { return x.h === id; })[0]; return t ? h('span', { class: id === 'rdH2' ? 'luc-k' : null }, [t.k + ' ', h('b', { class: t.bad ? 'bad' : null }, [t.v]), id === 'rdH2' ? h('span', { class: 'luc-b' }, ['Lucie']) : null]) : null; }));
   });
   if (RD_STYLE === 'c') document.querySelector('.letter').classList.add('stc');
   if (RD_STYLE === 'b') document.querySelector('.letter').classList.add('stb');
@@ -3941,7 +3952,7 @@ function rdNowRender() {
     if (seen[r.id]) return; seen[r.id] = 1;
     var d = late ? diffDays(r.date.start, day) : 0, oth = hasOther(r), mv = isMove(r);
     var tag = late ? '遅れ ' + d + '日' : oth ? '相手待ち' : '今日';   // v6.4：印は「遅れ・相手待ち・今日」の3つだけ
-    out.push({ w: (late ? 50 + Math.min(d, 30) : 20) + (oth ? 30 : 0) + (mv ? 10 : 0), tag: tag, hot: late || oth, c: 'var(--a-hub)', t: r.title || '（無題）', r: r, sub: late && oth ? '相手を待たせています' : '',
+    out.push({ app: 'hub', w: (late ? 50 + Math.min(d, 30) : 20) + (oth ? 30 : 0) + (mv ? 10 : 0), tag: tag, hot: late || oth, c: 'var(--a-hub)', t: r.title || '（無題）', r: r, sub: late && oth ? '相手を待たせています' : '',
       act: function (row) { return [h('button', { class: 'act', type: 'button', onclick: function () { doComplete(row, r); } }, ['済']),
         h('button', { class: 'act', type: 'button', onclick: function () { doMove(row, r, nextOpenDay(day)); } }, [nextLabel()])]; } });
   };
@@ -3950,31 +3961,32 @@ function rdNowRender() {
   var rt = S.pulse && S.pulse.routines;
   ((rt && rt.items) || []).forEach(function (x) {
     if (x.state === 'done' || (x.state !== 'late' && x.due !== day)) return;
-    out.push({ w: x.state === 'late' ? 60 + Math.min(x.lateDays, 30) : 25, tag: x.state === 'late' ? '遅れ ' + x.lateDays + '日' : '今日', hot: x.state === 'late', c: 'var(--a-haccp)', t: x.title, sub: '定例' + (x.hint ? '・' + x.hint : ''),
+    out.push({ app: /売上|会計|請求|経理/.test(x.title) ? 'kanri' : 'haccp', w: x.state === 'late' ? 60 + Math.min(x.lateDays, 30) : 25, tag: x.state === 'late' ? '遅れ ' + x.lateDays + '日' : '今日', hot: x.state === 'late', c: 'var(--a-haccp)', t: x.title, sub: '定例' + (x.hint ? '・' + x.hint : ''),
       act: function (row) { return [h('button', { class: 'act', type: 'button', onclick: function () { doRoutine(row, x, false); } }, ['済'])]; } });
   });
   var v = RD.v;
   if (v && v.ready && v.appr) RD_APPR_APPS.forEach(function (k) {
     var g = v.appr[k], n = g && g.items.length; if (!n) return;
     var late = g.items.some(function (x) { return x.overdue; });
-    out.push({ w: 45 + (late ? 30 : 0) + Math.min(n, 10), who: k === 'shift' ? 'lucie' : '', tag: late ? '遅れ' : '今日', hot: late, c: rdColor(k), t: RD_APPR_LABEL[k] + 'の承認 ' + n + '件', sub: '承認' + (late ? '・期限を過ぎたものがあります' : ''),
+    out.push({ w: 45 + (late ? 30 : 0) + Math.min(n, 10), app: k, who: k === 'shift' ? 'lucie' : '', tag: late ? '遅れ' : '今日', hot: late, c: rdColor(k), t: RD_APPR_LABEL[k] + 'の承認 ' + n + '件', sub: '承認' + (late ? '・期限を過ぎたものがあります' : ''),
       act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.apprApp = k; if (RD.v) renderRoundsAppr(RD.v.appr); rdOpenSec('rdH0'); } }, ['開く'])]; } });
   });
   if (v && v.ready) RD_CATS.forEach(function (c, i) {
     if (!c.hot) return;
-    var items = rdMergeLost(v.lost.filter(function (x) { return c.rules.indexOf(x.rule) >= 0; })); if (!items.length) return;
+    var items = rdMergeLost(v.lost.filter(function (x) { return c.rules.indexOf(x.rule) >= 0 && (!RD.app || x.app === RD.app); })); if (!items.length) return;
     out.push({ w: 40 + Math.min(items.length, 10), tag: '今日', hot: false, c: rdColor(items[0].app), t: c.label + ' ' + items.length + '件', sub: '手を打つ・' + items.slice(0, 2).map(function (x) { return x.title; }).join('、'),
       act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.cat = i; renderRounds(); rdOpenSec('rdH1'); } }, ['開く'])]; } });
   });
   var sh = v && v.shift, bad = sh ? sh.days.filter(function (d) { return !d.closed && d.flags.length; }) : [];
-  if (bad.length && bad[0].date && diffDays(day, bad[0].date) <= 3) out.push({ w: 55, who: 'lucie', tag: '今日', hot: true, c: 'var(--luc)', t: fmtMD(bad[0].date) + ' の人手が足りません', sub: '人手・' + bad[0].flags.join('、'),
+  if (bad.length && bad[0].date && diffDays(day, bad[0].date) <= 3) out.push({ app: 'shift', w: 55, who: 'lucie', tag: '今日', hot: true, c: 'var(--luc)', t: fmtMD(bad[0].date) + ' の人手が足りません', sub: '人手・' + bad[0].flags.join('、'),
     act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { rdOpenSec('rdH2'); } }, ['開く'])]; } });
+  if (RD.app) out = out.filter(function (x) { return x.app === RD.app; });
   out.sort(function (a, b) { return b.w - a.w; });
   RD.now = out;
   $('#rdNowN').textContent = out.length ? out.length + '件' : '';
   if (RD_STYLE === 'b' && (S.today || S.overdue)) { rdNowByTime(box, out); return; }
   if (!S.today && !S.overdue) { fill(box, [state(ERR.today ? '読めませんでした' : '読み込み中…', !!ERR.today)]); return; }
-  if (!out.length) { fill(box, [rdSay('いま急いで動くことはありません。', 'dim')]); return; }
+  if (!out.length) { fill(box, [rdSay((RD.app ? rdAppLabel(RD.app) + 'には、' : '') + 'いま急いで動くことはありません。' + (RD.app ? '下の「やること」「様子」を開くと、このアプリの記録が見られます。' : ''), 'dim')]); return; }
   var shown = RD_NOW_ALL ? out : out.slice(0, RD_NOW_MAX);
   var rows = shown.map(rdNowRow);
   if (out.length > shown.length) rows.push(h('button', { class: 'link more', type: 'button', onclick: function () { RD_NOW_ALL = true; rdNowRender(); } }, ['ほか ' + (out.length - shown.length) + '件 ▾']));
