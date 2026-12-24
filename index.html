@@ -521,6 +521,17 @@ a.ev:hover .ttl { text-decoration: underline; }
 .luc-b { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; font: 600 11px/18px var(--pen-font, inherit); color: #fff; background: var(--luc); vertical-align: 2px; letter-spacing: .03em; }
 .lt-grp .gs .luc-k { color: var(--luc); }
 .lt-sec[aria-labelledby="rdH2"] > h3 .ttl::after { content: "Lucie"; margin-left: 8px; padding: 0 7px; border-radius: 999px; font: 600 11px/18px var(--pen-font, inherit); color: #fff; background: var(--luc); vertical-align: 3px; }
+
+/* 仕事の外の便箋：カミーユの色の小さな便箋。仕事の便箋の上に置く */
+.pnote { position: relative; margin: 0 0 22px; padding: 16px clamp(18px, 4vw, 40px) 14px; border-radius: 4px 14px 14px 14px;
+  background: color-mix(in srgb, var(--cam) 7%, var(--letter)); border: 1px solid color-mix(in srgb, var(--cam) 35%, transparent);
+  box-shadow: 0 16px 26px -24px color-mix(in srgb, var(--cam) 70%, #000); transform: rotate(-.4deg); }
+.pnote .pn-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.pnote .pn-from { font: 600 15px/1.4 var(--pen-font, inherit); color: var(--cam); letter-spacing: .03em; }
+.pnote .pn-head small { font-size: 12px; color: var(--muted); }
+.pnote .pn-say { margin: 0 0 4px; font: 400 15.5px/1.85 var(--pen-font, inherit); color: var(--pen, var(--ink)); }
+.pnote .pn-say:empty { display: none; }
+.pnote .pn-say + .pn-say { font-size: 14px; color: var(--muted); }
 .lt-sum { display: none; }
 @media (min-width: 1000px) {
   .letter, .lt-filter, .lt-app { max-width: none; }
@@ -1906,6 +1917,11 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     <div class="w-tab" id="tab-rounds" role="tabpanel">
       <div class="lt-filter" id="rdIdx" role="group" aria-label="アプリで絞る"></div>
       <div class="lt-app" id="rdApp" hidden></div>
+      <!-- v6.4（2026-12-24・本人の指示「個人的な仕事に関係ない便箋と仕事内容を分けて」）：仕事の外のひとことは、仕事の便箋とは別の小さな便箋に -->
+      <aside class="pnote" aria-label="Camille から、仕事の外のひとこと">
+        <div class="pn-head"><span class="pn-from">Camille より</span><small>仕事の外のひとこと</small></div>
+        <div class="pn-body" id="pnBody"></div>
+      </aside>
       <article class="letter one" aria-label="Camille から Kent への見回りの便箋">
         <header class="lt-head">
           <span class="lt-to">Dear Kent,</span>
@@ -4043,6 +4059,10 @@ function rdFoldInit() {
 rdFoldInit();
 
 
+(function () {   // v6.4：仕事の外のひとこと（あいさつ・次に来る時間・休憩の時間）を、別の便箋へ移す
+  var pb = $('#pnBody'); if (!pb) return;
+  ['#rdHello', '#rdBack', '#rdRest'].forEach(function (sel) { var e = $(sel); if (e) { e.classList.remove('lt-hello'); e.classList.add('pn-say'); pb.appendChild(e); } });
+})();
 /* ── v6.4（本人の指示「カテゴリが多すぎるからまとめて」）：8つの欄を「今日・やること・様子」の3つのまとまりに。
    まとまりは一行の要約で、押すと中の欄が開く ── */
 var RD_GRP = [
