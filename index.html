@@ -457,6 +457,53 @@ a.ev:hover .ttl { text-decoration: underline; }
   .lt-stat b { font-size: 22px; }
 }
 /* v5.1（2026-11-07）：PC では便箋を横に広げ、要点のタイルを先頭に。話題は2列に並べる（今日の予定と手を打つことは全幅） */
+
+/* ── v6.4（2026-12-24）一枚の手紙：いま動くこと・今日の流れ・たたんだ欄の一行要約 ── */
+.lt-now, .lt-flow { grid-column: 1 / -1; margin: 18px 0 4px; }
+.lt-now > h3, .lt-flow > h3 { margin: 0 0 8px; font: 600 17px/1.4 var(--pen-font, inherit); color: var(--ink); }
+.lt-now > h3 small { margin-left: 8px; font-size: 13px; color: var(--muted); font-weight: 400; }
+.lt-now .nw { display: grid; grid-template-columns: 10px 7.2em minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--rule); }
+.lt-now .nw .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sw); }
+.lt-now .nw .tag { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-now .nw.hot .tag { color: #B3261E; font-weight: 700; }
+.lt-now .nw .tt { min-width: 0; font-size: 15px; }
+.lt-now .nw .tt small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-now .nw .do { display: flex; gap: 6px; }
+.lt-now .nw.busy { opacity: .5; } .lt-now .nw.done .tt { text-decoration: line-through; color: var(--muted); }
+.lt-now .more { margin-top: 6px; }
+.lt-flow .fl-in { position: relative; margin: 0 2px; border-bottom: 1px solid var(--rule); }
+.lt-flow .hr { position: absolute; bottom: -18px; transform: translateX(-50%); font-size: 11px; color: var(--muted); }
+.lt-flow .ev { position: absolute; height: 26px; min-width: 6px; padding: 0 6px; border-radius: 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 12.5px; line-height: 26px; color: var(--ink); text-decoration: none; background: color-mix(in srgb, var(--bottle, #2F5D8A) 14%, var(--letter, #fff)); border-left: 3px solid var(--bottle, #2F5D8A); }
+.lt-flow .ev b { font-weight: 600; font-size: 11.5px; color: var(--muted); }
+.lt-flow .ev.past { opacity: .45; } .lt-flow .ev.now { box-shadow: 0 0 0 1.5px var(--bottle, #2F5D8A); }
+.lt-flow .nowl { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #C9862B; border-radius: 1px; }
+.lt-flow .fl-ad { margin: 24px 0 0; font-size: 12.5px; color: var(--muted); }
+.lt-flow { padding-bottom: 18px; }
+.letter.one .lt-now, .letter.one .lt-flow { display: none; }
+.letter:not(.one) .lt-sum { display: none !important; }
+.lt-one { display: none; margin-left: auto; align-items: baseline; gap: 8px; min-width: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lt-one b { font-size: 15px; color: var(--ink); } .lt-one b.bad { color: #B3261E; }
+.letter:not(.one) .lt-sec.shut .lt-one { display: inline-flex; }
+.letter:not(.one) .lt-sec.shut > h3 small { display: none; }
+.letter:not(.one) .lt-open:not(.more) #rdBack, .letter:not(.one) .lt-open:not(.more) .lt-note, .letter:not(.one) .lt-open:not(.more) #rdLead .lt-ft { display: none; }
+.letter:not(.one) .lt-open:not(.more) #rdHello { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.letter:not(.one) .lt-more { display: inline-block; }
+@media (max-width: 700px) {
+  .lt-now .nw { grid-template-columns: 10px minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 2px; }
+  .lt-now .nw .dot { grid-row: 1 / 3; } .lt-now .nw .tag { grid-column: 2; } .lt-now .nw .tt { grid-column: 2; } .lt-now .nw .do { grid-column: 3; grid-row: 1 / 3; }
+  .lt-flow .fl { overflow-x: auto; } .lt-flow .fl-in { min-width: 640px; }
+  .lt-one span { display: none; }
+}
+
+/* 見比べ用：B＝時間割（流れは中に入るので出さない）、C＝タイルの上に「いちばん先に」を3件 */
+.letter.stb .lt-flow { display: none; }
+.lt-now .nw-h { margin: 14px 0 2px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .08em; }
+.lt-now .nw-h.cur { color: #C9862B; } .lt-now .nw-h.past { opacity: .5; }
+.lt-now .nw.evr .dot { border-radius: 2px; } .lt-now .nw.past { opacity: .45; }
+.letter.one.stc .lt-now { display: block; } .letter.one.stc .lt-now > h3 { font-size: 15px; }
+.letter.one.stc .lt-now > h3::before { content: "いちばん先に　"; } .letter.one.stc #rdNowH { font-size: 0; } .letter.one.stc #rdNowH::before { font-size: 15px; }
+.letter.one .lt-sum button .s { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
 .lt-sum { display: none; }
 @media (min-width: 1000px) {
   .letter, .lt-filter, .lt-app { max-width: none; }
@@ -1845,7 +1892,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
       <article class="letter one" aria-label="Camille から Kent への見回りの便箋">
         <header class="lt-head">
           <span class="lt-to">Dear Kent,</span>
-          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><button type="button" class="link" id="rdOneBtn">すべて並べる</button><button type="button" class="link" id="rdFold">すべてたたむ</button><button type="button" class="act" id="rdRewrite">便箋を書き直す</button></span>
+          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><button type="button" class="link" id="rdOneBtn">ひとつずつ見る</button><button type="button" class="link" id="rdFold">すべてたたむ</button><button type="button" class="act" id="rdRewrite">便箋を書き直す</button></span>
         </header>
         <div class="lt-cam lt-open">
           <p class="lt-say lt-hello" id="rdHello"></p>
@@ -1854,6 +1901,9 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
           <button type="button" class="link lt-more" id="rdMore">続きを読む</button>
         </div>
         <nav class="lt-sum" id="rdSum" aria-label="要点"></nav>
+        <!-- v6.4（2026-12-24・本人の指示「便箋のまとめ方を再考して」）：一枚の手紙。急ぐ順の「いま動くこと」と横一本の「今日の流れ」 -->
+        <section class="lt-now" aria-labelledby="rdNowH"><h3 id="rdNowH">いま動くこと <small id="rdNowN"></small></h3><div id="rdNow"></div></section>
+        <section class="lt-flow" aria-labelledby="rdFlowH"><h3 id="rdFlowH">今日の流れ</h3><div class="fl" id="rdFlow"></div></section>
         <!-- v5（2026-11-07）：スケジュールを見回りに統合。自分の予定・今日のタスク・定例・持ち越し・近いうち（中身は前のスケジュールと同じ） -->
         <section class="lt-sec lt-today" aria-labelledby="rdH7">
           <h3 id="rdH7"><span class="ttl">今日の予定</span></h3>
@@ -2096,7 +2146,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-19 v6.3';
+var BUILD = '2026-12-24 v6.4';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -3790,6 +3840,7 @@ function renderRounds() {
 }
 
 /* ── 要点のタイル（v5.1・PC だけ表示）：各欄の数をひと目で。押すとその欄へ ── */
+function rdFirst(re) { if (RD_STYLE !== 'c' || !RD.now) return ''; var x = RD.now.filter(function (y) { return re.test(y.tag); })[0]; return x ? x.t : ''; }
 function rdSummary() {
   var box = $('#rdSum'); if (!box) return;
   var txt = function (sel) { var e = $(sel); return e ? e.textContent.trim() : ''; };
@@ -3799,14 +3850,22 @@ function rdSummary() {
   var st = document.querySelector('#rdMoney .lt-stat');
   var tiles = [
     { h: 'rdH7', k: '今日の予定', v: S.today ? evs.length + nad + '件' : '…', s: nx ? '次 ' + ((nx.querySelector('.when') || {}).textContent || '') + '　' + ((nx.querySelector('.ttl') || {}).textContent || '') : S.today ? 'このあとの予定はありません' : '' },
-    { h: 'rdH0', k: '承認すること', v: txt('#rdApprN') || '…' },
-    { h: 'rdH1', k: '手を打つこと', v: txt('#rdLostN') || '…' },
+    { h: 'rdH0', k: '承認すること', v: txt('#rdApprN') || '…', s: rdFirst(/承認/) },
+    { h: 'rdH1', k: '手を打つこと', v: txt('#rdLostN') || '…', s: rdFirst(/手を打つ/) },
     { h: 'rdH2', k: '人手', v: flag == null ? '…' : flag ? flag + '日' : 'なし', s: '気になる日（向こう2週間）', bad: flag > 0 },
     { h: 'rdH3', k: '数字', v: st ? st.querySelector('b').textContent : '…', s: (txt('#rdMonth') ? txt('#rdMonth') + '　' : '') + (st ? st.querySelector('span').textContent : '') },
     { h: 'rdH4', k: '今日の動き', v: txt('#rdMovesN') || '…' },
     { h: 'rdH6', k: '今日の段取り', v: document.querySelectorAll('#rdPlan li').length ? document.querySelectorAll('#rdPlan li').length + '件' : '—', s: txt('#rdPlanAt') },
     { h: 'rdH5', k: '今週のこと', v: '週', s: '週の見立て' }
   ];
+  tiles.forEach(function (t) {   // v6.4：たたんだ欄の見出しに、タイルと同じ一行の要約を出す
+    var h3 = $('#' + t.h), tog = h3 && h3.querySelector('.lt-tog'); if (!tog) return;
+    var o = tog.querySelector('.lt-one'); if (!o) { o = h('span', { class: 'lt-one' }); tog.appendChild(o); }
+    fill(o, [h('b', { class: t.bad ? 'bad' : null }, [t.v]), t.s ? h('span', null, [t.s]) : null]);
+  });
+  rdNowRender(); rdFlowRender();
+  if (RD_STYLE === 'c') document.querySelector('.letter').classList.add('stc');
+  if (RD_STYLE === 'b') document.querySelector('.letter').classList.add('stb');
   fill(box, tiles.map(function (t) {
     var sec = $('#' + t.h); sec = sec && sec.closest('section');
     var cs = sec ? getComputedStyle(sec).getPropertyValue('--cat').trim() : '';
@@ -3817,9 +3876,113 @@ function rdSummary() {
   }));
 }
 
+
+/* ── v6.4：いま動くこと。遅れ・相手を待たせている・承認・今日のものを、種類を混ぜて急ぐ順に一本で。行頭の色の点が種類 ── */
+var RD_STYLE = /^[abc]$/.test(params.get('letter') || '') ? params.get('letter') : 'a';   // 見比べ用（a＝一枚の手紙・b＝時間割・c＝タイル改良）
+var RD_NOW_MAX = RD_STYLE === 'c' ? 3 : 7, RD_NOW_ALL = false;
+function rdOpenSec(id) {
+  if (rdOneOn()) { rdPick(id); var c = document.querySelector('.letter > .lt-sec.cur'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  var sec = $('#' + id); sec = sec && sec.closest('section'); if (!sec) return;
+  if (sec.classList.contains('shut')) rdFold(sec, false);
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function rdNowRender() {
+  var box = $('#rdNow'); if (!box) return;
+  var day = baseDay(), out = [], seen = {};
+  var over = (S.overdue && S.overdue.rows) || [], today = (S.today && S.today.tasks) || [];
+  var task = function (r, late) {
+    if (seen[r.id]) return; seen[r.id] = 1;
+    var d = late ? diffDays(r.date.start, day) : 0, oth = hasOther(r), mv = isMove(r);
+    var tag = late ? (oth ? '相手あり・' + d + '日' : d + '日遅れ') : oth ? '相手あり' : mv ? 'あなたの番' : r.date && r.date.time ? r.date.time : '今日';
+    out.push({ w: (late ? 50 + Math.min(d, 30) : 20) + (oth ? 30 : 0) + (mv ? 10 : 0), tag: tag, hot: late || oth, c: 'var(--a-hub)', t: r.title || '（無題）', r: r,
+      act: function (row) { return [h('button', { class: 'act', type: 'button', onclick: function () { doComplete(row, r); } }, ['済']),
+        h('button', { class: 'act', type: 'button', onclick: function () { doMove(row, r, nextOpenDay(day)); } }, [nextLabel()])]; } });
+  };
+  over.forEach(function (r) { task(r, true); });
+  today.filter(function (r) { return !(r.date && r.date.time) || isMove(r); }).forEach(function (r) { task(r, false); });
+  var rt = S.pulse && S.pulse.routines;
+  ((rt && rt.items) || []).forEach(function (x) {
+    if (x.state === 'done' || (x.state !== 'late' && x.due !== day)) return;
+    out.push({ w: x.state === 'late' ? 60 + Math.min(x.lateDays, 30) : 25, tag: x.state === 'late' ? x.lateDays + '日遅れ' : '今日まで', hot: x.state === 'late', c: 'var(--a-haccp)', t: x.title, sub: x.hint,
+      act: function (row) { return [h('button', { class: 'act', type: 'button', onclick: function () { doRoutine(row, x, false); } }, ['済'])]; } });
+  });
+  var v = RD.v;
+  if (v && v.ready && v.appr) RD_APPR_APPS.forEach(function (k) {
+    var g = v.appr[k], n = g && g.items.length; if (!n) return;
+    var late = g.items.some(function (x) { return x.overdue; });
+    out.push({ w: 45 + (late ? 30 : 0) + Math.min(n, 10), tag: '承認', hot: late, c: rdColor(k), t: RD_APPR_LABEL[k] + 'の承認 ' + n + '件', sub: late ? '期限を過ぎたものがあります' : '',
+      act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.apprApp = k; if (RD.v) renderRoundsAppr(RD.v.appr); rdOpenSec('rdH0'); } }, ['開く'])]; } });
+  });
+  if (v && v.ready) RD_CATS.forEach(function (c, i) {
+    if (!c.hot) return;
+    var items = rdMergeLost(v.lost.filter(function (x) { return c.rules.indexOf(x.rule) >= 0; })); if (!items.length) return;
+    out.push({ w: 40 + Math.min(items.length, 10), tag: '手を打つ', hot: false, c: rdColor(items[0].app), t: c.label + ' ' + items.length + '件', sub: items.slice(0, 2).map(function (x) { return x.title; }).join('、'),
+      act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.cat = i; renderRounds(); rdOpenSec('rdH1'); } }, ['開く'])]; } });
+  });
+  var sh = v && v.shift, bad = sh ? sh.days.filter(function (d) { return !d.closed && d.flags.length; }) : [];
+  if (bad.length && bad[0].date && diffDays(day, bad[0].date) <= 3) out.push({ w: 55, tag: '人手', hot: true, c: 'var(--luc)', t: fmtMD(bad[0].date) + ' の人手', sub: bad[0].flags.join('、'),
+    act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { rdOpenSec('rdH2'); } }, ['開く'])]; } });
+  out.sort(function (a, b) { return b.w - a.w; });
+  RD.now = out;
+  $('#rdNowN').textContent = out.length ? out.length + '件' : '';
+  if (RD_STYLE === 'b' && (S.today || S.overdue)) { rdNowByTime(box, out); return; }
+  if (!S.today && !S.overdue) { fill(box, [state(ERR.today ? '読めませんでした' : '読み込み中…', !!ERR.today)]); return; }
+  if (!out.length) { fill(box, [rdSay('いま急いで動くことはありません。', 'dim')]); return; }
+  var shown = RD_NOW_ALL ? out : out.slice(0, RD_NOW_MAX);
+  var rows = shown.map(rdNowRow);
+  if (out.length > shown.length) rows.push(h('button', { class: 'link more', type: 'button', onclick: function () { RD_NOW_ALL = true; rdNowRender(); } }, ['ほか ' + (out.length - shown.length) + '件 ▾']));
+  else if (RD_NOW_ALL && out.length > RD_NOW_MAX) rows.push(h('button', { class: 'link more', type: 'button', onclick: function () { RD_NOW_ALL = false; rdNowRender(); } }, ['たたむ']));
+  fill(box, rows);
+}
+function rdNowRow(x) {
+  var row = h('div', { class: 'nw' + (x.hot ? ' hot' : '') + (x.ev ? ' evr' : ''), style: '--sw:' + x.c });
+  row.appendChild(h('i', { class: 'dot', 'aria-hidden': 'true' }));
+  row.appendChild(h('span', { class: 'tag' }, [x.tag]));
+  row.appendChild(h('span', { class: 'tt' }, [x.r ? titleNode(x.r) : x.t, x.sub ? h('small', null, [x.sub]) : null]));
+  row.appendChild(h('span', { class: 'do' }, x.act ? x.act(row) : []));
+  return row;
+}
+// 案B（見比べ用）：時間割。予定とやることを、午前・午後・夕方・時間の決まっていない今日中、に分けて混ぜる
+function rdNowByTime(box, out) {
+  var hh = hourOf(jstNow()), buckets = [['午前', 0, 12], ['午後', 12, 17], ['夕方から', 17, 25]], groups = buckets.map(function () { return []; }), loose = [];
+  var hm = function (v) { return Math.floor(v) + ':' + pad(Math.round((v % 1) * 60)); };
+  var place = function (t, x) { for (var i = 0; i < buckets.length; i++) if (t < buckets[i][2]) { groups[i].push({ t: t, x: x }); return; } };
+  if (S.today) todayItems().timed.forEach(function (ev) { place(ev.s, { tag: hm(ev.s) + '–' + hm(ev.e), c: 'var(--a-hub)', t: ev.t, ev: true, hot: false, past: ev.e <= hh }); });
+  out.forEach(function (x) { var tm = x.r && x.r.date && x.r.date.time ? hmOf(x.r.date.time) : null; if (tm != null) place(tm, x); else loose.push(x); });
+  var kids = [];
+  buckets.forEach(function (b, i) {
+    if (!groups[i].length) return;
+    groups[i].sort(function (p, q) { return p.t - q.t; });
+    kids.push(h('h4', { class: 'nw-h' + (hh >= b[2] ? ' past' : hh >= b[1] ? ' cur' : '') }, [b[0]]));
+    groups[i].forEach(function (g) { var r = rdNowRow(g.x); if (g.x.past) r.classList.add('past'); kids.push(r); });
+  });
+  if (loose.length) { kids.push(h('h4', { class: 'nw-h' }, ['今日中（時間は決まっていない）'])); loose.forEach(function (x) { kids.push(rdNowRow(x)); }); }
+  fill(box, kids);
+}
+/* ── v6.4：今日の流れ。予定を横一本の時間帯に。いまの時刻に印 ── */
+function rdFlowRender() {
+  var box = $('#rdFlow'); if (!box) return;
+  if (!S.today) { fill(box, []); return; }
+  var it = todayItems(), evs = it.timed.slice().sort(function (a, b) { return a.s - b.s; }), hh = hourOf(jstNow());
+  var h0 = Math.max(6, Math.floor(Math.min.apply(null, evs.map(function (x) { return x.s; }).concat([hh, 9])))), h1 = Math.min(24, Math.ceil(Math.max.apply(null, evs.map(function (x) { return x.e; }).concat([hh + 1, 18]))));
+  var pct = function (x) { return ((Math.max(h0, Math.min(h1, x)) - h0) / (h1 - h0) * 100).toFixed(2) + '%'; };
+  var lanes = [], kids = [];
+  evs.forEach(function (ev) { var i = 0; while (lanes[i] != null && lanes[i] > ev.s) i++; lanes[i] = ev.e; ev.lane = Math.min(i, 2); });
+  for (var x = h0; x <= h1; x += 3) kids.push(h('span', { class: 'hr', style: 'left:' + pct(x) }, [x + '']));
+  evs.forEach(function (ev) {
+    var past = ev.e <= hh, now = ev.s <= hh && hh < ev.e;
+    var hm = function (v) { return Math.floor(v) + ':' + pad(Math.round((v % 1) * 60)); };
+    kids.push(h(ev.url ? 'a' : 'span', { class: 'ev k-' + ev.k + (past ? ' past' : '') + (now ? ' now' : ''), href: ev.url || null, target: ev.url ? '_blank' : null, rel: ev.url ? 'noopener' : null,
+      style: 'left:' + pct(ev.s) + ';width:calc(' + pct(ev.e) + ' - ' + pct(ev.s) + ');top:' + (ev.lane * 30) + 'px', title: hm(ev.s) + '–' + hm(ev.e) + '　' + ev.t },
+      [h('b', null, [hm(ev.s)]), ' ' + ev.t]));
+  });
+  kids.push(h('span', { class: 'nowl', style: 'left:' + pct(hh) }));
+  var n = Math.max(1, lanes.length > 3 ? 3 : lanes.length);
+  fill(box, [h('div', { class: 'fl-in', style: 'height:' + (n * 30 + 22) + 'px' }, kids)].concat(it.allday.length ? [h('p', { class: 'fl-ad' }, ['終日　' + it.allday.map(function (r) { return r.title; }).join('、')])] : []));
+}
 /* ── 見出しで欄を開け閉め（v5.2）。たたんだ欄はこの端末に覚えておく ── */
-var RD_SHUT_KEY = 'cellar.rdShut';
-function rdShutGet() { try { return JSON.parse(localStorage.getItem(RD_SHUT_KEY) || '[]') || []; } catch (e) { return []; } }
+var RD_SHUT_KEY = 'cellar.rdShut64', RD_SHUT_DEF = ['rdH7', 'rdH0', 'rdH6', 'rdH1', 'rdH2', 'rdH3', 'rdH4', 'rdH5'];   // v6.4：一枚の手紙では欄は最初はたたむ（中身は「いま動くこと」と「今日の流れ」にある）
+function rdShutGet() { try { var x = localStorage.getItem(RD_SHUT_KEY); return x == null ? RD_SHUT_DEF.slice() : JSON.parse(x) || []; } catch (e) { return RD_SHUT_DEF.slice(); } }
 function rdShutSave() {
   var ids = Array.prototype.map.call(document.querySelectorAll('.letter > .lt-sec.shut > h3'), function (x) { return x.id; });
   try { localStorage.setItem(RD_SHUT_KEY, JSON.stringify(ids)); } catch (e) {}
@@ -3857,7 +4020,7 @@ rdFoldInit();
 
 /* ── v6.2（2026-12-19）：見回りは「ひとつずつ」が既定。要点のタイルを押すと、その欄だけを便箋に出す。
    「すべて並べる」で前の形（全部の欄を縦に）に戻せる。どちらか・いま開いている欄はこの端末に覚えておく ── */
-var RD_ONE_KEY = 'cellar.rdOne', RD_CUR_KEY = 'cellar.rdCur', RD_CUR = 'rdH7';
+var RD_ONE_KEY = 'cellar.rdOne64', RD_CUR_KEY = 'cellar.rdCur', RD_CUR = 'rdH7';
 try { RD_CUR = localStorage.getItem(RD_CUR_KEY) || 'rdH7'; } catch (e) {}
 function rdOneOn() { var lt = document.querySelector('.letter'); return !!lt && lt.classList.contains('one'); }
 function rdPick(id, quiet) {
@@ -3876,12 +4039,13 @@ function rdPick(id, quiet) {
 function rdOneSet(on) {
   var lt = document.querySelector('.letter'); lt.classList.toggle('one', on);
   try { localStorage.setItem(RD_ONE_KEY, on ? '1' : '0'); } catch (e) {}
-  $('#rdOneBtn').textContent = on ? 'すべて並べる' : 'ひとつずつ見る';
+  $('#rdOneBtn').textContent = on ? '一枚で読む' : 'ひとつずつ見る';
   if (on) rdPick(RD_CUR, true);
   rdSummary(); if (RD.v) renderRounds();
 }
 (function () {
-  var on = true; try { on = localStorage.getItem(RD_ONE_KEY) !== '0'; } catch (e) {}
+  var on = false; try { on = localStorage.getItem(RD_ONE_KEY) === '1'; } catch (e) {}
+  if (RD_STYLE === 'c') on = true; else if (RD_STYLE === 'b' && MOCK) on = false;
   $('#rdOneBtn').addEventListener('click', function () { rdOneSet(!rdOneOn()); });
   $('#rdMore').addEventListener('click', function () {
     var o = document.querySelector('.lt-open'), more = !o.classList.contains('more');
