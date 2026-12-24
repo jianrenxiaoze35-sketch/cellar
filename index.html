@@ -515,6 +515,12 @@ a.ev:hover .ttl { text-decoration: underline; }
 .lt-grp .gs b { font-size: 15px; color: var(--ink); } .lt-grp .gs b.bad { color: #B3261E; }
 .lt-grp:hover .gk { text-decoration: underline; text-underline-offset: 4px; }
 .letter:not(.one) > .lt-sec.in-grp:not(.g-open) { display: none; }
+
+/* リュシーの担当の色分け（--luc）。カミーユの欄は --cam のまま */
+.lt-now .nw.by-luc { background: linear-gradient(90deg, color-mix(in srgb, var(--luc) 11%, transparent), transparent 60%); box-shadow: inset 3px 0 0 var(--luc); padding-left: 10px; }
+.luc-b { display: inline-block; margin-left: 8px; padding: 0 7px; border-radius: 999px; font: 600 11px/18px var(--pen-font, inherit); color: #fff; background: var(--luc); vertical-align: 2px; letter-spacing: .03em; }
+.lt-grp .gs .luc-k { color: var(--luc); }
+.lt-sec[aria-labelledby="rdH2"] > h3 .ttl::after { content: "Lucie"; margin-left: 8px; padding: 0 7px; border-radius: 999px; font: 600 11px/18px var(--pen-font, inherit); color: #fff; background: var(--luc); vertical-align: 3px; }
 .lt-sum { display: none; }
 @media (min-width: 1000px) {
   .letter, .lt-filter, .lt-app { max-width: none; }
@@ -3877,7 +3883,7 @@ function rdSummary() {
   rdNowRender(); rdFlowRender();
   RD_GRP.forEach(function (g) {   // v6.4：3つのまとまりの見出しに、中の欄の要約を一行で
     var el = $('#rdG-' + g.id); if (!el) return;
-    fill(el.querySelector('.gs'), g.ids.map(function (id) { var t = tiles.filter(function (x) { return x.h === id; })[0]; return t ? h('span', null, [t.k + ' ', h('b', { class: t.bad ? 'bad' : null }, [t.v])]) : null; }));
+    fill(el.querySelector('.gs'), g.ids.map(function (id) { var t = tiles.filter(function (x) { return x.h === id; })[0]; return t ? h('span', { class: id === 'rdH2' ? 'luc-k' : null }, [t.k + ' ', h('b', { class: t.bad ? 'bad' : null }, [t.v]), id === 'rdH2' ? h('span', { class: 'luc-b' }, ['Lucie']) : null]) : null; }));
   });
   if (RD_STYLE === 'c') document.querySelector('.letter').classList.add('stc');
   if (RD_STYLE === 'b') document.querySelector('.letter').classList.add('stb');
@@ -3925,7 +3931,7 @@ function rdNowRender() {
   if (v && v.ready && v.appr) RD_APPR_APPS.forEach(function (k) {
     var g = v.appr[k], n = g && g.items.length; if (!n) return;
     var late = g.items.some(function (x) { return x.overdue; });
-    out.push({ w: 45 + (late ? 30 : 0) + Math.min(n, 10), tag: late ? '遅れ' : '今日', hot: late, c: rdColor(k), t: RD_APPR_LABEL[k] + 'の承認 ' + n + '件', sub: '承認' + (late ? '・期限を過ぎたものがあります' : ''),
+    out.push({ w: 45 + (late ? 30 : 0) + Math.min(n, 10), who: k === 'shift' ? 'lucie' : '', tag: late ? '遅れ' : '今日', hot: late, c: rdColor(k), t: RD_APPR_LABEL[k] + 'の承認 ' + n + '件', sub: '承認' + (late ? '・期限を過ぎたものがあります' : ''),
       act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.apprApp = k; if (RD.v) renderRoundsAppr(RD.v.appr); rdOpenSec('rdH0'); } }, ['開く'])]; } });
   });
   if (v && v.ready) RD_CATS.forEach(function (c, i) {
@@ -3935,7 +3941,7 @@ function rdNowRender() {
       act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { RD.cat = i; renderRounds(); rdOpenSec('rdH1'); } }, ['開く'])]; } });
   });
   var sh = v && v.shift, bad = sh ? sh.days.filter(function (d) { return !d.closed && d.flags.length; }) : [];
-  if (bad.length && bad[0].date && diffDays(day, bad[0].date) <= 3) out.push({ w: 55, tag: '今日', hot: true, c: 'var(--luc)', t: fmtMD(bad[0].date) + ' の人手が足りません', sub: '人手・' + bad[0].flags.join('、'),
+  if (bad.length && bad[0].date && diffDays(day, bad[0].date) <= 3) out.push({ w: 55, who: 'lucie', tag: '今日', hot: true, c: 'var(--luc)', t: fmtMD(bad[0].date) + ' の人手が足りません', sub: '人手・' + bad[0].flags.join('、'),
     act: function () { return [h('button', { class: 'act', type: 'button', onclick: function () { rdOpenSec('rdH2'); } }, ['開く'])]; } });
   out.sort(function (a, b) { return b.w - a.w; });
   RD.now = out;
@@ -3949,11 +3955,14 @@ function rdNowRender() {
   else if (RD_NOW_ALL && out.length > RD_NOW_MAX) rows.push(h('button', { class: 'link more', type: 'button', onclick: function () { RD_NOW_ALL = false; rdNowRender(); } }, ['たたむ']));
   fill(box, rows);
 }
+// v6.4（本人の指示「リュシーの存在も色分けして」）：シフト・人手・従業員教育・メールはリュシーの担当。行にリュシーの色と名前を出す
+var LUC_RE = /シフト|人手|休み希望|教育|研修|マニュアル|メール|返信/;
 function rdNowRow(x) {
-  var row = h('div', { class: 'nw' + (x.hot ? ' hot' : '') + (x.ev ? ' evr' : ''), style: '--sw:' + x.c });
+  var luc = x.who === 'lucie' || LUC_RE.test((x.t || (x.r && x.r.title) || '') + ' ' + (x.sub || ''));
+  var row = h('div', { class: 'nw' + (x.hot ? ' hot' : '') + (x.ev ? ' evr' : '') + (luc ? ' by-luc' : ''), style: '--sw:' + x.c });
   row.appendChild(h('i', { class: 'dot', 'aria-hidden': 'true' }));
   row.appendChild(h('span', { class: 'tag' }, [x.tag]));
-  row.appendChild(h('span', { class: 'tt' }, [x.r ? titleNode(x.r) : x.t, x.sub ? h('small', null, [x.sub]) : null]));
+  row.appendChild(h('span', { class: 'tt' }, [x.r ? titleNode(x.r) : x.t, luc ? h('span', { class: 'luc-b' }, ['Lucie']) : null, x.sub ? h('small', null, [x.sub]) : null]));
   row.appendChild(h('span', { class: 'do' }, x.act ? x.act(row) : []));
   return row;
 }
