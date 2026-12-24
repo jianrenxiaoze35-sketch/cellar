@@ -231,7 +231,7 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 
 /* 時間の決まっていないもの（右の欄）：行は チェック｜題名｜操作 */
 .yours { background: var(--sheet); border-left: 3px solid var(--bottle); padding: 2px 14px; }
-.row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--rule); align-items: center; }
+.row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--rule); align-items: center; }
 .row:first-child { border-top: 0; }
 .row.nochk { grid-template-columns: minmax(0, 1fr) auto; }
 .row .ttl { font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
@@ -542,6 +542,13 @@ a.ev:hover .ttl { text-decoration: underline; }
 /* アプリで絞っているとき：アプリに結びつかない欄（今日の流れ・今日）は隠し、人手はシフト、数字は会計のときだけ */
 .letter.by-app .lt-flow, .letter.by-app #rdG-today { display: none !important; }
 .letter.by-app:not([data-app="shift"]) .lt-sec[aria-labelledby="rdH2"], .letter.by-app:not([data-app="kanri"]) .lt-sec[aria-labelledby="rdH3"] { display: none !important; }
+
+/* タスクのメモ（カミーユへ） */
+.memo-f { grid-column: 1 / -1; flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 2px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--cam) 40%, transparent); background: color-mix(in srgb, var(--cam) 6%, transparent); }
+.memo-f textarea { width: 100%; min-height: 52px; resize: vertical; font: inherit; font-size: 14px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--letter, #fff); color: var(--ink); }
+.memo-a { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .memo-a small { color: var(--muted); font-size: 12px; }
+.memo-b.sent { color: var(--cam); border-color: color-mix(in srgb, var(--cam) 50%, transparent); }
 .lt-sum { display: none; }
 @media (min-width: 1000px) {
   .letter, .lt-filter, .lt-app { max-width: none; }
@@ -2883,6 +2890,30 @@ function titleNode(r) {
   return url ? h('a', { class: 'ttl', href: url, target: '_blank', rel: 'noopener' }, [t]) : h('span', { class: 'ttl' }, [t]);
 }
 function nextLabel() { var t = addDays(baseDay(), 1); return isClosedDay(t) ? wd(nextOpenDay(baseDay())) + '曜へ' : '明日へ'; }
+
+/* v6.4（2026-12-24・本人の指示「各タスクにメモ帳をつけてカミーユに送信できるようにして」）：タスクの行の「メモ」で、ひとこと書いてカミーユへ送る。
+   送り先は「ためた話」と同じ（talksave）。どのタスクの話か分かるよう、頭にタスクの名前と期日を付ける。Obsidian にも今夜写す */
+function memoBtn(row, title, meta) {
+  var b = h('button', { class: 'act memo-b', type: 'button', title: 'メモを書いてカミーユに送る', 'aria-expanded': 'false' }, ['メモ']);
+  b.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = row.querySelector('.memo-f');
+    if (open) { open.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    var ta = h('textarea', { rows: 2, maxlength: 2000, placeholder: 'このタスクについて、カミーユに伝えること', 'aria-label': 'メモ：' + title });
+    var go = h('button', { class: 'act', type: 'button' }, ['カミーユに送る']), id = rid(), busy = false;
+    var f = h('div', { class: 'memo-f' }, [ta, h('div', { class: 'memo-a' }, [h('small', null, ['「ためた話」に入り、カミーユが読みます']), go])]);
+    go.addEventListener('click', function () {
+      var t = ta.value.trim(); if (!t) { ta.focus(); return; } if (busy) return; busy = true; go.classList.add('busy');
+      call('talksave', { text: '【タスク】' + title + (meta ? '（' + meta + '）' : '') + '\n' + t, obs: 'wait', rid: id }, { long: true }).then(function (d) {
+        S.talks = d; if (typeof updateTalkCount === 'function') updateTalkCount();
+        f.remove(); b.setAttribute('aria-expanded', 'false'); b.textContent = 'メモ済'; b.classList.add('sent');
+        toast('カミーユに送りました：' + title);
+      }, function (err) { toast('送れませんでした：' + err.message + '（書いたものは残っています）', true); }).then(function () { busy = false; go.classList.remove('busy'); });
+    });
+    row.appendChild(f); b.setAttribute('aria-expanded', 'true'); setTimeout(function () { ta.focus(); }, 30);
+  });
+  return b;
+}
 function taskRow(r, over) {
   var row = h('div', { class: 'row' });
   var meta = [];
@@ -2892,6 +2923,7 @@ function taskRow(r, over) {
   row.appendChild(h('button', { class: 'chk', type: 'button', 'aria-label': '完了にする：' + (r.title || ''), title: '完了', onclick: function () { doComplete(row, r); } }));
   row.appendChild(h('div', null, [titleNode(r), meta.length ? h('span', { class: 'm' }, meta) : null]));
   row.appendChild(h('button', { class: 'act', type: 'button', onclick: function () { doMove(row, r, nextOpenDay(baseDay())); } }, [nextLabel()]));
+  row.appendChild(memoBtn(row, r.title || '（無題）', r.date && r.date.start ? fmtMD(r.date.start) : ''));
   return row;
 }
 function doComplete(row, r) {
@@ -4001,7 +4033,7 @@ function rdNowRow(x) {
   row.appendChild(h('i', { class: 'dot', 'aria-hidden': 'true' }));
   row.appendChild(h('span', { class: 'tag' }, [x.tag]));
   row.appendChild(h('span', { class: 'tt' }, [x.r ? titleNode(x.r) : x.t, luc ? h('span', { class: 'luc-b' }, ['Lucie']) : null, x.sub ? h('small', null, [x.sub]) : null]));
-  row.appendChild(h('span', { class: 'do' }, x.act ? x.act(row) : []));
+  row.appendChild(h('span', { class: 'do' }, (x.act ? x.act(row) : []).concat(x.ev ? [] : [memoBtn(row, x.r ? (x.r.title || '（無題）') : x.t, x.tag)])));
   return row;
 }
 // 案B（見比べ用）：時間割。予定とやることを、午前・午後・夕方・時間の決まっていない今日中、に分けて混ぜる
