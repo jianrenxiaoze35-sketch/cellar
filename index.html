@@ -15,7 +15,7 @@
     プライベート   … 絵画を背景に、時刻・カミーユのひとこと・豆知識。時間帯で光が変わり、ゆっくり動く。「書く」は ためた話 → 毎晩 Obsidian へ
     カミーユの部屋 … 秘密の合図の内側だけ。姿の絵・夜の話・部屋のことば・音楽・お買いもの・趣味・パイプは、合図が合ったときだけ GAS から読む。
                     **この HTML には部屋の中身を置かない**（公開ページに載るため）
-  合図：プライベートで時計を3回続けて押す／キーボードで camille と打つ → 名前のない欄に合図（ROOM_KEY）を入れて Enter
+  合図：プライベートで時計を5回続けて押す／キーボードで camille と打つ → 名前のない欄に合図（ROOM_KEY）を入れて Enter
   3経路通信（モック／GAS 配信／GitHub Pages の JSONP）は v2 と同じ。長いメモだけ POST（kind=api）
 -->
 <style>
@@ -232,6 +232,16 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 /* 時間の決まっていないもの（右の欄）：行は チェック｜題名｜操作 */
 .yours { background: var(--sheet); border-left: 3px solid var(--bottle); padding: 2px 14px; }
 .row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--rule); align-items: center; }
+.row > .acts { display: inline-flex; gap: 6px; }
+.row .memo-btn[aria-expanded="true"] { background: color-mix(in srgb, var(--cam, #8B4A7C) 14%, transparent); }
+.memo-box, .memo-sent { grid-column: 1 / -1; margin: 6px 0 0 32px; }
+.memo-box textarea { width: 100%; box-sizing: border-box; min-height: 4.6em; resize: vertical; font: 16px/1.7 inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet, #fff); color: inherit; }
+.memo-act { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
+.memo-msg { margin-right: auto; font-size: 12.5px; color: var(--muted); }
+.memo-send { border-color: var(--cam, #8B4A7C) !important; color: var(--cam, #8B4A7C) !important; }
+.memo-sent { font-size: 12.5px; color: var(--muted); border-left: 3px solid var(--cam, #8B4A7C); padding: 2px 0 2px 8px; white-space: pre-wrap; }
+.memo-sent b { display: block; font-weight: 600; color: var(--cam, #8B4A7C); font-size: 11.5px; }
+@media (max-width: 760px) { .memo-box, .memo-sent { margin-left: 0; } }
 .row:first-child { border-top: 0; }
 .row.nochk { grid-template-columns: minmax(0, 1fr) auto; }
 .row .ttl { font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
@@ -330,6 +340,9 @@ a.ev:hover .ttl { text-decoration: underline; }
 .lt-chip:focus-visible, .lt-hit:focus-visible, .lt-row:focus-visible { outline: 2px solid var(--bottle); outline-offset: 2px; }
 .lt-app { max-width: 820px; margin: -2px auto 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .lt-app .err { color: var(--pen-red); }
+#rdApp:not([hidden]) { background: color-mix(in srgb, var(--sheet) 92%, transparent); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 14px; color: var(--ink); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.lt-app-on { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; }
+.lt-app-on::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--sw, var(--pen)); }
 /* 便箋 */
 .letter { position: relative; max-width: 820px; margin: 0 auto; background: var(--letter); border: 1px solid var(--rule);
   padding: 46px clamp(20px, 6vw, 64px) 40px; box-shadow: 0 26px 40px -34px rgba(20, 34, 56, .55); }
@@ -513,6 +526,9 @@ a.ev:hover .ttl { text-decoration: underline; }
 .letter.one .lt-more { display: inline-block; }
 .letter.one > .lt-sec { display: none; grid-column: 1 / -1 !important; margin-top: 18px; padding-top: 0; border-top: 0; }
 .letter.one > .lt-sec.cur { display: block; animation: rdIn .35s ease; }
+.letter.one > .lt-sec.half.cur { grid-column: auto !important; }  /* v6.4：組の中の半分の欄は並べる */
+.letter.one > .lt-sec.cur + .lt-sec.cur { border-top: 1px dashed color-mix(in srgb, var(--pen) 18%, transparent); padding-top: 14px; }
+.letter.one > .lt-sec.half.cur + .lt-sec.half.cur { border-top: 0; padding-top: 0; }
 .letter.one > .lt-sec .lt-tog { pointer-events: none; } .letter.one > .lt-sec .lt-tog .chev { display: none; }
 .letter.one > .lt-sec.half .lt-margin { position: static; max-width: none; white-space: normal; text-align: left; margin: 0 0 6px; transform: none; }
 .letter.one #rdFold { display: none; }
@@ -2096,7 +2112,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-19 v6.3';
+var BUILD = '2026-12-24 v6.4';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -2795,8 +2811,39 @@ function taskRow(r, over) {
   else if (r.date && r.date.time) meta.push(r.date.time);
   row.appendChild(h('button', { class: 'chk', type: 'button', 'aria-label': '完了にする：' + (r.title || ''), title: '完了', onclick: function () { doComplete(row, r); } }));
   row.appendChild(h('div', null, [titleNode(r), meta.length ? h('span', { class: 'm' }, meta) : null]));
-  row.appendChild(h('button', { class: 'act', type: 'button', onclick: function () { doMove(row, r, nextOpenDay(baseDay())); } }, [nextLabel()]));
+  var memoBtn = h('button', { class: 'act memo-btn', type: 'button', 'aria-expanded': 'false', title: 'メモを書いてカミーユに送る', onclick: function () { memoToggle(row, r, memoBtn); } }, [MEMO_SENT[r.id] ? 'メモ ✓' : 'メモ']);
+  row.appendChild(h('span', { class: 'acts' }, [memoBtn, h('button', { class: 'act', type: 'button', onclick: function () { doMove(row, r, nextOpenDay(baseDay())); } }, [nextLabel()])]));
+  if (MEMO_SENT[r.id]) row.appendChild(memoSentNote(r.id));
   return row;
+}
+/* v6.4（2026-12-24）：タスクごとのメモ → カミーユへ。サーバ taskmemo が秘書ログ（仕事の進捗）とタスクのページの本文に残す。
+   送ったメモはこの画面にいるあいだだけ覚えておく（書きかけは送るまで消さない） */
+var MEMO_SENT = {}, MEMO_DRAFT = {};
+function memoSentNote(id) {
+  var m = MEMO_SENT[id];
+  return h('p', { class: 'memo-sent' }, [h('b', null, ['カミーユへ ' + m.at]), m.text]);
+}
+function memoToggle(row, r, btn) {
+  var box = row.querySelector('.memo-box');
+  if (box) { box.remove(); btn.setAttribute('aria-expanded', 'false'); return; }
+  var ta = h('textarea', { rows: 3, maxlength: 600, placeholder: 'このタスクのこと。進み具合・気になること・頼みたいこと…' });
+  ta.value = MEMO_DRAFT[r.id] || '';
+  ta.addEventListener('input', function () { MEMO_DRAFT[r.id] = ta.value; });
+  var send = h('button', { class: 'act memo-send', type: 'button' }, ['カミーユに送る']);
+  var msg = h('span', { class: 'memo-msg' });
+  var rid0 = null;
+  send.addEventListener('click', function () {
+    var text = ta.value.trim(); if (!text) { msg.textContent = 'メモが空です'; ta.focus(); return; }
+    send.disabled = true; msg.textContent = '送っています…'; rid0 = rid0 || rid();
+    call('taskmemo', { id: r.id, text: text, rid: rid0 }, { long: true }).then(function (d) {
+      MEMO_SENT[r.id] = { at: d.at, text: text }; delete MEMO_DRAFT[r.id];
+      box.remove(); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'メモ ✓';
+      var old = row.querySelector('.memo-sent'); if (old) old.remove(); row.appendChild(memoSentNote(r.id));
+      toast('カミーユに送りました：' + (r.title || '') + (d.onPage ? '' : '（タスクのページには書けませんでした）'), !d.onPage);
+    }, function (e) { send.disabled = false; msg.textContent = '送れませんでした：' + e.message + '（書いたものは残っています）'; });
+  });
+  box = h('div', { class: 'memo-box' }, [ta, h('div', { class: 'memo-act' }, [msg, h('button', { class: 'link', type: 'button', onclick: function () { box.remove(); btn.setAttribute('aria-expanded', 'false'); } }, ['閉じる']), send])]);
+  row.appendChild(box); btn.setAttribute('aria-expanded', 'true'); ta.focus();
 }
 function doComplete(row, r) {
   row.classList.add('done', 'busy');
@@ -3762,18 +3809,29 @@ function renderRounds() {
     return;
   }
   // 上の並び：アプリで絞る（色の見本も兼ねる）
-  var chip = function (key, label, n, down) {
-    return h('button', { type: 'button', class: 'lt-chip' + (down ? ' down' : ''), style: key ? '--sw:' + rdColor(key) : null, 'aria-pressed': String(RD.app === key),
-      title: down ? '読めませんでした' : null, onclick: function () { RD.app = key; RD.cat = -1; renderRounds(); rdFade(document.querySelector('.letter')); } },
-      [key ? h('i', { 'aria-hidden': 'true' }) : null, label, h('b', null, [down ? '!' : String(n)])]);
+  // v6.4（2026-12-24・本人「各アプリの更新記録フィルターがあまり機能してない」）：
+  // 数は「手を打つ・承認・今日の動き」を足したもの（前は手を打つだけ）。絞っても今の組に何も変わらないときは、そのアプリの記録がある組へ移る。
+  // 何で絞っているか・どの欄に効いているかを帯に出し、✕ で解く。今日の動きは絞ったら一覧を開いておく
+  var rdN = function (k) {
+    var lostIds = {}; v.lost.forEach(function (x) { if (!k || x.app === k) lostIds[x.app + '|' + x.id] = 1; });
+    var ap = 0; RD_APPR_APPS.forEach(function (a) { if ((!k || a === k) && v.appr && v.appr[a]) ap += (v.appr[a].items || []).length; });
+    var mv = v.moves.filter(function (m) { return !k || m.app === k; }).length, lo = Object.keys(lostIds).length;
+    return { lost: lo, appr: ap, moves: mv, all: lo + ap + mv };
   };
-  var allN = {}; v.lost.forEach(function (x) { allN[x.app + '|' + x.id] = 1; });
-  fill($('#rdIdx'), [chip('', 'すべて', Object.keys(allN).length)].concat(v.tiles.map(function (t) { return chip(t.key, t.label, t.lost, !t.ok); })));
+  var chip = function (key, label, down) {
+    var c = rdN(key);
+    return h('button', { type: 'button', class: 'lt-chip' + (down ? ' down' : ''), style: key ? '--sw:' + rdColor(key) : null, 'aria-pressed': String(RD.app === key),
+      title: down ? '読めませんでした' : '手を打つ ' + c.lost + '・承認 ' + c.appr + '・今日の動き ' + c.moves, onclick: function () { rdSetApp(key, c); } },
+      [key ? h('i', { 'aria-hidden': 'true' }) : null, label, h('b', null, [down ? '!' : String(c.all)])]);
+  };
+  fill($('#rdIdx'), [chip('', 'すべて')].concat(v.tiles.map(function (t) { return chip(t.key, t.label, !t.ok); })));
   var cur = RD.app ? v.tiles.filter(function (t) { return t.key === RD.app; })[0] : null;
   $('#rdApp').hidden = !cur;
   if (cur) {
-    var dg = ((ai.digest && ai.digest.apps) || []).filter(function (a) { return a.app === cur.key; })[0];
-    fill($('#rdApp'), [
+    var dg = ((ai.digest && ai.digest.apps) || []).filter(function (a) { return a.app === cur.key; })[0], cn = rdN(cur.key);
+    fill($('#rdApp'), [h('b', { class: 'lt-app-on', style: '--sw:' + rdColor(cur.key) }, [cur.label + ' だけ']),
+      h('span', null, ['手を打つ ' + cn.lost + '・承認 ' + cn.appr + '・今日の動き ' + cn.moves + '（予定・人手・数字はアプリで分けません）']),
+      h('button', { type: 'button', class: 'link', onclick: function () { rdSetApp(''); } }, ['✕ 絞らない']),
       h('span', null, [cur.ok ? (cur.last ? '最後の動き ' + String(cur.last).slice(5, 16).replace('-', '/').replace('T', ' ') : '動きの記録はありません') : '']),
       cur.ok ? null : h('span', { class: 'err' }, ['読めませんでした：' + cur.error]),
       h('a', { class: 'link', href: cur.url, target: '_blank', rel: 'noopener' }, [cur.label + 'を開く']),
@@ -3786,6 +3844,7 @@ function renderRounds() {
   renderRoundsShift(v.shift);
   renderRoundsMoney(v.money);
   renderRoundsMoves(v.moves.filter(function (m) { return !RD.app || m.app === RD.app; }), v);
+  if (RD.app) { var dt = document.querySelector('#rdMoves details.lt-more'); if (dt) dt.open = true; }
   rdMargins(v); rdSummary();
 }
 
@@ -3797,7 +3856,7 @@ function rdSummary() {
   var nad = document.querySelectorAll('#allday > *').length;
   var sh = RD.v && RD.v.shift, flag = sh ? sh.days.filter(function (d) { return !d.closed && d.flags.length; }).length : null;
   var st = document.querySelector('#rdMoney .lt-stat');
-  var tiles = [
+  var all = [
     { h: 'rdH7', k: '今日の予定', v: S.today ? evs.length + nad + '件' : '…', s: nx ? '次 ' + ((nx.querySelector('.when') || {}).textContent || '') + '　' + ((nx.querySelector('.ttl') || {}).textContent || '') : S.today ? 'このあとの予定はありません' : '' },
     { h: 'rdH0', k: '承認すること', v: txt('#rdApprN') || '…' },
     { h: 'rdH1', k: '手を打つこと', v: txt('#rdLostN') || '…' },
@@ -3807,13 +3866,25 @@ function rdSummary() {
     { h: 'rdH6', k: '今日の段取り', v: document.querySelectorAll('#rdPlan li').length ? document.querySelectorAll('#rdPlan li').length + '件' : '—', s: txt('#rdPlanAt') },
     { h: 'rdH5', k: '今週のこと', v: '週', s: '週の見立て' }
   ];
+  // v6.4（2026-12-24・本人の指示「カテゴリが多すぎるからまとめて」）：8枚のタイルを4つの組に。組を押すと、その組の欄をまとめて便箋に出す
+  var by = {}; all.forEach(function (t) { by[t.h] = t; });
+  var num = function (h) { var m = String((by[h] || {}).v || '').match(/\d+/); return m ? +m[0] : 0; };
+  var tiles = RD_GROUPS.map(function (g) {
+    var head = by[g.secs[0]] || {};
+    var sub = g.secs.slice(g.id === 'g1' ? 1 : 0).map(function (h) { return (by[h] || {}).k + ' ' + ((by[h] || {}).v || ''); }).join('・');
+    if (g.id === 'g1') return { h: g.id, k: g.k, v: head.v, s: head.s, s2: sub };
+    if (g.id === 'g2') { var n = num('rdH0') + num('rdH1'); return { h: g.id, k: g.k, v: by.rdH0 && /\d/.test(by.rdH0.v + by.rdH1.v) ? n + '件' : '…', s: sub, bad: num('rdH1') > 0 }; }
+    if (g.id === 'g3') return { h: g.id, k: g.k, v: head.v, s: head.s, bad: head.bad };
+    return { h: g.id, k: g.k, v: head.v, s: head.s, s2: '今週の見立てもここに' };
+  });
+  if (!rdOneOn()) tiles = all;
   fill(box, tiles.map(function (t) {
-    var sec = $('#' + t.h); sec = sec && sec.closest('section');
+    var sec = $('#' + (RD_GROUP[t.h] ? RD_GROUP[t.h].secs[0] : t.h)); sec = sec && sec.closest('section');
     var cs = sec ? getComputedStyle(sec).getPropertyValue('--cat').trim() : '';
     var one = rdOneOn();
     return h('button', { type: 'button', class: !one && sec && sec.classList.contains('shut') ? 'shut' : null, style: cs ? '--cat:' + cs : null, 'aria-pressed': one ? String(RD_CUR === t.h) : null,
       onclick: function () { if (!sec) return; if (one) { rdPick(t.h); return; } if (sec.classList.contains('shut')) rdFold(sec, false); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
-      [h('span', { class: 'k' }, [t.k]), h('span', { class: 'v' + (t.bad ? ' bad' : '') }, [t.v]), t.s ? h('span', { class: 's' }, [t.s]) : null]);
+      [h('span', { class: 'k' }, [t.k]), h('span', { class: 'v' + (t.bad ? ' bad' : '') }, [t.v]), t.s ? h('span', { class: 's' }, [t.s]) : null, t.s2 ? h('span', { class: 's' }, [t.s2]) : null]);
   }));
 }
 
@@ -3857,21 +3928,28 @@ rdFoldInit();
 
 /* ── v6.2（2026-12-19）：見回りは「ひとつずつ」が既定。要点のタイルを押すと、その欄だけを便箋に出す。
    「すべて並べる」で前の形（全部の欄を縦に）に戻せる。どちらか・いま開いている欄はこの端末に覚えておく ── */
-var RD_ONE_KEY = 'cellar.rdOne', RD_CUR_KEY = 'cellar.rdCur', RD_CUR = 'rdH7';
-try { RD_CUR = localStorage.getItem(RD_CUR_KEY) || 'rdH7'; } catch (e) {}
+var RD_GROUPS = [
+  { id: 'g1', k: '今日', secs: ['rdH7', 'rdH6', 'rdH4'] },        // 予定・段取り・動き
+  { id: 'g2', k: 'やること', secs: ['rdH0', 'rdH1'] },             // 承認すること・手を打つこと
+  { id: 'g3', k: '人手', secs: ['rdH2'] },
+  { id: 'g4', k: '数字と今週', secs: ['rdH3', 'rdH5'] }
+], RD_GROUP = {};
+RD_GROUPS.forEach(function (g) { RD_GROUP[g.id] = g; g.secs.forEach(function (h) { RD_GROUP[h] = g; }); });
+var RD_ONE_KEY = 'cellar.rdOne', RD_CUR_KEY = 'cellar.rdCur', RD_CUR = 'g1';
+try { RD_CUR = localStorage.getItem(RD_CUR_KEY) || 'g1'; } catch (e) {}
 function rdOneOn() { var lt = document.querySelector('.letter'); return !!lt && lt.classList.contains('one'); }
 function rdPick(id, quiet) {
-  if (!document.getElementById(id)) id = 'rdH7';
+  var g = RD_GROUP[id] || RD_GROUPS[0]; id = g.id;  // 前の版で覚えた欄の id（rdH1 など）も、その組として開く
   RD_CUR = id; try { localStorage.setItem(RD_CUR_KEY, id); } catch (e) {}
   Array.prototype.forEach.call(document.querySelectorAll('.letter > .lt-sec'), function (sec) {
-    var on = sec.getAttribute('aria-labelledby') === id;
+    var on = g.secs.indexOf(sec.getAttribute('aria-labelledby')) >= 0;
     sec.classList.toggle('cur', on);
     if (on && sec.classList.contains('shut')) rdFold(sec, false, true);
   });
   if (quiet) return;
   rdSummary();
-  var sec = document.querySelector('.letter > .lt-sec.cur');
-  if (sec) { if (sec.querySelector('.lt-chart') && RD.v) renderRounds(); rdFade(sec); }
+  var cur = document.querySelectorAll('.letter > .lt-sec.cur');
+  if (cur.length) { if (document.querySelector('.letter > .lt-sec.cur .lt-chart') && RD.v) renderRounds(); Array.prototype.forEach.call(cur, rdFade); }
 }
 function rdOneSet(on) {
   var lt = document.querySelector('.letter'); lt.classList.toggle('one', on);
@@ -4145,6 +4223,14 @@ function renderRoundsMoney(m) {
 }
 
 /* ── 今日の動き：6〜24時の線の上に、アプリごとの点 ── */
+function rdSetApp(key, c) {
+  RD.app = key; RD.cat = -1;
+  if (key && rdOneOn() && c) {  // 今の組がアプリで分けない欄だけなら、記録がある組へ
+    var g = RD_GROUP[RD_CUR] || RD_GROUPS[0], hit = { g1: c.moves, g2: c.lost + c.appr };
+    if (!hit[g.id]) rdPick(c.lost + c.appr >= c.moves ? 'g2' : 'g1', true);
+  }
+  renderRounds(); rdFade(document.querySelector('.letter'));
+}
 function renderRoundsMoves(moves, v) {
   var box = $('#rdMoves');
   $('#rdMovesN').textContent = moves.length + '件';
@@ -6614,13 +6700,13 @@ $('#tForm').addEventListener('submit', function (e) {
 function updateTalkCount() { var n = S.talks ? S.talks.items.length : 0; $('#talksBtn').textContent = 'ためた話' + (n ? '（' + n + '）' : ''); }
 
 /* ───────── 秘密の合図 → カミーユの部屋 ───────── */
-// 時計を1.5秒以内に3回押す／camille と打つ → 名前のない欄 → 合図を入れて Enter。
+// 時計を2.5秒以内に5回押す（2026-12-24 本人の指示で3回→5回）／camille と打つ → 名前のない欄 → 合図を入れて Enter。
 // 合図は GAS に送って確かめる（ROOM_KEY）。違っていても何も言わない。部屋の中身はこの端末に残さない（メモリだけ）
 var taps = [];
 $('#clock').addEventListener('click', function (e) {
   if (e.target.id === 'secretIn') return;
-  var t = Date.now(); taps = taps.filter(function (x) { return t - x < 1500; }); taps.push(t);
-  if (taps.length >= 3) { taps = []; openSecret(); }
+  var t = Date.now(); taps = taps.filter(function (x) { return t - x < 2500; }); taps.push(t);
+  if (taps.length >= 5) { taps = []; openSecret(); }
 });
 var typed = '';
 document.addEventListener('keydown', function (e) {
@@ -8051,6 +8137,8 @@ function mockRoute(p) {
     case 'today': return ok({ date: T, closed: isClosedDay(T), events: db.sched.filter(function (r) { return r.sel !== 'タスク' && covers(r.date, T); }),
       tasks: db.sched.filter(function (r) { return r.sel === 'タスク' && !r.done && r.date.start === T; }), overall: db.overall.filter(function (r) { return r.date.start >= T && r.date.start <= addDays(T, 3); }), logs: [], bin: null });
     case 'overdue': return ok({ date: T, kinds: [], rows: open().filter(function (r) { return r.date.start < T; }) });
+    case 'taskmemo': { var tr = db.sched.find(function (x) { return x.id === p.id; }); if (!tr) return ng('そのタスクはありません'); if (!String(p.text || '').trim()) return ng('メモが空です');
+      return ok({ id: p.id, title: tr.title, at: fmtMD(todayJst()) + ' ' + pad(jstNow().getUTCHours()) + ':' + pad(jstNow().getUTCMinutes()), onPage: params.get('memo') !== 'nopage', pageErr: '' }); }
     case 'complete': { var r = db.sched.find(function (x) { return x.id === p.id; }); if (!r) return ng('そのタスクはありません'); r.done = true; return ok({ id: p.id }); }
     case 'create': { if (!String(p.title || '').trim()) return ng('題名が空です'); if (!db.sched.some(function (x) { return x.id === p.rid; })) db.sched.push({ id: p.rid || rid(), url: '', title: p.title, sel: 'タスク', done: false, date: { start: p.date || T, time: '', end: '', endTime: '' } }); return ok({ id: p.rid }); }
     // 今日の設計と気になること（2026-10-26）。見本の案（本物は Claude API・GAS が作る）。?ai=none でキー未設定、?ai=err で作れなかった表示
@@ -8406,7 +8494,7 @@ function mockPanel() {
       h('div', { class: 'btns' }, [
         h('button', { type: 'button', onclick: function () { if (house !== 'private') setHouse('private'); pickArt(true); } }, ['次の絵']),
         h('button', { type: 'button', onclick: function () { setHouse('private'); setTimeout(openSecret, 400); } }, ['合図を試す'])]),
-      h('p', { style: 'margin:8px 0 0;color:#5F6C66' }, ['合図：時計を3回押す／camille と打つ → 欄に mock と入れて Enter'])])]);
+      h('p', { style: 'margin:8px 0 0;color:#5F6C66' }, ['合図：時計を5回押す／camille と打つ → 欄に mock と入れて Enter'])])]);
   document.body.appendChild(box);
   function sync() { var hh = hourOf(jstNow()); $('#hh').value = hh; $('#hhLabel').textContent = fmtH(hh); $('#mClosed').checked = isClosedDay(todayJst()); }
   $('#hh').addEventListener('input', function () { fakeH = +this.value; $('#hhLabel').textContent = fmtH(fakeH); lastSlot = ''; tick(); SILL.userT = {}; sillTime(true); seasonTick(); });
