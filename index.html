@@ -356,6 +356,21 @@ a.ev:hover .ttl { text-decoration: underline; }
 @media (max-width: 700px) { .pg-line { grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; } .pg-lane { grid-row: 2; grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .pg-db .pg-dt { transition: none; } }
 
+/* ── 便箋の「二人からの提案」（v7）── */
+.pr { margin: 18px 0 4px; font-family: var(--gothic); color: var(--ink); } .letter > .pr, .letter > .pr-h, .letter > .lt-sum { grid-column: 1 / -1; }
+.pr-h { font: 600 20px/1.4 var(--pen-font); color: var(--pen); margin: 0 0 8px; } .pr-h small { font: 500 14px var(--gothic); color: var(--muted); margin-left: 6px; } .pr-h2 { margin: 26px 0 0; font-size: 17px; }
+.pr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 44px; position: sticky; top: 0; z-index: 3; background: var(--letter); padding: 6px 0; } .pr-bar p { margin: 0; font-size: 15px; } .pr-bar p.dim { font-size: 13px; color: var(--muted); } .pr-all { padding: 10px 20px; font-size: 16px; }
+.pr-ul { list-style: none; margin: 0; padding: 0; }
+.pr-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 6px; padding: 14px 0; border-top: 1px solid var(--rule); --w: var(--cam); } .pr-row.luc { --w: var(--luc); }
+.pr-row p { margin: 0; overflow-wrap: anywhere; } .pr-chk { padding: 2px 0; cursor: pointer; } .pr-chk input { width: 20px; height: 20px; accent-color: var(--bottle); margin: 3px 0 0; }
+.pr-t { font-size: 16px; font-weight: 500; line-height: 1.5; } .pr-do { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 14px; color: var(--muted); } .pr-do b { color: var(--ink); font-weight: 500; } .pr-do b.ed { text-decoration: underline; text-decoration-color: var(--w); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.pr-why { font-size: 14px; } .pr-why b { color: var(--w); font-weight: 600; margin-right: 8px; } .pr-need { font-size: 14px; color: var(--late); } .pr-ok { font-size: 14px; color: var(--c-money); font-weight: 500; }
+.pr-fix { display: flex; gap: 8px; margin-top: 8px; } .pr-fix input { flex: 1; min-width: 0; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); padding: 7px 10px; font-size: 15px; } .pr-fix .act { padding: 6px 14px; } .pr-fix :disabled, .pr-skip:disabled, .pr-all:disabled { opacity: .5; cursor: default; }
+.pr-row.offed .pr-t, .pr-row.offed .pr-do b { color: var(--muted); font-weight: 400; } .pr-row.fin { opacity: .75; } .pr-skip { align-self: start; padding: 4px 0 4px 8px; }
+.pr-foot { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 0; padding-top: 8px; border-top: 1px solid var(--rule); } .pr-one { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; font-size: 14px; } .pr-one:empty { display: none; }
+.lt-etc { font-family: var(--gothic); font-size: 13px; position: relative; } .lt-etc summary { cursor: pointer; color: var(--bottle); } .lt-etc[open] > span { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; position: absolute; right: 0; top: 100%; z-index: 5; background: var(--letter); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; white-space: nowrap; }
+@media (max-width: 760px) { .pr-row { grid-template-columns: 30px minmax(0, 1fr); } .pr-skip { grid-column: 2; justify-self: start; padding-left: 0; } .pr-all { width: 100%; } .pr-fix input { font-size: 16px; } }
+
 /* 見回り：カミーユからの便箋（v4.2・2026-10-29）。白い便箋に縹色の罫と枠。カミーユの文は罫の上に手書き（Klee One）、
    チャートは罫の途切れたところに貼った図。1系列のグラフはインクの色、アプリの色は「どのアプリか」を示すときだけ
    （分類色の1〜5番を固定の順で。ライト・ダーク とも validate_palette.js を通した） */
@@ -1907,7 +1922,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
       <article class="letter one" aria-label="Camille から Kent への見回りの便箋">
         <header class="lt-head">
           <span class="lt-to">Dear Kent,</span>
-          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><button type="button" class="link" id="rdOneBtn">すべて並べる</button><button type="button" class="link" id="rdFold">すべてたたむ</button><button type="button" class="act" id="rdRewrite">便箋を書き直す</button></span>
+          <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><details class="lt-etc"><summary>ほかの操作</summary><span><button type="button" class="link" id="rdRewrite">便箋を書き直す</button><button type="button" class="link" id="rdOneBtn">すべて並べる</button><button type="button" class="link" id="rdFold">すべてたたむ</button></span></details></span>
         </header>
         <div class="lt-cam lt-open">
           <p class="lt-say lt-hello" id="rdHello"></p>
@@ -1915,6 +1930,15 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
           <div id="rdLead"></div>
           <button type="button" class="link lt-more" id="rdMore">続きを読む</button>
         </div>
+        <!-- v7（2026-12-30・本人の指示「便箋も丸ごと見直し。秘書の提案での一括対応のボタン。一部修正はコメント欄に書いて送信で」）：
+             散らばっていた提案を一本に。チェックの付いたものをまとめて実行する。直したいところはその行に書いて送る -->
+        <section class="pr" id="pr" aria-labelledby="prH">
+          <h3 class="pr-h" id="prH">二人からの提案 <small id="prN"></small></h3>
+          <div class="pr-bar" id="prBar"></div>
+          <div id="prList"></div>
+          <div class="pr-one" id="prOne"></div>
+        </section>
+        <h3 class="pr-h pr-h2">くわしく見る</h3>
         <nav class="lt-sum" id="rdSum" aria-label="要点"></nav>
         <!-- v5（2026-11-07）：スケジュールを見回りに統合。自分の予定・今日のタスク・定例・持ち越し・近いうち（中身は前のスケジュールと同じ） -->
         <section class="lt-sec lt-today" aria-labelledby="rdH7">
@@ -2159,7 +2183,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-30 v6.6';
+var BUILD = '2026-12-30 v7.0';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -2510,7 +2534,7 @@ function loadWork(quiet) {
     loadAi()
   ];
   if (!quiet) renderWork();
-  return Promise.all(jobs).then(renderWork);
+  return Promise.all(jobs).then(renderWork).then(prRender);
 }
 function loadPrivate() {
   if (!token) return Promise.resolve();
@@ -3093,7 +3117,7 @@ function pgCard(q, where) {
     h('div', { class: 'pg-acts' }, acts), box]);
 }
 function pgRender() {
-  pgHead();
+  pgHead(); prRender();
   // 書きかけの欄が開いているあいだは描き直さない
   var f = document.activeElement; if (f && f.closest && f.closest('#tab-prog .pg-more') && /TEXTAREA|INPUT/.test(f.tagName) && !PG.force) return;
   if (!PG.d) { fill($('#pgSay'), [state(PG.err ? '読めませんでした' : '読み込み中…', !!PG.err)]); return; }
@@ -3152,6 +3176,166 @@ $('#pgDots').addEventListener('pointermove', function (e) {
 $('#pgDots').addEventListener('pointerleave', function () { $('#pgTip').hidden = true; });
 $('#pgRe').addEventListener('click', pgLoad);
 if (window.ResizeObserver) new ResizeObserver(function () { if (PG.d && $('#pgDots').clientWidth && $('#pgDots').clientWidth !== PG.w) pgDots(pgItems()); }).observe($('#pgDots'));
+
+/* ───────── 便箋の「二人からの提案」（v7・2026-12-30）─────────
+   集める先：今日の段取りの「回す案」・気になること・カミーユの見立て・持ち越し・手を打つこと（ハブの期日）・進み具合の急ぐ3件。
+   実行は今ある口だけ（move／create／roundsdue／progressact）を1件ずつ順に。承認とセッションへの返事は、中身を見て決めるものなので一括に入れない。
+   コメントは、日付だけ・見送りだけならこの画面で直し、それ以外はサーバの propedit（Claude API）が提案を直して返す。直すだけで、実行はしない */
+var PR = { off: {}, edit: {}, skip: {}, msg: {}, text: {}, res: {}, open: {}, busy: '', run: false, sure: false, all: false, list: [], back: [] };
+(function () { try { var o = JSON.parse(load('prop') || 'null'); if (o && o.day === todayJst()) { PR.off = o.off || {}; PR.edit = o.edit || {}; PR.skip = o.skip || {}; } } catch (e) {} })();
+function prSave() { save('prop', JSON.stringify({ day: todayJst(), off: PR.off, edit: PR.edit, skip: PR.skip })); }
+var PR_LUC = /シフト|出勤|休み|教育|研修|訓練|座学|メール|返信|送付|LINE/;
+function prBuild() {
+  var T = todayJst(), out = [], ids = {}, names = {}, load3 = {};
+  function add(x) {
+    var n = norm(x.title).replace(/\s/g, '');
+    if (!x.title || (x.id && ids[x.id]) || names[n]) return;
+    if (x.id) ids[x.id] = 1; names[n] = 1;
+    x.key = x.op + '|' + (x.id || n); x.who = x.who || (PR_LUC.test(x.title + x.why) ? 'lucie' : 'camille'); out.push(x);
+  }
+  // 1日に寄せすぎない：同じ日へ回すのは3件まで。三が日には置かない
+  function slot(from) { var d = nextOpenDay(from || T); while ((load3[d] || 0) >= 3 || /-01-0[123]$/.test(d)) d = nextOpenDay(d); load3[d] = (load3[d] || 0) + 1; return d; }
+  var over = (S.overdue && S.overdue.rows) || [], was = {}; over.concat((S.today && S.today.tasks) || []).forEach(function (q) { was[q.id] = q.date; });
+  var p = AI.d && AI.d.plan, f = AI.d && AI.d.fixes;
+  ((f && f.items) || []).forEach(function (it) {
+    var a = it.action || {};
+    if (a.type === 'task_move' && a.date >= T) { load3[a.date] = (load3[a.date] || 0) + 1; add({ op: 'move', id: a.taskId, date: a.date, was: was[a.taskId], title: a.title || (over.filter(function (q) { return q.id === a.taskId; })[0] || {}).title || it.what, why: it.what + (it.why ? '。' + it.why : ''), src: '気になること', hot: it.level === '急ぎ' }); }
+    if (a.type === 'task_create') add({ op: 'create', date: a.date >= T ? a.date : slot(), title: a.title, why: it.why || it.what, src: '気になること', hot: it.level === '急ぎ' });
+  });
+  ((p && p.defer) || []).forEach(function (x) { if (x.to >= T) { load3[x.to] = (load3[x.to] || 0) + 1; add({ op: 'move', id: x.taskId, date: x.to, was: was[x.taskId], title: x.title, why: x.why, src: '今日の段取り' }); } });
+  var lost = ((RD.v && RD.v.ready && RD.v.lost) || []).filter(function (x) { return x.app === 'hub'; }), due = function (x, d, why, who) {
+    var late = !!(x.due && x.due < T);
+    add({ op: 'due', id: x.id, date: d, late: late, reason: '', title: x.title, why: why, who: who, src: rdAppLabel('hub') + (x.who ? '・担当 ' + x.who : ''), url: x.url });
+  };
+  var ai = RD.ai || {}, acts = [ai.digest && ai.digest.next].concat((ai.weekly && ai.weekly.items) || [], (ai.shift && ai.shift.items) || [], (ai.numbers && ai.numbers.items) || []);
+  acts.forEach(function (it) { var a = it && it.action; if (!a || a.type !== 'due' || !(a.date >= T)) return; var x = lost.filter(function (y) { return y.id === a.taskId; })[0]; if (x) due(x, a.date, it.why || it.what); });
+  // 担当がその日いない：担当が次に入っている日へ
+  var days = (RD.v && RD.v.shift && RD.v.shift.days) || [];
+  lost.filter(function (x) { return x.rule === 'off' && x.who; }).forEach(function (x) {
+    var d = days.filter(function (y) { return !y.closed && y.date > T && y.date !== x.due && (y.staff || []).some(function (s) { return x.who.indexOf(s.name) >= 0; }); })[0];
+    if (d) due(x, d.date, x.who + 'さんが次に入っている日です。', 'lucie');
+  });
+  lost.filter(function (x) { return x.rule === 'nodue' && !lost.some(function (y) { return y.id === x.id && y.rule === 'moved'; }); }).slice(0, 5).forEach(function (x) { due(x, slot(addDays(T, 2)), '期日が空のままです。仮の日を置いて、忘れないようにします。'); });
+  if (PG.d && PG.d.items) pgItems().filter(function (q) { return q.say && !pgAct(q) && (q.say.act === 'task' || q.say.act === 'later'); }).sort(function (a, b) { return a.say.rank - b.say.rank; }).slice(0, 3).forEach(function (q) {
+    var t = q.say.act === 'task';
+    add({ op: t ? 'create' : 'later', pg: q.id, id: 'pg:' + q.id, date: t ? (q.say.date >= T ? q.say.date : slot()) : addDays(T, 3), title: t ? (q.next || q.title) : q.title, why: q.say.text, who: q.say.who, src: '進み具合・' + q.p, url: q.url });
+  });
+  over.slice().sort(function (a, b) { return a.date.start < b.date.start ? 1 : -1; }).forEach(function (q) {
+    if (ids[q.id]) return; var n = diffDays(q.date.start, T);
+    if (n > 20) add({ op: 'move', id: q.id, date: slot(), was: q.date, title: q.title, why: n + '日動いていません。もう要らないなら「見送る」で外してください。', src: '持ち越し', weak: true });
+    else add({ op: 'move', id: q.id, date: slot(), was: q.date, title: q.title, why: n + '日前から持ち越しています。' , src: '持ち越し' });
+  });
+  out.forEach(function (x) { var e = PR.edit[x.key]; if (e) { ['op', 'date', 'title', 'reason'].forEach(function (k) { if (e[k]) x[k] = e[k]; }); x.edited = e.say || '直しました'; } });
+  // 実行し終えた行は、元の一覧から消えても結果が見えるように残す
+  PR.list.forEach(function (x) {
+    if (!PR.res[x.key]) return; var i = out.findIndex(function (y) { return y.key === x.key; });
+    if (i < 0) out.push(x); else if (PR.res[x.key].ok) out[i] = x;   // 済んだ行は、実行したときの題名と日付のまま
+  });
+  return out;
+}
+function prNeed(x) { return x.op === 'due' && x.late && !x.reason ? '期限切れなので、動かす理由が要ります。下に書いて送ってください。' : ''; }
+function prOn(x) { if (prNeed(x) || PR.skip[x.key] || (PR.res[x.key] && PR.res[x.key].ok)) return false; return PR.off[x.key] == null ? !x.weak : !PR.off[x.key]; }
+function prDo(x) { return x.op === 'create' ? fmtDay(x.date) + ' のタスクにする' : x.op === 'later' ? fmtDay(x.date) + ' まで隠す' : x.op === 'due' ? '期日を ' + fmtDay(x.date) + ' にする' : fmtDay(x.date) + ' へ移す'; }
+// 日付だけ・見送りだけのコメントは、ここで読む（API を使わない）
+function prQuick(t) {
+  var T = todayJst(), s = norm(t).replace(/[\s。、]/g, '').replace(/(に(して|変更|移して)?|へ(移して)?|で)?(ください|お願いします?|おねがいします?)?$/, ''), m;
+  if (/^(見送る|見送り|見送って|やらない|不要|いらない|要らない|やめる|外す|外して)$/.test(s)) return { skip: true };
+  if (/^(今日|本日)$/.test(s)) return { date: T };
+  if (s === '明日') return { date: addDays(T, 1) };
+  if (/^(明後日|あさって)$/.test(s)) return { date: addDays(T, 2) };
+  if ((m = /^(\d{1,2})日後$/.exec(s))) return { date: addDays(T, +m[1]) };
+  if ((m = /^(\d{1,2})(?:\/|月)(\d{1,2})日?$/.exec(s))) {
+    var y = +T.slice(0, 4), d = new Date(Date.UTC(y, +m[1] - 1, +m[2])); if (d.getUTCMonth() !== +m[1] - 1 || d.getUTCDate() !== +m[2]) return null;
+    var k = d.toISOString().slice(0, 10); if (k < T) k = (y + 1) + k.slice(4); return { date: k };
+  }
+  return null;
+}
+function prSend(x, inp) {
+  var t = inp.value.trim(); if (!t) { inp.focus(); return; }
+  var q = prQuick(t), done = function (e) {
+    if (e.skip) { PR.skip[x.key] = 1; delete PR.open[x.key]; }
+    else { var o = PR.edit[x.key] || {}; ['op', 'date', 'title', 'reason'].forEach(function (k) { if (e[k]) o[k] = e[k]; }); o.say = e.say || '「' + t + '」で直しました'; PR.edit[x.key] = o; delete PR.off[x.key]; if (x.weak) PR.off[x.key] = false; }
+    delete PR.text[x.key]; PR.msg[x.key] = ''; PR.busy = ''; prSave(); prRender(true);
+  };
+  if (q && !(prNeed(x) && !q.skip)) { done(q); return; }
+  PR.busy = x.key; PR.msg[x.key] = '直しています…'; prRender(true);
+  call('propedit', { op: x.op, date: x.date, title: x.title, late: x.late ? '1' : '', why: x.why, text: t }, { wait: 90000, once: true, long: true }).then(function (e) {
+    if (e.ask) { PR.busy = ''; PR.msg[x.key] = e.ask; prRender(true); return; }
+    done(e);
+  }, function (e) { PR.busy = ''; PR.msg[x.key] = '直せませんでした：' + e.message + '（書いたものは残っています）'; prRender(true); });
+}
+function prRow(x) {
+  var res = PR.res[x.key], need = prNeed(x), on = prOn(x), fin = res && res.ok, lock = PR.run || fin;
+  var inp = h('input', { type: 'text', maxlength: 300, placeholder: need ? '動かす理由と日付（例：業者の返事待ちのため 1/8）' : '直したいところ（例：1/8にして、題名に「電話で」を足す）', 'aria-label': '提案を直すコメント：' + x.title, disabled: lock || PR.busy === x.key });
+  inp.value = PR.text[x.key] || ''; inp.addEventListener('input', function () { PR.text[x.key] = inp.value; });
+  var form = h('form', { class: 'pr-fix', autocomplete: 'off', onsubmit: function (ev) { ev.preventDefault(); prSend(x, inp); } }, [inp, h('button', { type: 'submit', class: 'act', disabled: lock || !!PR.busy }, ['送信'])]);
+  var chk = h('input', { type: 'checkbox', disabled: lock || !!need, 'aria-label': '一括対応に入れる：' + x.title, onchange: function () { PR.off[x.key] = !this.checked; PR.sure = false; prSave(); prRender(true); } }); chk.checked = on || !!fin;
+  var url = safeUrl(x.url);
+  return h('li', { class: 'pr-row ' + (x.who === 'lucie' ? 'luc' : '') + (on || fin ? '' : ' offed') + (fin ? ' fin' : ''), 'data-k': x.key }, [
+    h('label', { class: 'pr-chk' }, [chk]),
+    h('div', { class: 'pr-b' }, [
+      h('p', { class: 'pr-t' }, [url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, [x.title]) : x.title]),
+      h('p', { class: 'pr-do' }, [h('b', { class: x.edited ? 'ed' : '' }, [prDo(x)]), h('span', null, [x.src])]),
+      h('p', { class: 'pr-why' }, [h('b', null, [PG_WHO[x.who]]), x.edited ? x.edited : x.why || '']),
+      x.reason ? h('p', { class: 'pr-why' }, ['理由：' + x.reason]) : null,
+      need ? h('p', { class: 'pr-need' }, [need]) : null,
+      res ? h('p', { class: res.ok ? 'pr-ok' : 'pr-need', role: 'status' }, [res.text]) : null,
+      fin ? null : form, PR.msg[x.key] ? h('p', { class: 'pr-why', role: 'status' }, [PR.msg[x.key]]) : null]),
+    fin ? null : h('button', { type: 'button', class: 'link pr-skip', disabled: lock, onclick: function () { PR.skip[x.key] = 1; prSave(); prRender(true); } }, ['見送る'])]);
+}
+function prRender(force) {
+  var box = $('#prList'); if (!box) return;
+  var a = document.activeElement; if (!force && (PR.run || (a && a.closest && a.closest('#pr .pr-fix')))) return;
+  var foc = a && a.closest && a.closest('.pr-row') ? a.closest('.pr-row').getAttribute('data-k') : '';
+  var list = PR.list = prBuild(), live = list.filter(function (x) { return !PR.skip[x.key]; }), pick = live.filter(prOn), skip = list.length - live.length;
+  $('#prN').textContent = live.length ? live.filter(function (x) { return !(PR.res[x.key] || {}).ok; }).length + '件' : '';
+  var bar = [], cnt = {};
+  pick.forEach(function (x) { cnt[x.op] = (cnt[x.op] || 0) + 1; });
+  var sum = [['move', '日付を移す'], ['due', 'ハブの期日を直す'], ['create', 'Notionにタスクを作る'], ['later', '隠す']].filter(function (k) { return cnt[k[0]]; }).map(function (k) { return k[1] + ' ' + cnt[k[0]] + '件'; }).join('、');
+  if (PR.run) bar = [h('p', { role: 'status' }, ['対応しています… ' + PR.done + '／' + PR.total + '件'])];
+  else if (PR.sure && pick.length) bar = [h('p', null, [sum + '。この内容で進めますか。']), h('button', { type: 'button', class: 'save', id: 'prGo', onclick: prRun }, ['この' + pick.length + '件を進める']), h('button', { type: 'button', class: 'act', onclick: function () { PR.sure = false; prRender(true); } }, ['やめる'])];
+  else {
+    if (pick.length) bar.push(h('button', { type: 'button', class: 'save pr-all', id: 'prAll', disabled: !!PR.busy, onclick: function () { PR.sure = true; prRender(true); $('#prGo').focus(); } }, ['提案どおりに一括対応（' + pick.length + '件）']), h('p', { class: 'dim' }, ['チェックの付いたものだけ進めます。']));
+    if (PR.back.length) bar.push(h('button', { type: 'button', class: 'link', onclick: prUndo }, ['移した日付を元に戻す（' + PR.back.length + '件）']));
+  }
+  fill($('#prBar'), bar);
+  var cut = PR.all || PR.run ? live : live.slice(0, 6);
+  fill(box, live.length ? [h('ul', { class: 'pr-ul' }, cut.map(prRow)), h('p', { class: 'pr-foot' }, [
+    live.length > 6 && !PR.run ? h('button', { type: 'button', class: 'link', onclick: function () { PR.all = !PR.all; prRender(true); } }, [PR.all ? '6件だけ見る' : 'あと' + (live.length - 6) + '件も見る（一括対応にはこの分も入ります）']) : null,
+    skip ? h('button', { type: 'button', class: 'link', onclick: function () { PR.skip = {}; prSave(); prRender(true); } }, ['見送った' + skip + '件を戻す']) : null])]
+    : [state(!S.today && !AI.d ? '読み込み中…' : 'いま提案はありません。'), skip ? h('button', { type: 'button', class: 'link', onclick: function () { PR.skip = {}; prSave(); prRender(true); } }, ['見送った' + skip + '件を戻す']) : null]);
+  // 一括に入れないもの：承認と返事
+  var ap = 0, v = RD.v; if (v && v.ready && v.appr) RD_APPR_APPS.forEach(function (k) { if (v.appr[k]) ap += (v.appr[k].items || []).filter(function (i) { return i.state !== '差し戻し'; }).length; });
+  var rp = PG.d && PG.d.items ? pgItems().filter(function (q) { return q.say && q.say.act === 'reply' && !pgAct(q); }).length : 0;
+  fill($('#prOne'), ap || rp ? [h('span', null, ['中身を見て1件ずつ決めるもの：']), ap ? h('button', { type: 'button', class: 'act', onclick: function () { if (rdOneOn()) rdPick('g2'); var t = $('#rdH0').closest('section'); if (t.classList.contains('shut')) rdFold(t, false); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, ['承認 ' + ap + '件']) : null,
+    rp ? h('button', { type: 'button', class: 'act', onclick: function () { showTab('prog'); } }, ['セッションへの返事 ' + rp + '件']) : null] : []);
+  if (foc) { var n = box.querySelector('[data-k="' + CSS.escape(foc) + '"] input:not([disabled])'); if (n && force) n.focus({ preventScroll: true }); }
+}
+function prRun() {
+  var todo = PR.list.filter(prOn); if (!todo.length || PR.run) return;
+  PR.run = true; PR.sure = false; PR.done = 0; PR.total = todo.length; PR.back = []; prRender(true);
+  var bad = 0, chain = Promise.resolve();
+  // 1件ずつ。途中で失敗しても残りは続け、失敗した行に理由を出す
+  todo.forEach(function (x) {
+    chain = chain.then(function () {
+      x.rid = x.rid || rid();
+      if (x.op === 'move') return call('move', { id: x.id, date: x.date }).then(function () { if (x.was && x.was.start && !x.was.time && !x.was.end) PR.back.push({ key: x.key, id: x.id, date: x.was.start }); });
+      if (x.op === 'due') return call('roundsdue', { id: x.id, date: x.date, reason: x.reason || '' });
+      if (x.op === 'later') return call('progressact', { id: x.pg, op: 'snooze', until: x.date, rid: x.rid }).then(function (d) { PG.d.acts = d.acts; });
+      return call('create', { title: x.title, date: x.date, rid: x.rid }).then(function () { if (x.pg) return call('progressact', { id: x.pg, op: 'task', until: x.date, rid: x.rid }).then(function (d) { PG.d.acts = d.acts; }, function () {}); });
+    }).then(function () { PR.res[x.key] = { ok: true, text: '済みました：' + prDo(x) }; PR.msg[x.key] = ''; }, function (e) { bad++; PR.res[x.key] = { ok: false, text: 'できませんでした：' + e.message }; })
+      .then(function () { PR.done++; prRender(true); });
+  });
+  return chain.then(function () { return Promise.all([loadWork(true), loadRounds(0)]); }).then(function () {
+    PR.run = false; PR.all = true; prRender(true);
+    toast(bad ? (todo.length - bad) + '件を済ませました。' + bad + '件はできませんでした' : todo.length + '件を済ませました', !!bad);
+  });
+}
+function prUndo() {
+  var b = PR.back.slice(), bad = 0; PR.run = true; PR.done = 0; PR.total = b.length; prRender(true);
+  return b.reduce(function (c, x) { return c.then(function () { return call('move', { id: x.id, date: x.date }); }).then(function () { delete PR.res[x.key]; PR.off[x.key] = true; PR.back = PR.back.filter(function (y) { return y.key !== x.key; }); }, function () { bad++; }).then(function () { PR.done++; prRender(true); }); }, Promise.resolve())
+    .then(function () { prSave(); return loadWork(true); }).then(function () { PR.run = false; prRender(true); toast(bad ? bad + '件は戻せませんでした' : '元の日付に戻しました', !!bad); });
+}
 
 /* ───────── マップ（2026-11-01）─────────
    別アプリのアクセスマップのシートをサーバ経由で読んで描く。ここからは書かない。
@@ -3842,7 +4026,7 @@ var RD = { v: null, ai: null, err: '', busy: false, timer: null, app: '', run: '
 function openRounds() {
   // 置いてある盤面をすぐ出してから、間隔が来たものだけ読み直す
   (RD.v ? Promise.resolve() : loadRounds(0)).then(function () { loadRounds(1); });
-  loadRoundsAi();
+  loadRoundsAi(); if (!PG.d) pgLoad();
   if (!RD.timer) RD.timer = setInterval(function () { if (!document.hidden) loadRounds(1); }, 5 * 60e3);
 }
 function closeRounds() { if (RD.timer) { clearInterval(RD.timer); RD.timer = null; } }
@@ -4011,7 +4195,7 @@ function renderRounds() {
     fill($('#rdIdx'), []); $('#rdApp').hidden = true;
     fill($('#rdLostSay'), [rdSay(v ? v.note : '読み込み中…', 'dim')]);
     ['#rdLostChart', '#rdLostLegend', '#rdLost', '#rdShift', '#rdMoney', '#rdMoves', '#rdAppr'].forEach(function (s) { fill($(s), []); });
-    rdMargins(v); rdSummary();
+    rdMargins(v); rdSummary(); prRender();
     return;
   }
   // 上の並び：アプリで絞る（色の見本も兼ねる）
@@ -4051,7 +4235,7 @@ function renderRounds() {
   renderRoundsMoney(v.money);
   renderRoundsMoves(v.moves.filter(function (m) { return !RD.app || m.app === RD.app; }), v);
   if (RD.app) { var dt = document.querySelector('#rdMoves details.lt-more'); if (dt) dt.open = true; }
-  rdMargins(v); rdSummary();
+  rdMargins(v); rdSummary(); prRender();
 }
 
 /* ── 要点のタイル（v5.1・PC だけ表示）：各欄の数をひと目で。押すとその欄へ ── */
@@ -4136,7 +4320,7 @@ rdFoldInit();
    「すべて並べる」で前の形（全部の欄を縦に）に戻せる。どちらか・いま開いている欄はこの端末に覚えておく ── */
 var RD_GROUPS = [
   { id: 'g1', k: '今日', secs: ['rdH7', 'rdH6', 'rdH4'] },        // 予定・段取り・動き
-  { id: 'g2', k: 'やること', secs: ['rdH0', 'rdH1'] },             // 承認すること・手を打つこと
+  { id: 'g2', k: '承認・手を打つ', secs: ['rdH0', 'rdH1'] },             // 承認すること・手を打つこと
   { id: 'g3', k: '人手', secs: ['rdH2'] },
   { id: 'g4', k: '数字と今週', secs: ['rdH3', 'rdH5'] }
 ], RD_GROUP = {};
@@ -8405,6 +8589,7 @@ function mockRoute(p) {
             L2('wait', 'brewery', '（見本）官能検査の承認待ち L-1020', { due: addDays(T, -9), who: '見本E', note: '9日' }),
             L2('moved', 'hub', '（見本）作業の表まとめ', { due: addDays(T, 2), who: '見本A', note: '3回' }), L2('nodue', 'hub', '（見本）古いタスク', { id: 'r-old', note: '' }), L2('moved', 'hub', '（見本）古いタスク', { id: 'r-old', due: addDays(T, -28), note: '2回' }),
             L2('off', 'hub', '（見本）冷蔵庫の点検', { due: addDays(T, 1), who: '見本C', note: '見本C は ' + fmtMD(addDays(T, 1)) + ' のシフトにいません' }),
+            L2('off', 'hub', '（見本）看板の電球を替える', { due: addDays(T, -3), who: '見本A', note: '見本A はその日のシフトにいませんでした' }),
             L2('confirm', 'brewery', '（見本）T3 °P 2.5→3.1', { note: '逆戻り・確認者が測り直す', who: '見本D' }),
             L2('incident', 'haccp', '（見本）雨漏り', { due: addDays(T, -9), note: '是正の確認' }), L2('gap', 'haccp', '開店前チェック 60%', { note: '抜け 10日・16日' })],
           moves: [{ app: 'brewery', at: T + 'T10:30', who: '見本D', what: '°P 3.1→2.6', title: '（見本）L-1024 発酵測定', detail: '打ち間違い' },
@@ -8445,6 +8630,7 @@ function mockRoute(p) {
       rv.lost.sort(function (a, b) { return rv.rules[a.rule].n - rv.rules[b.rule].n; });   // サーバと同じく規則の順
       if (p.action === 'roundsdue' || p.action === 'roundsassign') {
         var hit = db.rounds.lost.findIndex(function (x) { return x.id === p.id && x.app === 'hub' && ['owner', 'nodue', 'moved', 'off'].indexOf(x.rule) >= 0; });
+        if (params.get('due') === 'ng') return ng('（見本）ハブに届きませんでした');
         if (hit < 0) return ng('その行はいま直せる迷子に出ていません');
         db.rounds.lost.splice(hit, 1); return ok({ id: p.id });
       }
@@ -8504,6 +8690,16 @@ function mockRoute(p) {
       { key: 'music', label: 'YouTube Music', at: '', age: null, state: params.get('mus') === 'none' ? 'none' : 'ok', note: '', fix: 'zip を「Cellar/YouTube Music」へ', folder: 'https://drive.google.com/drive/folders/mock-music' },
       { key: 'amazon', label: 'Amazon 注文履歴', at: '', age: null, state: params.get('amz') === 'none' ? 'none' : 'ok', note: '', fix: 'zip を「Cellar/Amazon 注文履歴」へ', folder: 'https://drive.google.com/drive/folders/mock-amazon' },
       { key: 'talks', label: 'Obsidian への写し', at: '', age: null, state: 'ok', note: '', fix: '' }] });
+    // 提案をコメントで直す（v7）。見本は題名の「」と日付・理由だけを読む。本物はサーバが Claude API で直す
+    case 'propedit': {
+      if (params.get('prop') === 'ng') return ng('Claude API 529：Overloaded');
+      var pt = String(p.text || ''), po = {}, pm = /(\d{1,2})[\/月](\d{1,2})/.exec(pt), pn = /「(.+?)」/.exec(pt);
+      if (pm) { po.date = T.slice(0, 4) + '-' + pad(+pm[1]) + '-' + pad(+pm[2]); if (po.date < T) po.date = (+T.slice(0, 4) + 1) + po.date.slice(4); }
+      if (pn) po.title = p.title + '（' + pn[1] + '）';
+      if (p.late && /ため|ので|から/.test(pt)) po.reason = pt.replace(/\s*\d{1,2}[\/月]\d{1,2}日?/, '');
+      if (!po.date && !po.title && !po.reason) return ok({ ask: '（見本）どう直すか、もう少し教えてください。' });
+      po.say = '（見本）書いてくださったとおりに直しました。'; return ok(po);
+    }
     // 進み具合（v6.6）。プロジェクトもセッションも架空
     case 'progress': case 'progressact': {
       if (!db.prog) {
