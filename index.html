@@ -319,6 +319,43 @@ a.ev:hover .ttl { text-decoration: underline; }
 .memos .empty { color: var(--muted); font-size: 14px; border: 0; }
 /* 案件ノート（2026-10-10）：冊を選び、1行ずつ積む。古い行はぼかし、触ると見える */
 
+/* ───────── 進み具合（v6.6・2026-12-30）───────── */
+:root { --pg1: #257DE0; --pg2: #E0601C; --pg3: #00977A; --pg4: #B98000; --pg5: #D9558C; --pg6: #008A17; --pg7: #6A4CE2; --pg8: #D93A3B; --pg9: #0A8DAE; --pg10: #9A5B34; --pg11: #64748B; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pg1: #338CED; --pg2: #E76624; --pg3: #00A888; --pg4: #D28E05; --pg5: #E24D8B; --pg6: #0AAC23; --pg7: #9887EF; --pg8: #EB6263; --pg9: #22A8CC; --pg10: #B9774D; --pg11: #8394AB; } }
+:root[data-theme="dark"] { --pg1: #338CED; --pg2: #E76624; --pg3: #00A888; --pg4: #D28E05; --pg5: #E24D8B; --pg6: #0AAC23; --pg7: #9887EF; --pg8: #EB6263; --pg9: #22A8CC; --pg10: #B9774D; --pg11: #8394AB; }
+#tab-prog { background: var(--sheet); border-radius: 14px; padding: clamp(16px, 2.4vw, 28px); }
+.pg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+.pg-n { margin: 0; font-size: 16px; } .pg-n b { font-size: 26px; font-weight: 500; line-height: 1.2; margin: 0 2px; font-variant-numeric: tabular-nums; } .pg-n b.late { color: var(--late); }
+.pg-at { display: inline-flex; gap: 14px; font-size: 13px; color: var(--muted); }
+.pg-h { font-size: 17px; font-weight: 500; margin: 26px 0 10px; }
+.pg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 12px; margin-bottom: 10px; align-items: start; }
+.pg-card { background: color-mix(in srgb, var(--paper) 45%, var(--sheet)); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+.pg-card h3 { margin: 2px 0 0; font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; } .pg-card p { margin: 0; }
+.pg-meta { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 13px; color: var(--muted); } .pg-meta b { font-weight: 500; color: var(--ink); } .pg-meta b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+.pg-card .pg-note { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.pg-card .pg-say { margin-top: 10px; padding: 8px 12px; border-radius: 8px; font-size: 15px; --w: var(--cam); background: color-mix(in srgb, var(--w) 9%, transparent); overflow-wrap: anywhere; } .pg-say.luc { --w: var(--luc) !important; } .pg-say b { color: var(--w); font-weight: 600; margin-right: 8px; }
+.pg-acts, .pg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; } .pg-acts .link { margin-left: 6px; }
+#tab-prog .act { padding: 6px 12px; } .pg-acts .rec { border-color: var(--bottle); color: var(--bottle); font-weight: 500; } .pg-acts .act[aria-expanded="true"] { background: var(--bottle); color: var(--sheet); border-color: var(--bottle); }
+.pg-more textarea, .pg-more input { width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); padding: 8px 10px; font-size: 16px; } .pg-more textarea { margin-top: 10px; resize: vertical; display: block; }
+.pg-row .dim { font-size: 13px; color: var(--muted); flex: 1; } .pg-row.f input[type="text"] { flex: 1 1 220px; width: auto; } .pg-row.f input[type="date"] { width: auto; }
+.pg-lg { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 6px; font-size: 13px; } .pg-lg span { display: inline-flex; align-items: center; gap: 6px; --c: var(--ink); }
+.pg-dt { display: block; flex: none; width: 15px; height: 15px; border-radius: 50%; border: 2.5px solid var(--c); background: var(--sheet); }
+.pg-dt.b { background: var(--c); } .pg-dt.r { background: linear-gradient(90deg, var(--c) 50%, var(--sheet) 50%); } .pg-dt.w { width: 9px; height: 9px; margin: 3px; background: var(--c); outline: 2px solid color-mix(in srgb, var(--c) 45%, transparent); outline-offset: 2px; } .pg-dt.x { width: 10px; height: 10px; margin: 2.5px; border-width: 2px; opacity: .7; }
+.pg-dots { position: relative; padding-top: 32px; }
+.pg-ax { position: absolute; top: 0; bottom: 0; pointer-events: none; } .pg-ax > i { position: absolute; top: 26px; bottom: 0; border-left: 1px solid var(--rule); font-style: normal; } .pg-ax span { position: absolute; bottom: 100%; transform: translateX(-50%); white-space: nowrap; font-size: 13px; color: var(--muted); padding-bottom: 2px; } .pg-ax .late span { color: var(--late); }
+.pg-ax .hot { position: absolute; top: 26px; bottom: 0; right: 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--late) 12%, transparent)); }
+.pg-line { position: relative; display: grid; grid-template-columns: 184px minmax(0, 1fr) 64px; align-items: center; } .pg-line.off { opacity: .3; }
+.pg-name { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0 8px 0 0; min-height: 40px; cursor: pointer; text-align: left; font-size: 14px; font-weight: 500; } .pg-name i { width: 4px; height: 17px; border-radius: 2px; background: var(--c); flex: none; } .pg-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pg-name small { color: var(--muted); font-size: 13px; font-weight: 400; } .pg-name:hover span, .pg-name[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
+.pg-lane { position: relative; } .pg-lane .bar { position: absolute; height: 4px; margin-top: -2px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 8%, transparent), color-mix(in srgb, var(--c) 45%, transparent)); }
+.pg-db { position: absolute; transform: translate(-50%, -50%); border: 0; background: none; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer; } .pg-db .pg-dt { transition: transform .15s; } .pg-db:hover .pg-dt { transform: scale(1.3); } .pg-db[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.pg-max { text-align: right; font-size: 13px; color: var(--muted); } .pg-max b { font-size: 21px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; } .pg-max.late, .pg-max.late b { color: var(--late); }
+.pg-dots .pg-card { position: relative; margin: 6px 0 12px; }
+.pg-tip { position: fixed; z-index: 30; pointer-events: none; max-width: min(300px, calc(100vw - 16px)); background: var(--ink); color: var(--paper); border-radius: 8px; padding: 7px 11px; font-size: 13px; line-height: 1.5; } .pg-tip b, .pg-tip span { display: block; } .pg-tip b { font-weight: 500; }
+.pg-put { margin-top: 22px; font-size: 14px; } .pg-put summary { cursor: pointer; color: var(--muted); } .pg-back { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); } .pg-back span { flex: 1 1 240px; } .pg-back small { color: var(--muted); font-size: 13px; }
+@media (min-width: 701px) { .pg-name, .pg-max { position: relative; top: var(--sh); } }
+@media (max-width: 700px) { .pg-line { grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; } .pg-lane { grid-row: 2; grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .pg-db .pg-dt { transition: none; } }
+
 /* 見回り：カミーユからの便箋（v4.2・2026-10-29）。白い便箋に縹色の罫と枠。カミーユの文は罫の上に手書き（Klee One）、
    チャートは罫の途切れたところに貼った図。1系列のグラフはインクの色、アプリの色は「どのアプリか」を示すときだけ
    （分類色の1〜5番を固定の順で。ライト・ダーク とも validate_palette.js を通した） */
@@ -1829,12 +1866,21 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     </section>
     <div class="w-nav" role="tablist" aria-label="仕事のページ">
       <button type="button" role="tab" data-tab="rounds" aria-selected="true">見回り</button>
+      <button type="button" role="tab" data-tab="prog" aria-selected="false">進み具合</button>
       <button type="button" role="tab" data-tab="map" aria-selected="false">マップ</button>
       <button type="button" role="tab" data-tab="links" aria-selected="false">つながり</button>
     </div>
 
     <!-- 見回り（v4・2026-10-29）：4アプリとシフト・収支計画表を読むだけ。書けるのは迷子の行の日付と担当者だけ
          v4.2（同日）：カミーユからの便箋。縹色の罫に手書きの文、数字はインクで描いたチャート。上の並びはアプリで絞る（色の凡例も兼ねる） -->
+    <div class="w-tab" id="tab-prog" role="tabpanel" hidden>
+      <!-- 進み具合（v6.6・2026-12-30・Progress.gs）：Claude の各プロジェクトのセッションを点で並べ、二人の提案をその場で片づける。
+           プロジェクト名・セッション名・URL はサーバから届く（公開されるこのファイルには書かない） -->
+      <div class="pg-top"><p class="pg-n" id="pgN"></p><span class="pg-at"><span id="pgAt"></span><button type="button" class="link" id="pgRe">読み直す</button><a class="link" id="pgBoard" target="_blank" rel="noopener" hidden>線グラフを見る</a></span></div>
+      <section aria-labelledby="pgH1"><h2 class="pg-h" id="pgH1">二人からの提案</h2><div id="pgSay"></div></section>
+      <section aria-labelledby="pgH2"><h2 class="pg-h" id="pgH2">セッション</h2><p class="pg-lg" id="pgLg"></p><div class="pg-dots" id="pgDots"></div></section>
+      <details class="pg-put" id="pgPut" hidden><summary></summary><div></div></details>
+    </div>
     <div class="w-tab" id="tab-map" role="tabpanel" hidden>
       <div class="am-bar"><span id="amNote"></span><button type="button" class="link" id="amRe">読み直す</button><button type="button" class="link" id="amSeen" hidden>更新を見た</button><a id="amOpen" class="link" target="_blank" rel="noopener" hidden>元の画面を開く ↗</a></div>
       <ul class="am-go" id="amGo" aria-label="アプリを開く"></ul>
@@ -1928,6 +1974,7 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
       <div class="lt-tip" id="rdTip" role="status" hidden></div>
     </div>
 
+    <div class="pg-tip" id="pgTip" role="status" hidden></div>
     <footer class="pulse" id="pulse" aria-label="仕組みの調子"></footer>
   </div>
 </main>
@@ -2112,7 +2159,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-28 v6.5';
+var BUILD = '2026-12-30 v6.6';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -2938,6 +2985,8 @@ function showTab(tab) {
   document.querySelectorAll('.w-nav [role=tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-tab') === tab)); });
   $('#tab-rounds').hidden = tab !== 'rounds';
   $('#tab-map').hidden = tab !== 'map';
+  $('#tab-prog').hidden = tab !== 'prog';
+  if (tab === 'prog') pgOpen(); else pgClose();
   $('#tab-links').hidden = tab !== 'links';
   if (tab === 'map') amFresh();
   if (tab === 'links') tgOpen(); else { TG.sel = null; tgDetail(); tgTipHide(); }
@@ -2946,6 +2995,163 @@ function showTab(tab) {
   if (sb) { var nr = nav.getBoundingClientRect(), br = sb.getBoundingClientRect(); if (br.right > nr.right || br.left < nr.left) nav.scrollLeft += br.left - nr.left - 8; }
   if (tab === 'rounds') openRounds(); else closeRounds();
 }
+
+/* ───────── 進み具合（v6.6・2026-12-30）─────────
+   Drive の Cellar/進み具合 に置かれる最新の1枚をサーバ（Progress.gs）経由で読む。提案もその中に入っている（ここでは API を呼ばない）。
+   書けるのは「片づいた・あとで・元に戻す」の印（progressact）と、既存の create（Notion のタスク）だけ。
+   セッションへの返事は、ここからは送れない。書いた文を写して、そのセッションを開く */
+var PG = { d: null, err: '', busy: false, pin: '', pj: '', all: false, draft: {}, date: {}, w: 0, timer: null };
+var PG_ST = { blocked: ['b', '返事待ち'], manual: ['m', '手作業が残る'], review_ready: ['r', '確認待ち'], working: ['w', '作業中'], idle: ['x', '動きなし'], stopped: ['x', '止まった'], failed: ['x', '失敗'] };
+var PG_WHO = { camille: 'Camille', lucie: 'Lucie' };
+function pgSt(q) { return PG_ST[q.state] || PG_ST.idle; }
+function pgOpen() { pgLoad(); if (!PG.timer) PG.timer = setInterval(function () { if (!document.hidden) pgLoad(); }, 5 * 60e3); }
+function pgClose() { if (PG.timer) { clearInterval(PG.timer); PG.timer = null; } }
+function pgLoad() {
+  if (!token) return Promise.resolve();
+  PG.busy = true; pgHead();
+  return call('progress').then(function (d) { PG.d = d; PG.err = ''; }, function (e) { PG.err = e.message; })
+    .then(function () { PG.busy = false; pgRender(); });
+}
+function pgIdle(q) { return q.last ? Math.max(0, diffDays(q.last, todayJst())) : 0; }
+// 片づけた・あとでの印。そのあとセッションがまた動いたら（last が印の日より後なら）印は効かない
+function pgAct(q) {
+  var a = ((PG.d && PG.d.acts) || {})[q.id]; if (!a) return null;
+  if (q.last && q.last > String(a.at).slice(0, 10)) return null;
+  if (a.op === 'snooze' && a.until <= todayJst()) return null;
+  return a;
+}
+function pgItems() { return ((PG.d && PG.d.items) || []).filter(function (q) { var a = pgAct(q); return !a || a.op === 'task'; }); }
+function pgCol(q) { return 'var(--pg' + (Math.max(0, PG.d.projects.indexOf(q.p)) % 11 + 1) + ')'; }
+function pgHead() {
+  $('#pgAt').textContent = PG.busy ? '読んでいます…' : PG.err ? '読めませんでした：' + PG.err : PG.d && PG.d.at ? rdAge(PG.d.at) + 'の様子' : '';
+  $('#pgRe').disabled = PG.busy;
+  var b = $('#pgBoard'), u = safeUrl(PG.d && PG.d.board); b.hidden = !u; if (u) b.href = u;
+}
+function pgMark(q, op, extra, msg) {
+  return call('progressact', Object.assign({ id: q.id, op: op, rid: rid() }, extra || {})).then(function (d) {
+    PG.d.acts = d.acts; if (PG.pin === q.id && op !== 'task') PG.pin = ''; pgRender(); if (msg) toast(msg);
+  });
+}
+function pgFail(btn, pre) { return function (e) { btn.classList.remove('busy'); toast(pre + e.message, true); }; }
+function pgCopy(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  return new Promise(function (ok, ng) {
+    var t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.appendChild(t); t.select();
+    var done = document.execCommand('copy'); t.remove(); if (done) ok(); else ng(new Error('copy'));
+  });
+}
+// ひとつのセッションの札。提案の欄でも、点を押したときも同じもの
+function pgCard(q, where) {
+  var s = q.say || {}, a = pgAct(q), url = safeUrl(q.url), box = h('div', { class: 'pg-more' }), key = where + q.id;
+  var btns = {}, open = '';
+  function toggle(k, build) {
+    return function () {
+      open = open === k ? '' : k;
+      Object.keys(btns).forEach(function (x) { btns[x].setAttribute('aria-expanded', String(x === open)); });
+      fill(box, open ? build() : []); var f = box.querySelector('textarea, input'); if (f) f.focus();
+    };
+  }
+  function reply() {
+    var ta = h('textarea', { rows: 4, maxlength: 2000, 'aria-label': 'セッションへの返事' });
+    ta.value = PG.draft[q.id] != null ? PG.draft[q.id] : s.draft || '';
+    ta.addEventListener('input', function () { PG.draft[q.id] = ta.value; });
+    var go = h('button', { type: 'button', class: 'save', onclick: function () {
+      var t = ta.value.trim(); if (!t) { toast('返事が空です', true); ta.focus(); return; }
+      var w = window.open('', '_blank');   // 押した流れの中で開かないと止められる
+      if (w) w.opener = null;
+      pgCopy(t).then(function () { toast('写しました。開いた画面に貼って送ってください'); }, function () { toast('写せませんでした。文を選んで写してください', true); })
+        .then(function () { if (w) w.location.href = url; });
+    } }, ['写してセッションを開く']);
+    return [ta, h('div', { class: 'pg-row' }, [h('span', { class: 'dim' }, ['貼って送るのは、開いた先で']), go])];
+  }
+  function task() {
+    var t = h('input', { type: 'text', value: q.next || q.title, maxlength: 120, 'aria-label': 'タスクの題名' });
+    var d = h('input', { type: 'date', value: s.date && s.date >= todayJst() ? s.date : nextOpenDay(todayJst()), 'aria-label': '日付' });
+    var r0 = rid(), go = h('button', { type: 'button', class: 'save', onclick: function () {
+      if (!t.value.trim() || !d.value) { toast('題名と日付を入れてください', true); return; }
+      go.classList.add('busy'); go.disabled = true;
+      call('create', { title: t.value.trim(), date: d.value, rid: r0 }).then(function () {
+        loadWork(true);
+        return pgMark(q, 'task', { until: d.value }, fmtDay(d.value) + ' のタスクにしました');
+      }).catch(function (e) { go.disabled = false; pgFail(go, 'タスクにできませんでした：')(e); });
+    } }, ['Notionに入れる']);
+    return [h('div', { class: 'pg-row f' }, [t, d, go])];
+  }
+  function later() {
+    return [h('div', { class: 'pg-row' }, [[1, '明日'], [3, '3日後'], [7, '1週間後']].map(function (x) {
+      return h('button', { type: 'button', class: 'act', onclick: function () { var u = addDays(todayJst(), x[0]); this.classList.add('busy'); pgMark(q, 'snooze', { until: u }, fmtDay(u) + ' まで隠しました').catch(pgFail(this, '隠せませんでした：')); } }, [x[1] + 'まで隠す']);
+    }))];
+  }
+  function mk(k, label, build) { btns[k] = h('button', { type: 'button', class: 'act' + (s.act === k ? ' rec' : ''), 'aria-expanded': 'false', onclick: toggle(k, build) }, [label]); return btns[k]; }
+  var acts = [url ? mk('reply', '返事を書く', reply) : null, a && a.op === 'task' ? null : mk('task', 'タスクにする', task), mk('later', 'あとで', later),
+    h('button', { type: 'button', class: 'act' + (s.act === 'done' ? ' rec' : ''), onclick: function () { this.classList.add('busy'); pgMark(q, 'done', {}, '片づけました：' + q.title).catch(pgFail(this, '片づけられませんでした：')); } }, ['片づいた']),
+    url ? h('a', { class: 'link', href: url, target: '_blank', rel: 'noopener' }, ['セッションを開く']) : null];
+  return h('article', { class: 'pg-card', style: '--c:' + pgCol(q), 'data-k': key }, [
+    h('p', { class: 'pg-meta' }, [h('b', null, [q.p]), pgSt(q)[1], '放置 ' + pgIdle(q) + '日', a && a.op === 'task' ? fmtDay(a.until) + ' のタスクにしました' : null].filter(Boolean).map(function (x) { return typeof x === 'string' ? h('span', null, [x]) : x; })),
+    h('h3', null, [q.title]), q.note ? h('p', { class: 'pg-note' }, [q.note]) : null,
+    s.text ? h('p', { class: 'pg-say ' + (s.who === 'lucie' ? 'luc' : '') }, [h('b', null, [PG_WHO[s.who] || PG_WHO.camille]), s.text]) : null,
+    h('div', { class: 'pg-acts' }, acts), box]);
+}
+function pgRender() {
+  pgHead();
+  // 書きかけの欄が開いているあいだは描き直さない
+  var f = document.activeElement; if (f && f.closest && f.closest('#tab-prog .pg-more') && /TEXTAREA|INPUT/.test(f.tagName) && !PG.force) return;
+  if (!PG.d) { fill($('#pgSay'), [state(PG.err ? '読めませんでした' : '読み込み中…', !!PG.err)]); return; }
+  var it = pgItems(), old = it.filter(function (q) { return pgIdle(q) >= 7; }).length, wait = it.filter(function (q) { return q.state === 'blocked'; }).length;
+  fill($('#pgN'), it.length ? [h('b', null, [String(it.length)]), '件が終わっていません。', h('b', null, [String(wait)]), '件が返事待ち、', h('b', { class: old ? 'late' : '' }, [String(old)]), '件が7日以上止まっています。'] : [PG.d.note || '終わっていないセッションはありません。']);
+  // 提案：サーバから届いた順（急ぐ順）。タスクにしたものは外す
+  var say = it.filter(function (q) { return q.say && q.say.text && !pgAct(q) && (!PG.pj || q.p === PG.pj); }).sort(function (a, b) { return (a.say.rank || 99) - (b.say.rank || 99); });
+  var cut = PG.all ? say : say.slice(0, 4);
+  fill($('#pgSay'), say.length ? [h('div', { class: 'pg-cards' }, cut.map(function (q) { return pgCard(q, 's'); })),
+    say.length > 4 ? h('button', { type: 'button', class: 'link', onclick: function () { PG.all = !PG.all; pgRender(); } }, [PG.all ? '4件だけ見る' : 'ほかの提案も見る（あと' + (say.length - 4) + '件）']) : null]
+    : [state(PG.pj ? PG.pj + 'への提案はありません' : 'いま提案はありません')]);
+  pgDots(it);
+  var put = PG.d.items.filter(function (q) { var a = pgAct(q); return a && a.op !== 'task'; }), dt = $('#pgPut'); dt.hidden = !put.length;
+  dt.querySelector('summary').textContent = '片づけた・隠したもの ' + put.length + '件';
+  fill(dt.querySelector('div'), put.map(function (q) { var a = pgAct(q);
+    return h('div', { class: 'pg-back' }, [h('span', null, [q.p + '　' + q.title]), h('small', null, [a.op === 'done' ? '片づいた' : fmtDay(a.until) + ' まで隠す']),
+      h('button', { type: 'button', class: 'link', onclick: function () { pgMark(q, 'undo', {}, '元に戻しました').catch(pgFail(this, '戻せませんでした：')); } }, ['元に戻す'])]); }));
+}
+// 点の図：横は放置日数（対数）、1点が1件。同じところの点は上下にずらす
+function pgDots(it) {
+  var el = $('#pgDots'), W = el.clientWidth; if (!W) return; PG.w = W;
+  var used = {}; it.forEach(function (q) { used[pgSt(q)[0]] = (used[pgSt(q)[0]] || 0) + 1; });
+  fill($('#pgLg'), [['b', '返事待ち'], ['m', '手作業が残る'], ['r', '確認待ち'], ['w', '作業中'], ['x', '動きなし']].filter(function (x) { return used[x[0]]; })
+    .map(function (x) { return h('span', null, [h('i', { class: 'pg-dt ' + x[0] }), x[1] + ' ' + used[x[0]]]); }));
+  var wide = W > 620, x0 = wide ? 184 : 0, lw = W - x0 - (wide ? 64 : 0), P = 16, D = wide ? 26 : 24, top = Math.max.apply(null, [40].concat(it.map(pgIdle)));
+  var X = function (d) { return P + Math.log(1 + d) / Math.log(1 + top) * (lw - 2 * P); };
+  var gs = PG.d.projects.map(function (p) { var q = it.filter(function (x) { return x.p === p; }).sort(function (a, b) { return pgIdle(a) - pgIdle(b); }); return { p: p, q: q, max: q.length ? pgIdle(q[q.length - 1]) : -1 }; })
+    .filter(function (g) { return g.q.length; }).sort(function (a, b) { return b.max - a.max; });
+  if (!gs.length) { fill(el, []); return; }
+  var off = function (r) { return r ? (r % 2 ? 1 : -1) * Math.ceil(r / 2) * D : 0; };
+  var kids = [h('div', { class: 'pg-ax', style: 'left:' + x0 + 'px;width:' + lw + 'px', 'aria-hidden': 'true' }, [h('div', { class: 'hot', style: 'left:' + X(7) + 'px' })].concat([[0, '今日'], [1, '1日'], [3, '3日'], [7, '7日'], [14, '14日'], [30, '30日']].map(function (t) {
+    return h('i', { class: t[0] >= 7 ? 'late' : '', style: 'left:' + X(t[0]) + 'px' }, [h('span', null, [t[1]])]); })))];
+  gs.forEach(function (g) {
+    var put = [], c = pgCol(g.q[0]);
+    g.q.forEach(function (q) { var x = X(pgIdle(q)), r = 0; while (put.some(function (o) { return o.r === r && Math.abs(o.x - x) < D; })) r++; put.push({ q: q, x: x, r: r }); });
+    var ys = put.map(function (o) { return off(o.r); }), up = -Math.min.apply(null, ys.concat(0)), dn = Math.max.apply(null, ys.concat(0)), e = wide ? 22 : 17, H = up + dn + 2 * e, mid = up + e;
+    var lane = h('div', { class: 'pg-lane', style: 'height:' + H + 'px' }, [h('div', { class: 'bar', style: 'left:' + P + 'px;top:' + mid + 'px;width:' + Math.max(0, X(g.max) - P) + 'px' })].concat(put.map(function (o) {
+      var b = h('button', { type: 'button', class: 'pg-db', style: 'left:' + o.x + 'px;top:' + (mid + off(o.r)) + 'px;width:' + D + 'px;height:' + D + 'px', 'data-id': o.q.id, 'aria-expanded': String(PG.pin === o.q.id),
+        'aria-label': o.q.title + '、' + pgSt(o.q)[1] + '、放置' + pgIdle(o.q) + '日', onclick: function () { rdTipHide(); PG.pin = PG.pin === o.q.id ? '' : o.q.id; pgDots(pgItems()); var n = el.querySelector('[data-id="' + CSS.escape(o.q.id) + '"]'); if (n) n.focus(); } }, [h('i', { class: 'pg-dt ' + pgSt(o.q)[0] })]);
+      return b;
+    })));
+    kids.push(h('div', { class: 'pg-line' + (PG.pj && PG.pj !== g.p ? ' off' : ''), style: '--c:' + c + ';--sh:' + (mid - H / 2) + 'px' }, [
+      h('button', { type: 'button', class: 'pg-name', 'aria-pressed': String(PG.pj === g.p), title: 'このプロジェクトの提案だけ見る', onclick: function () { PG.pj = PG.pj === g.p ? '' : g.p; PG.all = false; pgRender(); } }, [h('i'), h('span', null, [g.p]), h('small', null, [String(g.q.length)])]),
+      lane, h('div', { class: 'pg-max' + (g.max >= 7 ? ' late' : '') }, [h('b', null, [String(g.max)]), '日'])]));
+    var pin = g.q.filter(function (q) { return q.id === PG.pin; })[0]; if (pin) kids.push(pgCard(pin, 'd'));
+  });
+  fill(el, kids);
+}
+// 点に乗せると題名（位置は全体の吹き出しと同じ仕組み）
+$('#pgDots').addEventListener('pointermove', function (e) {
+  var b = e.target.closest('.pg-db'), q = b && PG.d.items.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0], t = $('#pgTip');
+  if (!q || e.pointerType === 'touch') { t.hidden = true; return; }
+  fill(t, [h('b', null, [q.title]), h('span', null, [pgSt(q)[1] + '・放置 ' + pgIdle(q) + '日'])]); t.hidden = false;
+  t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, e.clientX - t.offsetWidth / 2)) + 'px'; t.style.top = Math.max(8, e.clientY - t.offsetHeight - 14) + 'px';
+});
+$('#pgDots').addEventListener('pointerleave', function () { $('#pgTip').hidden = true; });
+$('#pgRe').addEventListener('click', pgLoad);
+if (window.ResizeObserver) new ResizeObserver(function () { if (PG.d && $('#pgDots').clientWidth && $('#pgDots').clientWidth !== PG.w) pgDots(pgItems()); }).observe($('#pgDots'));
 
 /* ───────── マップ（2026-11-01）─────────
    別アプリのアクセスマップのシートをサーバ経由で読んで描く。ここからは書かない。
@@ -8298,6 +8504,21 @@ function mockRoute(p) {
       { key: 'music', label: 'YouTube Music', at: '', age: null, state: params.get('mus') === 'none' ? 'none' : 'ok', note: '', fix: 'zip を「Cellar/YouTube Music」へ', folder: 'https://drive.google.com/drive/folders/mock-music' },
       { key: 'amazon', label: 'Amazon 注文履歴', at: '', age: null, state: params.get('amz') === 'none' ? 'none' : 'ok', note: '', fix: 'zip を「Cellar/Amazon 注文履歴」へ', folder: 'https://drive.google.com/drive/folders/mock-amazon' },
       { key: 'talks', label: 'Obsidian への写し', at: '', age: null, state: 'ok', note: '', fix: '' }] });
+    // 進み具合（v6.6）。プロジェクトもセッションも架空
+    case 'progress': case 'progressact': {
+      if (!db.prog) {
+        var pq = function (id, p, title, st, ago, next, who, text, act, draft) { return { id: id, p: p, title: title, note: next, next: next, state: st, last: addDays(T, -ago), url: 'https://claude.ai/', say: text ? { who: who, text: text, act: act, draft: draft || '', date: addDays(T, 2), rank: 100 - ago } : null }; };
+        db.prog = { at: now, board: 'https://claude.ai/', projects: ['見本の醸造', '見本の店舗', '見本の広報', '見本の仕組み'], acts: {}, items: [
+          pq('p1', '見本の仕組み', '見本：在庫の画面を直す', 'blocked', 27, '3つの案から1つ選ぶ', 'camille', '27日そのままです。迷うなら、いちばん小さい案Aで始めましょう。', 'reply', '案Aで進めてください。'),
+          pq('p2', '見本の広報', '見本：冬の投稿を用意する', 'manual', 12, '写真を2枚選ぶ', 'lucie', '写真を選ぶだけで終わります！10分だけ、予定に入れませんか。', 'task'),
+          pq('p3', '見本の店舗', '見本：メニュー表の印刷', 'review_ready', 6, '刷り上がりを確かめる', 'lucie', 'もう刷り終わっているなら、片づけてしまいましょう！', 'done'),
+          pq('p4', '見本の醸造', '見本：仕込み記録の書式', 'blocked', 3, '欄を2つ足すか答える', 'camille', '足すほうがあとで楽です。返事を書いておきました。', 'reply', '2つとも足してください。'),
+          pq('p5', '見本の醸造', '見本：洗浄の手順書', 'blocked', 3, '薬剤の濃度を答える', 'camille', '濃度は現物の札を見てから答えてください。', 'task'),
+          pq('p6', '見本の店舗', '見本：予約の受け方', 'working', 0, '', '', '', ''), pq('p7', '見本の仕組み', '見本：通知の時刻', 'manual', 1, '時刻を選ぶ', '', '', '')] };
+      }
+      if (p.action === 'progressact') { if (params.get('prog') === 'ng') return ng('見本の失敗'); if (p.op === 'undo') delete db.prog.acts[p.id]; else db.prog.acts[p.id] = { op: p.op, at: now, until: p.until || '' }; return ok({ acts: JSON.parse(JSON.stringify(db.prog.acts)) }); }
+      return params.get('prog') === 'none' ? ok({ at: '', projects: [], items: [], acts: {}, note: 'まだ届いていません。' }) : ok(JSON.parse(JSON.stringify(db.prog)));
+    }
     case 'ideas': return ok({ items: db.ideas });
     case 'ideasave': {
       var it = String(p.text || '').trim(); if (!it) return ng('メモが空です');
