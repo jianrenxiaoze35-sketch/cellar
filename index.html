@@ -132,7 +132,7 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 .tc-pill[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .tc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .tc-btns button { min-height: 32px; padding: 3px 14px; border-radius: 999px; }
-.tc-ask { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } .tc-ask b { font-weight: 600; }
+.tc-ask { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } .tc-ask b { font-weight: 600; } .tc-af { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
 .tc-at { font: inherit; font-size: 15px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--rule); min-height: 32px; }
 .tc-panel { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
 @media (prefers-reduced-motion: no-preference) { .tc-panel:not([hidden]) { animation: ltFade .3s ease-out both; } }
@@ -2626,33 +2626,48 @@ $('#tcPill').addEventListener('click', function () { TC.panel = !TC.panel; if (!
 /* v7.1（2026-12-31・本人の指示「出退勤は時間入力に」）：出勤・休憩・戻る・退勤を押すと、時刻の欄（いまの時刻が入っている）が開く。
    そのままなら今まで通りサーバの時刻で打刻（punch）。時刻を変えたときは、その日の記録をその時刻で書き直す（timeedit。Code.gs は変えない） */
 function tcAsk() {
-  var a = TC.ask, now = nowHm(), ti = h('input', { type: 'time', value: now, 'aria-label': a.label + 'の時刻', class: 'tc-at' });
+  // 出勤・退勤は、出勤と退勤の2つの欄を並べて一緒に直せる（2026-12-31 本人「両方同時編集できるよう」）。休憩・戻るは1つの欄
+  var a = TC.ask, d = TC.d, od = d && d.openDay, now = nowHm(), both = a.kind === 'in' || a.kind === 'out';
+  var tin = h('input', { type: 'time', value: a.kind === 'out' && od ? od.in : now, 'aria-label': '出勤の時刻', class: 'tc-at' });
+  var tout = h('input', { type: 'time', value: a.kind === 'out' ? now : '', 'aria-label': '退勤の時刻（空なら勤務中）', class: 'tc-at' });
+  var one = h('input', { type: 'time', value: now, 'aria-label': a.label + 'の時刻', class: 'tc-at' });
+  var hm = /^\d{2}:\d{2}$/;
   var go = function () {
-    var t = ti.value; if (!/^\d{2}:\d{2}$/.test(t)) { toast('時刻を入れてください', true); ti.focus(); return; }
-    TC.ask = null; if (t === nowHm() || t === now) punch(a.kind); else punchAt(a.kind, t);
+    if (!both) { if (!hm.test(one.value)) { toast('時刻を入れてください', true); one.focus(); return; } TC.ask = null; if (one.value === now) punch(a.kind); else punchAt(a.kind, { at: one.value }); return; }
+    var i = tin.value, o = tout.value;
+    if (!hm.test(i)) { toast('出勤の時刻を入れてください', true); tin.focus(); return; }
+    if (a.kind === 'out' && !hm.test(o)) { toast('退勤の時刻を入れてください', true); tout.focus(); return; }
+    TC.ask = null;
+    var same = a.kind === 'in' ? (i === now && !o) : (od && i === od.in && o === now);
+    if (same) punch(a.kind); else punchAt(a.kind, { in: i, out: o });
   };
-  ti.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } if (e.key === 'Escape') { TC.ask = null; renderTimecard(); } });
-  setTimeout(function () { ti.focus(); }, 30);
-  return h('span', { class: 'tc-ask' }, [h('b', null, [a.label]), ti,
+  var keys = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } if (e.key === 'Escape') { TC.ask = null; renderTimecard(); } };
+  [tin, tout, one].forEach(function (x) { x.addEventListener('keydown', keys); });
+  setTimeout(function () { (both ? (a.kind === 'out' ? tout : tin) : one).focus(); }, 30);
+  var fields = both ? [h('label', { class: 'tc-af' }, ['出勤', tin]), h('span', null, ['〜']), h('label', { class: 'tc-af' }, ['退勤', tout])] : [h('b', null, [a.label]), one];
+  return h('span', { class: 'tc-ask' }, fields.concat([
     h('button', { type: 'button', class: 'save', onclick: go }, ['記録']),
-    h('button', { type: 'button', class: 'act', onclick: function () { TC.ask = null; renderTimecard(); } }, ['やめる'])]);
+    h('button', { type: 'button', class: 'act', onclick: function () { TC.ask = null; renderTimecard(); } }, ['やめる'])]));
 }
-function punchAt(kind, t) {
-  var d = TC.d, od = d && d.openDay, rec;
-  if (kind === 'in') { if (od) { toast('まだ退勤していません', true); return; } if (d.todayDay) { toast('今日はもう記録があります。直すときは「時間を直す」から', true); return; } rec = { date: d.today, in: t, out: '', br: [], memo: '' }; }
-  else {
+function punchAt(kind, v) {
+  var d = TC.d, od = d && d.openDay, rec, t = v.at || v.out || v.in;
+  if (kind === 'in') {
+    if (od) { toast('まだ退勤していません', true); return; }
+    if (d.todayDay) { toast('今日はもう記録があります。直すときは「時間を直す」から', true); return; }
+    rec = { date: d.today, in: v.in, out: v.out || '', br: [], memo: '' };
+  } else {
     if (!od) { toast('出勤していません', true); return; }
     var br = od.br.map(function (b) { return [b[0], b[1]]; }), lb = br[br.length - 1];
-    rec = { date: od.date, in: od.in, out: '', br: br, memo: od.memo || '' };
-    if (kind === 'break') { if (lb && !lb[1]) { toast('休憩中です', true); return; } br.push([t, '']); }
-    else if (kind === 'back') { if (!lb || lb[1]) { toast('休憩していません', true); return; } lb[1] = t; }
-    else if (kind === 'out') { if (lb && !lb[1]) lb[1] = t; rec.out = t; }
+    rec = { date: od.date, in: v.in || od.in, out: '', br: br, memo: od.memo || '' };
+    if (kind === 'break') { if (lb && !lb[1]) { toast('休憩中です', true); return; } br.push([v.at, '']); }
+    else if (kind === 'back') { if (!lb || lb[1]) { toast('休憩していません', true); return; } lb[1] = v.at; }
+    else if (kind === 'out') { if (lb && !lb[1]) lb[1] = v.out; rec.out = v.out; }
   }
   if (TC.busy) return; TC.busy = true; renderTimecard();
-  call('timeedit', { date: rec.date, in: rec.in, out: rec.out, br: rec.br.map(function (b) { return b[0] + '-' + b[1]; }).join(', '), memo: rec.memo }).then(function (v) {
-    TC.d = v; if (!TC.view || TC.view.month === v.month) TC.view = v;
-    var day = v.openDay || v.todayDay;
-    toast(PUNCH_SAID[kind] + '　' + t + (kind === 'out' && day ? '　実働 ' + tcHm(day.work || 0) : ''));
+  call('timeedit', { date: rec.date, in: rec.in, out: rec.out, br: rec.br.map(function (b) { return b[0] + '-' + b[1]; }).join(', '), memo: rec.memo }).then(function (r) {
+    TC.d = r; if (!TC.view || TC.view.month === r.month) TC.view = r;
+    var day = r.openDay || r.todayDay;
+    toast(rec.out ? '出勤 ' + rec.in + '〜退勤 ' + rec.out + (day ? '　実働 ' + tcHm(day.work || 0) : '') : PUNCH_SAID[kind] + '　' + t);
     loadTimecard();
   }, function (e) { toast('記録できませんでした：' + e.message, true); })
     .then(function () { TC.busy = false; renderTimecard(); });
