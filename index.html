@@ -1921,9 +1921,9 @@ table.tg-tb { border-collapse: collapse; width: 100%; font-size: 13.5px; }
     <div class="w-tab" id="tab-rounds" role="tabpanel">
       <div class="lt-filter" id="rdIdx" role="group" aria-label="アプリで絞る"></div>
       <div class="lt-app" id="rdApp" hidden></div>
-      <article class="letter one" aria-label="Camille から Kent への見回りの便箋">
+      <article class="letter one" aria-label="Camille からの見回りの便箋">
         <header class="lt-head">
-          <span class="lt-to">Dear Kent,</span>
+          <span class="lt-to">今日の便り</span>
           <span class="lt-date"><b id="rdDate"></b><small id="rdAt"></small><button type="button" class="link" id="rdRe">読み直す</button><details class="lt-etc"><summary>ほかの操作</summary><span><button type="button" class="link" id="rdRewrite">便箋を書き直す</button><button type="button" class="link" id="rdOneBtn">すべて並べる</button><button type="button" class="link" id="rdFold">すべてたたむ</button></span></details></span>
         </header>
         <div class="lt-cam lt-open">
@@ -5004,7 +5004,7 @@ function rdApprHaccp(g) {
     var d = h('details', { class: 'lt-item', style: '--sw:' + rdColor('haccp') }, [h('summary', null, [h('span', { class: 'tt' }, [x.name + (x.step ? '（' + x.step + '）' : '') + (x.ver ? '　' + x.ver : '')]), h('span', { class: 'meta' }, [meta])])]);
     if ((x.cols || []).length) d.appendChild(h('ul', { class: 'lt-cols' }, x.cols.map(function (c) { return h('li', null, [h('b', null, [c.f]), '　' + (c.a || '（空）') + ' → ' + (c.b || '（空）')]); })));
     var acts = h('div', { class: 'lt-do' });
-    if (x.self) d.appendChild(h('p', { class: 'lt-note' }, ['Kent が変えた項目です。変更した本人は承認できないので、ほかの人に頼んでください。']));
+    if (x.self) d.appendChild(h('p', { class: 'lt-note' }, ['ご自身で変えた項目です。変更した本人は承認できないので、ほかの人に頼んでください。']));
     else {
       var ok = h('button', { type: 'button', class: 'save' }, ['承認']);
       ok.addEventListener('click', function () { rdApprove(ok, { app: 'haccp', key: x.key }, '承認しました：' + x.name); });
@@ -8535,7 +8535,7 @@ var MOCK_DUO = {  // 見本だけ。本物は Drive の Cellar/二人の絵 と 
       { name: 'duo-cellar', title: '樽の通路で', say: 'この通路の匂いが好き。眠っている時間ごと、味になっていくから。' },
       { name: 'duo-rooftop', title: '屋上の夕方', say: '一日の終わりに、ここで少しだけ休みましょう。グラスは二つ用意してあるの。' } ],
     lucie: [
-      { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: 'Kent さんの机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
+      { name: 'decor-lucie', title: '今週の花　ガーベラと赤い実', say: '机にも、同じのを一輪置いておきました！気づいてくれたらうれしいです。' },
       { name: 'duo-coffee', title: '休憩室で', say: '先輩、コーヒー淹れるのが本当に上手なんです。わたしもいつか追いつきます。' },
       { name: 'duo-office', title: '書類の山の前で', say: '判子、まっすぐ押せるようになりました。……って、こんなの報告することじゃないですね。' } ] },
   says: { camille: ['（見本）カミーユのひとこと1', '（見本）カミーユのひとこと2'], lucie: ['（見本）リュシーのひとこと1', '（見本）リュシーのひとこと2'] },
