@@ -132,6 +132,8 @@ body.idle[data-house="private"] .pv-quiet { opacity: 0; }
 .tc-pill[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .tc-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .tc-btns button { min-height: 32px; padding: 3px 14px; border-radius: 999px; }
+.tc-ask { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } .tc-ask b { font-weight: 600; }
+.tc-at { font: inherit; font-size: 15px; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--rule); min-height: 32px; }
 .tc-panel { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--sheet); }
 @media (prefers-reduced-motion: no-preference) { .tc-panel:not([hidden]) { animation: ltFade .3s ease-out both; } }
 .tc-month { margin-top: 12px; font-size: 13px; color: var(--muted); }
@@ -2183,7 +2185,7 @@ var MOCK = params.get('mock') === '1';
 var IS_GAS = (typeof google !== 'undefined') && google.script && google.script.run;
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzIsya9odvbyb8x_-zzXwTf-wA_7BBQGEUab4dk7Jc-nL3UcfDzkH26P2Wt_z4tetJC/exec';
 // 画面の版。別の PC で同時に直したときに、どちらが載っているか見分けるための印
-var BUILD = '2026-12-30 v7.0';
+var BUILD = '2026-12-31 v7.1';
 var WD = ['日', '月', '火', '水', '木', '金', '土'];
 
 function load(k) { try { return localStorage.getItem('cellar.' + k); } catch (e) { return null; } }
@@ -2579,7 +2581,7 @@ function renderTimecard() {
   if (TC.edit && TC.edit.where === 'top') TC.panel = true;
   $('#tcPanel').hidden = !TC.panel; $('#tcPill').setAttribute('aria-expanded', String(!!TC.panel));
   var od = d.openDay, td = d.todayDay, now = nowHm(), btn = function (label, kind, main) {
-    return h('button', { type: 'button', class: main ? 'save' : 'act', onclick: function () { punch(kind); } }, [label]);
+    return h('button', { type: 'button', class: main ? 'save' : 'act', onclick: function () { TC.ask = { kind: kind, label: label }; renderTimecard(); } }, [label]);
   };
   if (od) {
     var last = od.br[od.br.length - 1], rest = last && !last[1];
@@ -2597,6 +2599,7 @@ function renderTimecard() {
     if (TC.edit && TC.edit.where === 'top') { tcClose(); return; }
     tcEdit(rec || { date: d.today, in: '', out: '', br: [], memo: '' }, !rec, 'top');
   } }, [TC.edit && TC.edit.where === 'top' ? '閉じる' : rec ? '時間を直す' : 'あとから付ける']));
+  if (TC.ask) fill(bt, [tcAsk()]);
   if (TC.busy) bt.classList.add('busy'); else bt.classList.remove('busy');
   // 月の実働と目安
   var tot = tcTotal(d), r = d.range || {}, lo = (r.min || 0) * 60, hi = (r.max || 0) * 60, worked = d.days.filter(function (x) { return x.in; }).length;
@@ -2620,6 +2623,40 @@ function renderTimecard() {
 }
 var PUNCH_SAID = { in: '出勤', break: '休憩に入りました', back: '休憩から戻りました', out: '退勤' };
 $('#tcPill').addEventListener('click', function () { TC.panel = !TC.panel; if (!TC.panel && TC.edit && TC.edit.where === 'top') TC.edit = null; renderTcFix(); renderTimecard(); });
+/* v7.1（2026-12-31・本人の指示「出退勤は時間入力に」）：出勤・休憩・戻る・退勤を押すと、時刻の欄（いまの時刻が入っている）が開く。
+   そのままなら今まで通りサーバの時刻で打刻（punch）。時刻を変えたときは、その日の記録をその時刻で書き直す（timeedit。Code.gs は変えない） */
+function tcAsk() {
+  var a = TC.ask, now = nowHm(), ti = h('input', { type: 'time', value: now, 'aria-label': a.label + 'の時刻', class: 'tc-at' });
+  var go = function () {
+    var t = ti.value; if (!/^\d{2}:\d{2}$/.test(t)) { toast('時刻を入れてください', true); ti.focus(); return; }
+    TC.ask = null; if (t === nowHm() || t === now) punch(a.kind); else punchAt(a.kind, t);
+  };
+  ti.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } if (e.key === 'Escape') { TC.ask = null; renderTimecard(); } });
+  setTimeout(function () { ti.focus(); }, 30);
+  return h('span', { class: 'tc-ask' }, [h('b', null, [a.label]), ti,
+    h('button', { type: 'button', class: 'save', onclick: go }, ['記録']),
+    h('button', { type: 'button', class: 'act', onclick: function () { TC.ask = null; renderTimecard(); } }, ['やめる'])]);
+}
+function punchAt(kind, t) {
+  var d = TC.d, od = d && d.openDay, rec;
+  if (kind === 'in') { if (od) { toast('まだ退勤していません', true); return; } if (d.todayDay) { toast('今日はもう記録があります。直すときは「時間を直す」から', true); return; } rec = { date: d.today, in: t, out: '', br: [], memo: '' }; }
+  else {
+    if (!od) { toast('出勤していません', true); return; }
+    var br = od.br.map(function (b) { return [b[0], b[1]]; }), lb = br[br.length - 1];
+    rec = { date: od.date, in: od.in, out: '', br: br, memo: od.memo || '' };
+    if (kind === 'break') { if (lb && !lb[1]) { toast('休憩中です', true); return; } br.push([t, '']); }
+    else if (kind === 'back') { if (!lb || lb[1]) { toast('休憩していません', true); return; } lb[1] = t; }
+    else if (kind === 'out') { if (lb && !lb[1]) lb[1] = t; rec.out = t; }
+  }
+  if (TC.busy) return; TC.busy = true; renderTimecard();
+  call('timeedit', { date: rec.date, in: rec.in, out: rec.out, br: rec.br.map(function (b) { return b[0] + '-' + b[1]; }).join(', '), memo: rec.memo }).then(function (v) {
+    TC.d = v; if (!TC.view || TC.view.month === v.month) TC.view = v;
+    var day = v.openDay || v.todayDay;
+    toast(PUNCH_SAID[kind] + '　' + t + (kind === 'out' && day ? '　実働 ' + tcHm(day.work || 0) : ''));
+    loadTimecard();
+  }, function (e) { toast('記録できませんでした：' + e.message, true); })
+    .then(function () { TC.busy = false; renderTimecard(); });
+}
 function punch(kind) {
   if (TC.busy) return;
   TC.busy = true; renderTimecard();
